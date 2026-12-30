@@ -584,6 +584,37 @@
    "btc": 47982,
    "core": 2.9,
    "cpi": 3.7,
+   "date": "2026-12-30",
+   "dxy": 106.5,
+   "ff": 4.125,
+   "gold": 3512,
+   "hy": 3.52,
+   "inr": 93.58,
+   "nifty": 25078.65,
+   "note": "Latest published figures, updated automatically. Each has its own date.",
+   "oil": 89.37,
+   "spx": 7393.4,
+   "u": 4,
+   "y10": 5.07,
+   "d_dxy": "2026-12-29",
+   "d_ff": "2026-12-29",
+   "d_spx": "2026-12-29",
+   "d_btc": "2026-12-29",
+   "d_inr": "2026-12-29",
+   "d_u": "2026-11-01",
+   "d_cpi": "2026-11-01",
+   "d_core": "2026-11-01",
+   "d_oil": "2026-12-29",
+   "d_hy": "2026-12-29",
+   "d_y10": "2026-12-29",
+   "d_gold": "2026-12-30",
+   "d_nifty": "2026-12-30",
+   "id": "2026-12-30"
+  },
+  {
+   "btc": 47982,
+   "core": 2.9,
+   "cpi": 3.7,
    "date": "2026-12-29",
    "dxy": 106.5,
    "ff": 4.125,
@@ -899,13 +930,13 @@
    "id": "gap"
   },
   {
-   "asof": "2026-10-31",
+   "asof": "2026-12-24",
    "dec": 2,
    "hi": 2.5,
    "lo": 0,
-   "means": "From about 3.5% to 4.3%, or some $87bn a year.",
+   "means": "At today's rates, against what it pays now. Leaves out inflation-linked debt.",
    "name": "Extra interest when that debt is renewed",
-   "now": 0.79,
+   "now": 0.87,
    "order": 5,
    "pre": "",
    "unit": " pts",
@@ -1276,13 +1307,13 @@
    "id": "tariff"
   },
   {
-   "asof": "2026-12-07",
+   "asof": "2026-12-28",
    "dec": 0,
    "hi": 500,
    "lo": 40,
-   "means": "Based on newspapers. High, but well short of an extreme.",
+   "means": "How often US and UK newspapers write about it: 100 means 1 article in 100. Data by Caldara, Iacoviello and others, matteoiacoviello.com/tpu.htm.",
    "name": "Trade policy uncertainty, 30-day average",
-   "now": 194,
+   "now": 180,
    "order": 4,
    "pre": "",
    "unit": "",
@@ -3545,6 +3576,34 @@
      "p": "banking/sofr",
      "from": 3.6,
      "to": 4.4
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-geo-tpu",
+   "date": "2026-12-28",
+   "kind": "data",
+   "title": "Trade policy uncertainty, 30-day average: 194 to 180",
+   "note": "Updated automatically from published data.",
+   "moves": [
+    {
+     "p": "geo/tpu",
+     "from": 194,
+     "to": 180
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-refi-tgap",
+   "date": "2026-12-24",
+   "kind": "data",
+   "title": "Extra interest when that debt is renewed: 0.79 to 0.87 pts",
+   "note": "Updated automatically from published data.",
+   "moves": [
+    {
+     "p": "refi/tgap",
+     "from": 0.79,
+     "to": 0.87
     }
    ]
   }
