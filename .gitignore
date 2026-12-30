@@ -6,3 +6,7 @@ _site/
 .env*
 __pycache__/
 /alerts.json
+node_modules/
+_run/
+*.tmp
+_workers/

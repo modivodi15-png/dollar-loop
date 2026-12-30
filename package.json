@@ -1,0 +1,16 @@
+{
+  "name": "dollarloop",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "update": "node src/update.ts",
+    "daily": "node src/daily.ts",
+    "set": "node src/set.ts",
+    "overdue": "node src/overdue.ts",
+    "workers": "node src/workers.ts",
+    "types": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

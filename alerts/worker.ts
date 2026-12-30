@@ -2,25 +2,30 @@
    It stores only each device's anonymous delivery address. A push carries no text: the phone then reads
    the public change list from the site itself. The signing key is made here on first use and never leaves. */
 const HOME = "https://modivodi15-png.github.io", LIST = HOME + "/dollar-loop/alerts.json";
+interface Statement { bind(...x: unknown[]): Statement; first(): Promise<any>; all(): Promise<{ results: any[] }>; run(): Promise<unknown> }
+interface Database { prepare(sql: string): Statement; batch(x: Statement[]): Promise<unknown> }
+interface Env { DB: Database; GH_KEY?: string }
+interface Keys { pub: string; jwk: JsonWebKey }
 const BATCH = 40, MOST = 20000, NEW_A_DAY = 500;
 const PUSH = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[\w.-]+\.push\.apple\.com|[\w.-]+\.notify\.windows\.com)$/;
-const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const text = s => b64(new TextEncoder().encode(s));
+const b64 = (b: ArrayBuffer | Uint8Array): string => btoa(String.fromCharCode(...new Uint8Array(b as ArrayBuffer))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const text = (s: string): string => b64(new TextEncoder().encode(s));
 const EC = { name: "ECDSA", namedCurve: "P-256" };
-let ready = false, jwts = {};
+let ready = false;
+const jwts: Record<string, { until: number; t: string }> = {};
 
-async function setup(db) {
+async function setup(db: Database): Promise<void> {
   if (ready) return;
   await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS subs(id INTEGER PRIMARY KEY, url TEXT UNIQUE, day TEXT)"), db.prepare("CREATE TABLE IF NOT EXISTS state(k TEXT PRIMARY KEY, v TEXT)")]);
   ready = true;
 }
-const read = async (db, k) => { const r = await db.prepare("SELECT v FROM state WHERE k=?").bind(k).first(); return r ? JSON.parse(r.v) : null; };
-const save = (db, k, v) => db.prepare("INSERT INTO state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, JSON.stringify(v)).run();
+const read = async (db: Database, k: string): Promise<any> => { const r = await db.prepare("SELECT v FROM state WHERE k=?").bind(k).first(); return r ? JSON.parse(r.v) : null; };
+const save = (db: Database, k: string, v: unknown): Promise<unknown> => db.prepare("INSERT INTO state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, JSON.stringify(v)).run();
 
-async function keys(db) {
-  let k = await read(db, "key");
+async function keys(db: Database): Promise<Keys> {
+  let k: Keys = await read(db, "key");
   if (!k) {
-    const p = await crypto.subtle.generateKey(EC, true, ["sign", "verify"]);
+    const p = await crypto.subtle.generateKey(EC, true, ["sign", "verify"]) as CryptoKeyPair;
     const made = { pub: b64(await crypto.subtle.exportKey("raw", p.publicKey)), jwk: await crypto.subtle.exportKey("jwk", p.privateKey) };
     await db.prepare("INSERT OR IGNORE INTO state(k,v) VALUES('key',?)").bind(JSON.stringify(made)).run();
     k = await read(db, "key");   // if two visitors came at once, both use the first key
@@ -28,27 +33,28 @@ async function keys(db) {
   return k;
 }
 
-async function push(db, url) {
+async function push(db: Database, url: string): Promise<number> {
   const aud = new URL(url).origin, k = await keys(db), now = Math.floor(Date.now() / 1000);
-  if (!jwts[aud] || jwts[aud].until < now) {
+  let pass = jwts[aud];
+  if (!pass || pass.until < now) {
     const key = await crypto.subtle.importKey("jwk", k.jwk, EC, false, ["sign"]);
     const body = text(JSON.stringify({ typ: "JWT", alg: "ES256" })) + "." + text(JSON.stringify({ aud, exp: now + 43200, sub: HOME }));
-    jwts[aud] = { until: now + 36000, t: body + "." + b64(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(body))) };
+    pass = jwts[aud] = { until: now + 36000, t: body + "." + b64(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(body))) };
   }
   try {
-    const r = await fetch(url, { method: "POST", redirect: "manual", headers: { TTL: "21600", Urgency: "normal", Topic: "dollarloop", "Content-Length": "0", Authorization: `vapid t=${jwts[aud].t}, k=${k.pub}` } });
+    const r = await fetch(url, { method: "POST", redirect: "manual", headers: { TTL: "21600", Urgency: "normal", Topic: "dollarloop", "Content-Length": "0", Authorization: `vapid t=${pass.t}, k=${k.pub}` } });
     return r.status;
   } catch { return 0; }
 }
 
 /* Every two minutes: is there a newer change than the last one sent? If so, tell the devices, a batch at a time. */
-async function tick(db) {
+async function tick(db: Database): Promise<void> {
   await setup(db);
   let job = await read(db, "job");
   if (!job) {
-    const r = await fetch(LIST + "?" + Date.now(), { cf: { cacheTtl: 0 } });
+    const r = await fetch(LIST + "?" + Date.now(), { cf: { cacheTtl: 0 } } as RequestInit);
     if (!r.ok) return;
-    const top = String((await r.json()).list?.[0]?.at || "2000"), sent = await read(db, "sent");
+    const top = String((await r.json() as any).list?.[0]?.at || "2000"), sent = await read(db, "sent");
     if (!/^20\d\d[\dTZ:-]*$/.test(top)) return;
     if (!sent) return void await save(db, "sent", top);
     if (top <= sent) return;
@@ -64,7 +70,7 @@ async function tick(db) {
 /* At :12 and :42 each hour, ask GitHub to run "Update site", because GitHub's own timer isn't reliable.
    GH_KEY is a secret in Cloudflare: a GitHub key that can only run actions in this one project. */
 const RUN = "https://api.github.com/repos/modivodi15-png/dollar-loop/actions/workflows/update.yml/dispatches";
-async function refresh(env, when) {
+async function refresh(env: Env, when: number): Promise<void> {
   if (!env.GH_KEY || ![12, 42].includes(new Date(when).getUTCMinutes())) return;
   let code = 0;
   try {
@@ -76,9 +82,9 @@ async function refresh(env, when) {
 }
 
 const cors = { "Access-Control-Allow-Origin": HOME, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
-const say = (code, x) => new Response(JSON.stringify(x), { status: code, headers: { ...cors, "Content-Type": "application/json" } });
+const say = (code: number, x: unknown): Response => new Response(JSON.stringify(x), { status: code, headers: { ...cors, "Content-Type": "application/json" } });
 
-async function web(req, db) {
+async function web(req: Request, db: Database): Promise<Response> {
   const path = new URL(req.url).pathname;
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method === "GET" && path === "/key") { await setup(db); return say(200, { key: (await keys(db)).pub }); }
@@ -86,7 +92,7 @@ async function web(req, db) {
   if (req.method !== "POST" || !["/on", "/off"].includes(path)) return say(404, { error: "not found" });
   if (req.headers.get("Origin") !== HOME) return say(403, { error: "not allowed" });
   const raw = await req.text();
-  let url;
+  let url: URL;
   try { if (raw.length > 2000) throw 0; url = new URL(JSON.parse(raw).url); } catch { return say(400, { error: "bad request" }); }
   if (url.protocol !== "https:" || url.port || url.username || !PUSH.test(url.hostname)) return say(400, { error: "not a push address" });
   await setup(db);
@@ -100,6 +106,6 @@ async function web(req, db) {
 }
 
 export default {
-  async fetch(req, env) { try { return await web(req, env.DB); } catch { return say(500, { error: "try again" }); } },
-  async scheduled(event, env) { await Promise.allSettled([tick(env.DB), refresh(env, event.scheduledTime)]); },
+  async fetch(req: Request, env: Env): Promise<Response> { try { return await web(req, env.DB); } catch { return say(500, { error: "try again" }); } },
+  async scheduled(event: { scheduledTime: number }, env: Env): Promise<void> { await Promise.allSettled([tick(env.DB), refresh(env, event.scheduledTime)]); },
 };

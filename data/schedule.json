@@ -1,0 +1,10 @@
+{
+ "retail": { "src": "US Census Bureau", "url": "https://www.census.gov/retail/release_schedule.html", "days": ["2027-01-15", "2027-02-17", "2027-03-16", "2027-04-16", "2027-05-14", "2027-06-16", "2027-07-16", "2027-08-16", "2027-09-16", "2027-10-15", "2027-11-16", "2027-12-15"] },
+ "output": { "src": "US release schedule 2027", "url": "https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf", "days": ["2027-01-15", "2027-02-17", "2027-03-15", "2027-04-15", "2027-05-17", "2027-06-16", "2027-07-16", "2027-08-17", "2027-09-16", "2027-10-18", "2027-11-17", "2027-12-16"] },
+ "banks": {
+  "US": { "name": "Fed rate decision", "clock": "14:00", "zone": "America/New_York", "src": "Federal Reserve", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "days": ["2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-11-17"] },
+  "EA": { "name": "ECB rate decision", "clock": "14:15", "zone": "Europe/Berlin", "src": "Thrive in Markets", "url": "https://thriveinmarkets.com/calendar/dates/ecb-2027/", "days": ["2027-02-04", "2027-03-18", "2027-04-29", "2027-06-10", "2027-07-22", "2027-09-09", "2027-10-28", "2027-12-16"] },
+  "UK": { "name": "Bank of England rate decision", "clock": "12:00", "zone": "Europe/London", "src": "Bank of England", "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates", "days": ["2027-02-04", "2027-03-18", "2027-04-29", "2027-06-17", "2027-07-29", "2027-09-16", "2027-11-04", "2027-12-16"] },
+  "JP": { "name": "Bank of Japan rate decision", "src": "Bank of Japan", "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/m_ref/mref260731a.pdf", "days": ["2027-01-22", "2027-03-18", "2027-04-28", "2027-06-11", "2027-07-22", "2027-09-22", "2027-10-29", "2027-12-17"] }
+ }
+}
