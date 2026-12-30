@@ -21,6 +21,7 @@ import { cashShare, parseTpu, projected, quarters, renewalGap } from "../src/slo
 import { yearly as overYear } from "../src/sources.ts";
 import { lasting, ongoing, text } from "../src/tell.ts";
 import { tidy } from "../src/world.ts";
+import { count, deadly, parsePeople, plan, rates, uncounted } from "../src/violence.ts";
 import { sheets } from "../src/xlsx.ts";
 import { deflateRawSync } from "node:zlib";
 import type { Live, Model, Row } from "../src/types.ts";
@@ -290,4 +291,19 @@ test("closest to alarm: each signal gets its value a month earlier, or none", ()
   assert.deepEqual(w({ values: { core: [d, v] }, past: { core: { [ago(d, 6)]: 2.6 } } }, "core"), none);   // too old
   assert.deepEqual(w({ values: { claims: [addDays(today(), -60), 185] }, past: { claims: { [addDays(today(), -88)]: 191 } } }, "claims"), none);   // not the figure shown
   assert.deepEqual(overYear({ "2025-01-01": 100, "2026-01-01": 103, "2026-02-01": 104 }), { "2026-01-01": 3 });
+});
+
+test("deadly conflict: which files to read, each event once, and Gaza apart from Israel", () => {
+  assert.deepEqual(plan("GEDEvent_v26_01_26_09.csv GEDEvent_v26_0_10.csv GEDevent_v26_0_11.xlsx GEDEvent_v26_0_11.csv"), { to: "2026-11", files: ["25_01_25_12", "26_01_26_09", "26_0_10", "26_0_11"] });
+  assert.deepEqual(plan("GEDEvent_v26_01_26_12.csv"), { to: "2026-12", files: ["26_01_26_12"] });
+  assert.deepEqual(plan("GEDEvent_v27_0_1.csv GEDEvent_v26_01_26_12.csv"), { to: "2027-01", files: ["26_01_26_12", "27_0_1"] });
+  assert.throws(() => plan("nothing here"));
+  const head = "id,country_id,adm_1,date_end,best\n", a = head + "1,625,Darfur,2025-11-30 00:00,900\n2,625,Darfur,2025-12-01 00:00,40\n3,666,Gaza Strip,2026-01-05 00:00,30\n4,666,Haifa district,2026-01-05 00:00,2\n5,369,,2026-02-01 00:00,7\n", b = head + "5,369,,2026-02-01 00:00,9\n6,369,,2026-12-02 00:00,50\n7,100,,2026-03-01 00:00,0\n";
+  assert.deepEqual(count([a, b], "2026-11"), { SDN: 40, WBG: 30, ISR: 2, UKR: 9 });   // before the window, after it, and the older copy of an event are left out
+  assert.throws(() => count([head + "1,9999,,2026-02-01,3\n"], "2026-11"), /unknown UCDP country 9999/);
+  assert.throws(() => count(["a,b\n1,2\n"], "2026-11"), /has changed/);
+  assert.deepEqual(rates({ SDN: 40 }, { SDN: 8_000_000 }), { SDN: [40, 5] });
+  assert.deepEqual([deadly([25, 5]), deadly([24, 90]), deadly([600, 4.9]), deadly(undefined)], [true, false, false, false]);
+  assert.deepEqual(uncounted(), ["ABW", "HKG", "MAC", "PRI"]);
+  assert.throws(() => parsePeople([{}, []]), /too few/);
 });
