@@ -1,4 +1,4 @@
-/** The economic calendar: official release dates, published forecasts, model estimates and results. */
+/** The economic calendar: official release dates, model estimates and results. Economists' forecasts aren't fetched: the free feeds don't allow a public site to show them. */
 import { get, getJson } from "./net.ts";
 import { fred } from "./sources.ts";
 import { addDays, ago, iso, MONTHS, number, read, ROOT, round, soon, stamp, str, today, why, zoned } from "./util.ts";
@@ -108,47 +108,6 @@ export function claimsDays(from: string, n = 5): Row[] {
   return out;
 }
 
-// ---------- published forecasts for this week, from Forex Factory's public weekly export
-const LANDS: Record<string, string> = { USD: "US", EUR: "EA", GBP: "UK", JPY: "JP", CNY: "CN", CAD: "CA", AUD: "AU", CHF: "CH", NZD: "NZ" };
-type Feed = [land: string, title: RegExp, id: string, name: string, hi: number, unit?: string, dec?: number, basis?: string, plus?: number];
-const FF: Feed[] = [
-  ["US", /^Non-Farm Employment Change$/, "jobs", "", 1], ["US", /^Unemployment Rate$/, "u", "", 1], ["US", /^Unemployment Claims$/, "claims", "", 0], ["US", /^CPI y\/y$/, "cpi", "", 1], ["US", /^Core CPI y\/y$/, "core", "", 1],
-  ["US", /^PPI y\/y$/, "ppi", "", 1], ["US", /^Core PCE Price Index y\/y$/, "pce", "", 1], ["US", /^Retail Sales m\/m$/, "retail", "", 1], ["US", /^Industrial Production m\/m$/, "output", "", 0], ["US", /^JOLTS Job Openings$/, "openings", "", 1],
-  ["US", /^(Advance|Prelim|Final) GDP q\/q$/, "gdp", "", 1], ["US", /^Average Hourly Earnings y\/y$/, "pay", "", 0],
-  ["US", /^ISM Manufacturing PMI$/, "ism", "Factory survey (ISM)", 1, "", 1], ["US", /^ISM Services PMI$/, "ismserv", "Services survey (ISM)", 1, "", 1], ["US", /^ADP (Non-Farm )?Employment Change$/, "adp", "Private jobs (ADP)", 0, "k", 0, "", 1],
-  ["US", /^Trade Balance$/, "trade", "Trade balance", 0, "$bn", 1], ["US", /^(Prelim|Revised) UoM Consumer Sentiment$/, "mood", "Consumer confidence (Michigan)", 0, "", 1], ["US", /^Chicago PMI$/, "chipmi", "Chicago business survey (PMI)", 0, "", 1],
-  ["EA", /^CPI Flash Estimate y\/y$/, "cpi", "Inflation, first estimate", 1, "%", 1, YEAR], ["EA", /^Core CPI Flash Estimate y\/y$/, "core", "Core inflation, first estimate", 0, "%", 1, YEAR], ["EA", /^(Prelim )?Flash GDP q\/q$/, "gdp", "GDP, first estimate", 1, "%", 1, "Change on the quarter before"],
-  ["EA", /^Retail Sales m\/m$/, "retail", "Retail sales", 0, "%", 1, MONTH], ["EA", /^Main Refinancing Rate$/, "rate", "ECB rate decision", 1],
-  ["UK", /^CPI y\/y$/, "cpi", "Inflation (CPI)", 1, "%", 1, YEAR], ["UK", /^GDP m\/m$/, "gdp", "Monthly GDP", 0, "%", 1, MONTH], ["UK", /^Official Bank Rate$/, "rate", "Bank of England rate decision", 1],
-  ["CN", /^Manufacturing PMI$/, "pmi", "Official factory survey (PMI)", 1, "", 1], ["CN", /^(Caixin|RatingDog) Manufacturing PMI$/, "pmi2", "Private factory survey (PMI)", 0, "", 1], ["CN", /^CPI y\/y$/, "cpi", "Inflation (CPI)", 1, "%", 1, YEAR],
-  ["CN", /^GDP q\/y$/, "gdp", "GDP growth", 1, "%", 1, YEAR], ["CN", /^USD-Denominated Trade Balance$/, "trade", "Trade balance", 1, "$bn", 0], ["CN", /^Industrial Production y\/y$/, "output", "Industrial output", 0, "%", 1, YEAR],
-  ["JP", /^National Core CPI y\/y$/, "cpi", "Core inflation (CPI)", 0, "%", 1, YEAR], ["JP", /^BOJ Policy Rate$/, "rate", "Bank of Japan rate decision", 1],
-  ["CA", /^CPI m\/m$/, "cpi", "Inflation (CPI)", 0, "%", 1, MONTH], ["CA", /^Employment Change$/, "jobs", "Jobs added", 0, "k", 0, "", 1], ["CA", /^Overnight Rate$/, "rate", "Bank of Canada rate decision", 0],
-];
-/** "185K", "7.75M", "-118.4B" or "3.1%" as the number the calendar shows in that unit. */
-export function figure(text: unknown, unit: string, dec: number): number | undefined {
-  const x = /^([<>]?)(-?\d+(?:\.\d+)?)([KMBT%]?)$/.exec(String(text ?? "").trim());
-  if (!x || x[1]) return undefined;
-  const v = Number(x[2]), s = x[3]!, big = { K: 1e3, M: 1e6, B: 1e9, T: 1e12 }[s], to = { k: 1e3, m: 1e6, $bn: 1e9 }[unit];
-  if (unit === "%" ? s !== "%" : to ? !big : s) return undefined;   // another unit than expected: better no figure than a wrong one
-  return round(big && to ? v * big / to : v, dec);
-}
-export function parseWeek(list: unknown): Row[] {
-  if (!Array.isArray(list)) throw new Error("not a list");
-  const out: Row[] = [];
-  for (const e of list) {
-    const land = LANDS[e?.country], f = FF.find(f => f[0] === land && f[1].test(str(e.title))), ms = Date.parse(str(e?.date));
-    if (!f || !land || Number.isNaN(ms)) continue;
-    const at = stamp(ms).slice(0, 17) + "00Z", key = land === "US" ? US[f[2]] : undefined, day = at.slice(0, 10), src = "Forex Factory", url = "https://www.forexfactory.com/calendar";
-    const r: Row = key ? { ...usRow(f[2], day, src, url), at } : { id: `${day}-${land.toLowerCase()}-${f[2]}`, day, country: land, name: f[3], hi: f[4], at, src, url };
-    if (!key) { if (f[5] !== undefined) { r.unit = f[5]; r.dec = f[6]!; } if (f[7]) r.basis = f[7]; if (f[8]) r.plus = 1; }
-    if (f[2] === "claims") { const sat = addDays(day, -((new Date(day).getUTCDay() + 1) % 7)); r.period = `Week to ${+sat.slice(8)} ${MONTHS[+sat.slice(5, 7) - 1]}`; }
-    if (r.unit !== undefined) for (const [k, t] of [["exp", e.forecast], ["prev", e.previous]] as const) { const v = figure(t, str(r.unit), Number(r.dec)); if (v !== undefined) r[k] = v; }
-    out.push(r);
-  }
-  return out;
-}
-
 // ---------- model estimates by the Cleveland and Atlanta Feds
 export function parseNowcast(html: string): { month: string; cpi?: number; core?: number; pce?: number }[] {
   const at = html.search(/year-over-year percent change/i), t = at < 0 ? "" : /<table[\s\S]*?<\/table>/i.exec(html.slice(at))?.[0] ?? "";
@@ -197,7 +156,6 @@ export async function updateCalendar(rows: Row[], figs: Record<string, Fig>, loo
   await ask("BLS dates", async () => parseBls(await get("https://www.bls.gov/schedule/news_release/bls.ics")));
   await ask("BEA dates", async () => parseBea(await getJson("https://apps.bea.gov/API/signup/release_dates.json")));
   await ask("claims dates", async () => claimsDays(today()));
-  await ask("forecasts", async () => parseWeek(await getJson("https://nfs.faireconomy.media/ff_calendar_thisweek.json")));
   fillResults(list, figs, looked);
   const next = (r: Row) => !number(r.act) && soon(periodStart(r)) && str(r.day) >= today();
   try {

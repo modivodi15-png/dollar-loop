@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { claimsDays, figure, fillResults, fixed, merge, parseBea, parseBls, parseNowcast, parseWeek, periodStart, prune, type Schedule } from "../src/calendar.ts";
+import { claimsDays, fillResults, fixed, merge, parseBea, parseBls, parseNowcast, periodStart, prune, type Schedule } from "../src/calendar.ts";
 import { check } from "../src/check.ts";
 import { goodLink, parseFeed } from "../src/headlines.ts";
 import { noteChanges, payload, vet } from "../src/live.ts";
@@ -75,12 +75,6 @@ test("official release dates", () => {
   const m = merge([g[0]!], [g[1]!], "2027-01-20"); assert.equal(m.length, 2);   // the estimates of one quarter stay apart
   assert.ok(fixed(read<Schedule>(ROOT + "data/schedule.json", null as never)).length > 50);
   assert.equal(claimsDays("2027-11-22", 1)[0]!.day, "2027-11-24");   // Thanksgiving moves it to Wednesday
-});
-test("forecasts are read only in the expected unit", () => {
-  assert.equal(figure("185K", "k", 0), 185); assert.equal(figure("7.75M", "m", 2), 7.75); assert.equal(figure("-118.4B", "$bn", 1), -118.4); assert.equal(figure("3.1%", "%", 1), 3.1); assert.equal(figure("49.3", "", 1), 49.3);
-  for (const [t, u] of [["3.1", "%"], ["185", "k"], ["49.3%", ""], ["", "%"], ["<0.1%", "%"], ["6-1-2", "%"]] as const) assert.equal(figure(t, u, 1), undefined);
-  const r = parseWeek([{ title: "Unemployment Claims", country: "USD", date: "2026-12-31T08:30:00-05:00", forecast: "187K", previous: "181K" }, { title: "Bank Holiday", country: "USD", date: "2027-01-01T08:30:00-05:00" }]);
-  assert.deepEqual(r.map(x => [x.id, x.period, x.exp, x.prev]), [["2026-12-31-us-claims", "Week to 26 December", 187, 181]]);
 });
 test("a released result is never overwritten, and forecasts stop at the release", () => {
   const day = addDays(today(), -1), r: Row = { id: `${day}-us-cpi`, day, at: day + "T00:30:00Z", country: "US", name: "x", key: "cpi", unit: "%", dec: 1, exp: 3.7, act: 3.7, basis: "Change on a year earlier", period: "December" };

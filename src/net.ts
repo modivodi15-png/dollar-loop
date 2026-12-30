@@ -1,7 +1,7 @@
 /** Fetching: https only, only from these hosts, also after a redirect. */
 const HOSTS = new Set(["api.stlouisfed.org", "fred.stlouisfed.org", "api.frankfurter.dev", "raw.githubusercontent.com", "markets.newyorkfed.org", "api.bls.gov", "www.bls.gov",
   "api.coinbase.com", "api.exchange.coinbase.com", "www.federalreserve.gov", "www.ecb.europa.eu", "feeds.bbci.co.uk", "www.aljazeera.com", "www.theguardian.com", "www.cnbc.com",
-  "economictimes.indiatimes.com", "nsearchives.nseindia.com", "api.fiscaldata.treasury.gov", "apps.bea.gov", "www.clevelandfed.org", "nfs.faireconomy.media"]);
+  "economictimes.indiatimes.com", "nsearchives.nseindia.com", "api.fiscaldata.treasury.gov", "apps.bea.gov", "www.clevelandfed.org"]);
 
 export function allowed(url: string): URL {
   const u = new URL(url);
