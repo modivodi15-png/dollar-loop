@@ -545,38 +545,38 @@
    "id": "e45"
   },
   {
-   "id": "e46",
    "date": "2026-12-30",
+   "effects": {},
+   "index": "auct",
    "n": 46,
-   "who": "you",
+   "note": "Three sales on 28 and 29 December drew 4% to 7% fewer bids than usual. Sales of 10, 20 and 30-year debt earlier in the month were stronger than usual. Auction demand now has its own index, which feeds the odds of a US debt crisis and long-term interest rates.",
    "title": "Buyers are pulling back from US government debt",
    "verdict": "True this week, not yet a trend",
-   "note": "Three sales on 28 and 29 December drew 4% to 7% fewer bids than usual. Sales of 10, 20 and 30-year debt earlier in the month were stronger than usual. Auction demand now has its own index, which feeds the odds of a US debt crisis and long-term interest rates.",
-   "effects": {},
-   "index": "auct"
+   "who": "you",
+   "id": "e46"
   },
   {
-   "id": "e47",
    "date": "2026-12-30",
-   "n": 47,
-   "who": "you",
-   "title": "Nvidia's troubles weaken the AI boom",
-   "verdict": "Accepted in part",
-   "note": "S&P cut Nvidia to AA- with a negative outlook over governance and export probes, and a law barring its top chips from China takes effect on 1 January. China was only about 2% of its data centre sales, and S&P still calls the business strong. So this adds a small extra risk of an AI spending bust.",
    "effects": {
     "aicap": 3
-   }
+   },
+   "n": 47,
+   "note": "S&P cut Nvidia to AA- with a negative outlook over governance and export probes, and a law barring its top chips from China takes effect on 1 January. China was only about 2% of its data centre sales, and S&P still calls the business strong. So this adds a small extra risk of an AI spending bust.",
+   "title": "Nvidia's troubles weaken the AI boom",
+   "verdict": "Accepted in part",
+   "who": "you",
+   "id": "e47"
   },
   {
-   "id": "e48",
    "date": "2026-12-30",
+   "effects": {},
+   "index": "china",
    "n": 48,
-   "who": "you",
+   "note": "About 30% of industrial firms lose money and carmakers' profits are down 28.5%, while they sold 49% more vehicles abroad. But in dollars, the average prices of the cars and steel China exports rose this year, and overall export prices were up about 23% in October. China export strain now has its own index.",
    "title": "China's exports grow because loss-making firms are dumping goods",
    "verdict": "Partly true: losses yes, falling prices no",
-   "note": "About 30% of industrial firms lose money and carmakers' profits are down 28.5%, while they sold 49% more vehicles abroad. But in dollars, the average prices of the cars and steel China exports rose this year, and overall export prices were up about 23% in October. China export strain now has its own index.",
-   "effects": {},
-   "index": "china"
+   "who": "you",
+   "id": "e48"
   }
  ],
  "readings": [
@@ -591,24 +591,24 @@
    "hy": 3.52,
    "inr": 93.57,
    "nifty": 25275,
-   "note": "Dollar index, 10-year yield, gold and bitcoin are late-session figures. High-yield spread is for 28 December. CPI, core CPI and unemployment are for November.",
+   "note": "The 10-year yield is the reported close. Dollar index, gold and bitcoin are late-session figures. High-yield spread is for 28 December. CPI, core CPI and unemployment are for November.",
    "oil": 89.37,
    "spx": 7393.4,
    "u": 4,
-   "y10": 5.06
+   "y10": 5.07,
+   "id": "2026-12-29"
   }
  ],
  "watch": [
   {
-   "dec": 2,
-   "from": 2.5,
-   "means": "A sign that lenders are pulling back. 28 December reading.",
-   "name": "High-yield credit spread",
-   "now": 3.52,
-   "order": 1,
-   "trig": 5,
-   "unit": " pts",
-   "id": "hy"
+   "from": 124,
+   "means": "Removes most of the energy push in inflation. 29 December reading.",
+   "name": "Brent crude",
+   "now": 89.37,
+   "order": 7,
+   "pre": "$",
+   "trig": 70,
+   "id": "brent"
   },
   {
    "from": 180,
@@ -622,14 +622,14 @@
   },
   {
    "dec": 1,
-   "from": 4,
-   "means": "Forced home selling usually needs job losses. November reading.",
-   "name": "US unemployment rate",
-   "now": 4,
-   "order": 3,
-   "trig": 5,
+   "from": 2.9,
+   "means": "The clean test of whether oil was the cause. November reading.",
+   "name": "Core CPI",
+   "now": 2.9,
+   "order": 6,
+   "trig": 2,
    "unit": "%",
-   "id": "unemp"
+   "id": "core"
   },
   {
    "from": 2,
@@ -640,6 +640,27 @@
    "trig": 10,
    "unit": "%",
    "id": "distress"
+  },
+  {
+   "dec": 1,
+   "from": 98,
+   "means": "The stage where a squeeze abroad gets serious. 29 December reading.",
+   "name": "Dollar index",
+   "now": 106.8,
+   "order": 10,
+   "trig": 112,
+   "id": "dxy"
+  },
+  {
+   "dec": 2,
+   "from": 2.5,
+   "means": "A sign that lenders are pulling back. 28 December reading.",
+   "name": "High-yield credit spread",
+   "now": 3.52,
+   "order": 1,
+   "trig": 5,
+   "unit": " pts",
+   "id": "hy"
   },
   {
    "dec": 1,
@@ -654,33 +675,14 @@
   },
   {
    "dec": 1,
-   "from": 2.9,
-   "means": "The clean test of whether oil was the cause. November reading.",
-   "name": "Core CPI",
-   "now": 2.9,
-   "order": 6,
-   "trig": 2,
+   "from": 4,
+   "means": "Forced home selling usually needs job losses. November reading.",
+   "name": "US unemployment rate",
+   "now": 4,
+   "order": 3,
+   "trig": 5,
    "unit": "%",
-   "id": "core"
-  },
-  {
-   "from": 124,
-   "means": "Removes most of the energy push in inflation. 29 December reading.",
-   "name": "Brent crude",
-   "now": 89.37,
-   "order": 7,
-   "pre": "$",
-   "trig": 70,
-   "id": "brent"
-  },
-  {
-   "from": 145,
-   "means": "Joint US and Japanese intervention becomes more likely. 29 December reading.",
-   "name": "Yen per dollar",
-   "now": 162.75,
-   "order": 8,
-   "trig": 165,
-   "id": "usdjpy"
+   "id": "unemp"
   },
   {
    "dec": 2,
@@ -693,17 +695,57 @@
    "id": "usdinr"
   },
   {
-   "dec": 1,
-   "from": 98,
-   "means": "The stage where a squeeze abroad gets serious. 29 December reading.",
-   "name": "Dollar index",
-   "now": 106.8,
-   "order": 10,
-   "trig": 112,
-   "id": "dxy"
+   "from": 145,
+   "means": "Joint US and Japanese intervention becomes more likely. 29 December reading.",
+   "name": "Yen per dollar",
+   "now": 162.75,
+   "order": 8,
+   "trig": 165,
+   "id": "usdjpy"
   }
  ],
  "banking": [
+  {
+   "asof": "2026-12-25",
+   "dec": 0,
+   "hi": 600,
+   "lo": 50,
+   "means": "Count for 2026. Mostly mergers arranged by the state, so they show weakness more than panic.",
+   "name": "Chinese village banks closed or merged in a year",
+   "now": 361,
+   "order": 6,
+   "unit": "",
+   "w": 15,
+   "id": "china"
+  },
+  {
+   "asof": "2026-12-28",
+   "dec": 1,
+   "hi": 550,
+   "lo": 1,
+   "log": true,
+   "means": "Seven banks in 2026, two in 2025, five in 2023 worth $549bn.",
+   "name": "Assets of US banks failed in the last 12 months",
+   "now": 7.3,
+   "order": 4,
+   "pre": "$",
+   "unit": "bn",
+   "w": 20,
+   "id": "failures"
+  },
+  {
+   "asof": "2026-09-30",
+   "dec": 0,
+   "hi": 35,
+   "lo": 5,
+   "means": "$486bn at US banks in Q3. This is what sank Silicon Valley Bank.",
+   "name": "Paper losses on bonds, share of core capital",
+   "now": 21,
+   "order": 5,
+   "unit": "%",
+   "w": 20,
+   "id": "losses"
+  },
   {
    "asof": "2026-12-28",
    "dec": 1,
@@ -744,75 +786,21 @@
    "unit": "bn",
    "w": 15,
    "id": "window"
-  },
-  {
-   "asof": "2026-12-28",
-   "dec": 1,
-   "hi": 550,
-   "lo": 1,
-   "log": true,
-   "means": "Seven banks in 2026, two in 2025, five in 2023 worth $549bn.",
-   "name": "Assets of US banks failed in the last 12 months",
-   "now": 7.3,
-   "order": 4,
-   "pre": "$",
-   "unit": "bn",
-   "w": 20,
-   "id": "failures"
-  },
-  {
-   "asof": "2026-09-30",
-   "dec": 0,
-   "hi": 35,
-   "lo": 5,
-   "means": "$486bn at US banks in Q3. This is what sank Silicon Valley Bank.",
-   "name": "Paper losses on bonds, share of core capital",
-   "now": 21,
-   "order": 5,
-   "unit": "%",
-   "w": 20,
-   "id": "losses"
-  },
-  {
-   "asof": "2026-12-25",
-   "dec": 0,
-   "hi": 600,
-   "lo": 50,
-   "means": "Count for 2026. Mostly mergers arranged by the state, so they show weakness more than panic.",
-   "name": "Chinese village banks closed or merged in a year",
-   "now": 361,
-   "order": 6,
-   "unit": "",
-   "w": 15,
-   "id": "china"
   }
  ],
  "leverage": [
   {
-   "asof": "2026-11-30",
-   "dec": 2,
-   "hi": 2.6,
-   "lo": 1,
-   "means": "$1.36 trillion after a record one-month fall. It was 2.41% in 2007.",
-   "name": "US margin debt, share of stock market value",
-   "now": 1.74,
-   "order": 1,
-   "unit": "%",
+   "asof": "2026-12-18",
+   "dec": 1,
+   "hi": 45,
+   "lo": 15,
+   "means": "The peak was 44 in 1999 to 2000.",
+   "name": "Share valuations (Shiller P/E)",
+   "now": 38.3,
+   "order": 4,
+   "unit": "",
    "w": 25,
-   "id": "margin"
-  },
-  {
-   "asof": "2026-03-31",
-   "dec": 0,
-   "hi": 100,
-   "lo": 0,
-   "means": "At a record in early 2026, says the Fed. Records start in 2013.",
-   "name": "Hedge fund borrowing, against its own history",
-   "now": 100,
-   "order": 2,
-   "unit": " of 100",
-   "w": 20,
-   "id": "hedge"
+   "id": "cape"
   },
   {
    "asof": "2026-06-30",
@@ -829,17 +817,30 @@
    "id": "etf"
   },
   {
-   "asof": "2026-12-18",
-   "dec": 1,
-   "hi": 45,
-   "lo": 15,
-   "means": "The peak was 44 in 1999 to 2000.",
-   "name": "Share valuations (Shiller P/E)",
-   "now": 38.3,
-   "order": 4,
-   "unit": "",
+   "asof": "2026-03-31",
+   "dec": 0,
+   "hi": 100,
+   "lo": 0,
+   "means": "At a record in early 2026, says the Fed. Records start in 2013.",
+   "name": "Hedge fund borrowing, against its own history",
+   "now": 100,
+   "order": 2,
+   "unit": " of 100",
+   "w": 20,
+   "id": "hedge"
+  },
+  {
+   "asof": "2026-11-30",
+   "dec": 2,
+   "hi": 2.6,
+   "lo": 1,
+   "means": "$1.36 trillion after a record one-month fall. It was 2.41% in 2007.",
+   "name": "US margin debt, share of stock market value",
+   "now": 1.74,
+   "order": 1,
+   "unit": "%",
    "w": 25,
-   "id": "cape"
+   "id": "margin"
   },
   {
    "asof": "2026-12-21",
@@ -857,74 +858,74 @@
  ],
  "refi": [
   {
-   "id": "weak",
-   "order": 1,
-   "name": "Weakest companies' debt due in 2028",
-   "now": 222,
-   "lo": 60,
-   "hi": 350,
-   "w": 25,
-   "pre": "$",
-   "unit": "bn",
+   "asof": "2026-02-09",
    "dec": 0,
-   "asof": "2026-10-29",
-   "means": "Rated B- or lower, worldwide. Only $61bn is due in 2027. They usually refinance a year early, so the strain starts in 2027."
-  },
-  {
-   "id": "gap",
-   "order": 2,
-   "name": "Extra interest when risky bonds are renewed",
-   "now": 1.7,
-   "lo": 0,
-   "hi": 4,
-   "w": 30,
-   "pre": "",
-   "unit": " pts",
-   "dec": 1,
-   "asof": "2026-12-04",
-   "means": "From about 5.3% to 7%, leaving out the very weakest companies. Those could see their rate double."
-  },
-  {
-   "id": "cre",
-   "order": 3,
+   "hi": 1000,
+   "lo": 400,
+   "means": "Down from $875bn in 2026, but some counts are nearly twice as high. Banks have begun tightening again.",
    "name": "US commercial property loans due in 2027",
    "now": 652,
-   "lo": 400,
-   "hi": 1000,
-   "w": 20,
+   "order": 3,
    "pre": "$",
    "unit": "bn",
-   "dec": 0,
-   "asof": "2026-02-09",
-   "means": "Down from $875bn in 2026, but some counts are nearly twice as high. Banks have begun tightening again."
+   "w": 20,
+   "id": "cre"
   },
   {
-   "id": "tsy",
-   "order": 4,
-   "name": "US government debt due within a year",
-   "now": 34.5,
-   "lo": 25,
-   "hi": 40,
-   "w": 15,
-   "pre": "",
-   "unit": "%",
+   "asof": "2026-12-04",
    "dec": 1,
-   "asof": "2026-11-30",
-   "means": "$11.2 trillion. Most is short-term bills that already pay close to today's rates."
-  },
-  {
-   "id": "tgap",
-   "order": 5,
-   "name": "Extra interest when that debt is renewed",
-   "now": 0.79,
+   "hi": 4,
    "lo": 0,
-   "hi": 2.5,
-   "w": 10,
+   "means": "From about 5.3% to 7%, leaving out the very weakest companies. Those could see their rate double.",
+   "name": "Extra interest when risky bonds are renewed",
+   "now": 1.7,
+   "order": 2,
    "pre": "",
    "unit": " pts",
-   "dec": 2,
+   "w": 30,
+   "id": "gap"
+  },
+  {
    "asof": "2026-10-31",
-   "means": "From about 3.5% to 4.3%, or some $87bn a year."
+   "dec": 2,
+   "hi": 2.5,
+   "lo": 0,
+   "means": "From about 3.5% to 4.3%, or some $87bn a year.",
+   "name": "Extra interest when that debt is renewed",
+   "now": 0.79,
+   "order": 5,
+   "pre": "",
+   "unit": " pts",
+   "w": 10,
+   "id": "tgap"
+  },
+  {
+   "asof": "2026-11-30",
+   "dec": 1,
+   "hi": 40,
+   "lo": 25,
+   "means": "$11.2 trillion. Most is short-term bills that already pay close to today's rates.",
+   "name": "US government debt due within a year",
+   "now": 34.5,
+   "order": 4,
+   "pre": "",
+   "unit": "%",
+   "w": 15,
+   "id": "tsy"
+  },
+  {
+   "asof": "2026-10-29",
+   "dec": 0,
+   "hi": 350,
+   "lo": 60,
+   "means": "Rated B- or lower, worldwide. Only $61bn is due in 2027. They usually refinance a year early, so the strain starts in 2027.",
+   "name": "Weakest companies' debt due in 2028",
+   "now": 222,
+   "order": 1,
+   "pre": "$",
+   "unit": "bn",
+   "w": 25,
+   "id": "weak"
   }
  ],
  "aidebt": [
@@ -943,20 +944,6 @@
    "id": "capex"
   },
   {
-   "asof": "2026-11-28",
-   "dec": 1,
-   "hi": 3,
-   "lo": 0.2,
-   "means": "$599bn worldwide by late November, already a record. Other counts run to $680bn.",
-   "name": "New AI debt in 2026, share of US GDP",
-   "now": 1.8,
-   "order": 2,
-   "pre": "",
-   "unit": "%",
-   "w": 25,
-   "id": "issue"
-  },
-  {
    "asof": "2026-09-30",
    "dec": 0,
    "hi": 150,
@@ -969,20 +956,6 @@
    "unit": "%",
    "w": 25,
    "id": "cash"
-  },
-  {
-   "asof": "2026-11-26",
-   "dec": 0,
-   "hi": 20,
-   "lo": 2,
-   "means": "Just over $4 trillion, including leases and guarantees kept off the books. Railroad bonds were about 19% in 1873.",
-   "name": "Big tech debt and commitments, share of US GDP",
-   "now": 12,
-   "order": 4,
-   "pre": "",
-   "unit": "%",
-   "w": 25,
-   "id": "total"
   },
   {
    "asof": "2026-11-29",
@@ -999,6 +972,20 @@
    "id": "chips"
   },
   {
+   "asof": "2026-11-28",
+   "dec": 1,
+   "hi": 3,
+   "lo": 0.2,
+   "means": "$599bn worldwide by late November, already a record. Other counts run to $680bn.",
+   "name": "New AI debt in 2026, share of US GDP",
+   "now": 1.8,
+   "order": 2,
+   "pre": "",
+   "unit": "%",
+   "w": 25,
+   "id": "issue"
+  },
+  {
    "asof": "2026-12-04",
    "dec": 2,
    "hi": 5,
@@ -1011,6 +998,20 @@
    "unit": " pts",
    "w": 25,
    "id": "price"
+  },
+  {
+   "asof": "2026-11-26",
+   "dec": 0,
+   "hi": 20,
+   "lo": 2,
+   "means": "Just over $4 trillion, including leases and guarantees kept off the books. Railroad bonds were about 19% in 1873.",
+   "name": "Big tech debt and commitments, share of US GDP",
+   "now": 12,
+   "order": 4,
+   "pre": "",
+   "unit": "%",
+   "w": 25,
+   "id": "total"
   }
  ],
  "demand": [
@@ -1018,29 +1019,15 @@
    "asof": "2026-11-30",
    "dec": 1,
    "hi": -20,
-   "lo": 15,
-   "means": "To the US +40%, the EU +25% and Southeast Asia +45%. AI hardware leads: chip exports rose 122%.",
-   "name": "China's exports, change on a year",
-   "now": 30.2,
-   "order": 1,
+   "lo": 2,
+   "means": "Shows the property slump. Rolled steel output fell 2.8%.",
+   "name": "China's cement output, change on a year",
+   "now": -11.9,
+   "order": 5,
    "pre": "",
    "unit": "%",
-   "w": 20,
-   "id": "exports"
-  },
-  {
-   "asof": "2026-10-31",
-   "dec": 1,
-   "hi": -6,
-   "lo": 4,
-   "means": "January to October. Europe, Japan and North America are weak.",
-   "name": "Copper use outside China, change on a year",
-   "now": -0.5,
-   "order": 2,
-   "pre": "",
-   "unit": "%",
-   "w": 20,
-   "id": "cuworld"
+   "w": 15,
+   "id": "cement"
   },
   {
    "asof": "2026-10-31",
@@ -1057,32 +1044,32 @@
    "id": "cuchina"
   },
   {
-   "asof": "2026-12-12",
+   "asof": "2026-10-31",
    "dec": 1,
-   "hi": -4,
-   "lo": 2,
-   "means": "Mostly high prices and lost supply, so it counts for less here.",
-   "name": "World oil use, change in 2026",
-   "now": -2.2,
-   "order": 4,
+   "hi": -6,
+   "lo": 4,
+   "means": "January to October. Europe, Japan and North America are weak.",
+   "name": "Copper use outside China, change on a year",
+   "now": -0.5,
+   "order": 2,
    "pre": "",
    "unit": "%",
-   "w": 10,
-   "id": "oil"
+   "w": 20,
+   "id": "cuworld"
   },
   {
    "asof": "2026-11-30",
    "dec": 1,
    "hi": -20,
-   "lo": 2,
-   "means": "Shows the property slump. Rolled steel output fell 2.8%.",
-   "name": "China's cement output, change on a year",
-   "now": -11.9,
-   "order": 5,
+   "lo": 15,
+   "means": "To the US +40%, the EU +25% and Southeast Asia +45%. AI hardware leads: chip exports rose 122%.",
+   "name": "China's exports, change on a year",
+   "now": 30.2,
+   "order": 1,
    "pre": "",
    "unit": "%",
-   "w": 15,
-   "id": "cement"
+   "w": 20,
+   "id": "exports"
   },
   {
    "asof": "2026-11-30",
@@ -1111,114 +1098,100 @@
    "unit": "%",
    "w": 15,
    "id": "insolv"
+  },
+  {
+   "asof": "2026-12-12",
+   "dec": 1,
+   "hi": -4,
+   "lo": 2,
+   "means": "Mostly high prices and lost supply, so it counts for less here.",
+   "name": "World oil use, change in 2026",
+   "now": -2.2,
+   "order": 4,
+   "pre": "",
+   "unit": "%",
+   "w": 10,
+   "id": "oil"
   }
  ],
  "countries": [
   {
-   "id": "us",
-   "order": 1,
-   "name": "United States",
-   "factory": 52.2,
-   "oil": -0.6,
-   "month": "Dec"
-  },
-  {
-   "id": "china",
-   "order": 2,
-   "name": "China",
    "factory": 51.6,
+   "month": "Nov",
+   "name": "China",
    "oil": -3.6,
-   "month": "Nov"
+   "order": 2,
+   "id": "china"
   },
   {
-   "id": "japan",
-   "order": 3,
-   "name": "Japan",
-   "factory": 54.8,
-   "oil": -4.5,
-   "month": "Dec"
-  },
-  {
-   "id": "india",
-   "order": 4,
-   "name": "India",
-   "factory": 56.5,
-   "oil": -2.8,
-   "month": "Dec"
-  },
-  {
-   "id": "euro",
-   "order": 5,
+   "factory": 52.1,
+   "month": "Dec",
    "name": "Euro area",
-   "factory": 52.1,
    "oil": -1.6,
-   "month": "Dec"
+   "order": 5,
+   "id": "euro"
   },
   {
-   "id": "germany",
-   "order": 6,
-   "name": "Germany",
-   "factory": 52.1,
-   "month": "Dec"
-  },
-  {
-   "id": "france",
-   "order": 7,
-   "name": "France",
    "factory": 48.7,
-   "month": "Dec"
+   "month": "Dec",
+   "name": "France",
+   "order": 7,
+   "id": "france"
   },
   {
-   "id": "italy",
-   "order": 8,
-   "name": "Italy",
+   "factory": 52.1,
+   "month": "Dec",
+   "name": "Germany",
+   "order": 6,
+   "id": "germany"
+  },
+  {
+   "factory": 56.5,
+   "month": "Dec",
+   "name": "India",
+   "oil": -2.8,
+   "order": 4,
+   "id": "india"
+  },
+  {
    "factory": 50.6,
-   "month": "Nov"
+   "month": "Nov",
+   "name": "Italy",
+   "order": 8,
+   "id": "italy"
   },
   {
-   "id": "spain",
-   "order": 9,
-   "name": "Spain",
+   "factory": 54.8,
+   "month": "Dec",
+   "name": "Japan",
+   "oil": -4.5,
+   "order": 3,
+   "id": "japan"
+  },
+  {
    "factory": 52.3,
-   "month": "Nov"
+   "month": "Nov",
+   "name": "Spain",
+   "order": 9,
+   "id": "spain"
   },
   {
-   "id": "uk",
-   "order": 10,
-   "name": "United Kingdom",
    "factory": 51.5,
-   "month": "Dec"
+   "month": "Dec",
+   "name": "United Kingdom",
+   "order": 10,
+   "id": "uk"
+  },
+  {
+   "factory": 52.2,
+   "month": "Dec",
+   "name": "United States",
+   "oil": -0.6,
+   "order": 1,
+   "id": "us"
   }
  ],
  "geo": [
-  {
-   "asof": "2026-11-30",
-   "dec": 0,
-   "hi": 300,
-   "lo": 70,
-   "means": "The middle reading since 1985 is 93. It hit 330 in March, when the Iran war began. The strike on Cuba came later.",
-   "name": "Geopolitical Risk index, from newspapers",
-   "now": 119,
-   "order": 1,
-   "pre": "",
-   "unit": "",
-   "w": 20,
-   "id": "gpr"
-  },
-  {
-   "asof": "2026-11-26",
-   "dec": 1,
-   "hi": 20,
-   "lo": 2.4,
-   "means": "Up from 2.4% in 2024. Tariffs proposed in November would take it to 13.9%.",
-   "name": "Average US tariff",
-   "now": 11.2,
-   "order": 2,
-   "pre": "",
-   "unit": "%",
-   "w": 20,
-   "id": "tariff"
-  },
   {
    "asof": "2026-06-30",
    "dec": 1,
@@ -1234,18 +1207,32 @@
    "id": "curbs"
   },
   {
-   "asof": "2026-12-07",
+   "asof": "2026-11-30",
    "dec": 0,
-   "hi": 500,
-   "lo": 40,
-   "means": "Based on newspapers. High, but well short of an extreme.",
-   "name": "Trade policy uncertainty, 30-day average",
-   "now": 194,
-   "order": 4,
+   "hi": 300,
+   "lo": 70,
+   "means": "The middle reading since 1985 is 93. It hit 330 in March, when the Iran war began. The strike on Cuba came later.",
+   "name": "Geopolitical Risk index, from newspapers",
+   "now": 119,
+   "order": 1,
    "pre": "",
    "unit": "",
+   "w": 20,
+   "id": "gpr"
+  },
+  {
+   "asof": "2026-12-21",
+   "dec": 1,
+   "hi": 10,
+   "lo": 0.25,
+   "means": "Share of the ship's value. It was about 0.25% before the Iran war.",
+   "name": "War insurance for one trip through Hormuz",
+   "now": 7,
+   "order": 6,
+   "pre": "",
+   "unit": "%",
    "w": 15,
-   "id": "tpu"
+   "id": "hormuz"
   },
   {
    "asof": "2026-12-28",
@@ -1262,18 +1249,32 @@
    "id": "strikes"
   },
   {
-   "asof": "2026-12-21",
+   "asof": "2026-11-26",
    "dec": 1,
-   "hi": 10,
-   "lo": 0.25,
-   "means": "Share of the ship's value. It was about 0.25% before the Iran war.",
-   "name": "War insurance for one trip through Hormuz",
-   "now": 7,
-   "order": 6,
+   "hi": 20,
+   "lo": 2.4,
+   "means": "Up from 2.4% in 2024. Tariffs proposed in November would take it to 13.9%.",
+   "name": "Average US tariff",
+   "now": 11.2,
+   "order": 2,
    "pre": "",
    "unit": "%",
+   "w": 20,
+   "id": "tariff"
+  },
+  {
+   "asof": "2026-12-07",
+   "dec": 0,
+   "hi": 500,
+   "lo": 40,
+   "means": "Based on newspapers. High, but well short of an extreme.",
+   "name": "Trade policy uncertainty, 30-day average",
+   "now": 194,
+   "order": 4,
+   "pre": "",
+   "unit": "",
    "w": 15,
-   "id": "hormuz"
+   "id": "tpu"
   }
  ],
  "events": [
@@ -1292,32 +1293,6 @@
    "title": "US forces enter Venezuela and capture Maduro",
    "url": "https://en.wikipedia.org/wiki/International_reactions_to_the_2026_United_States_intervention_in_Venezuela",
    "id": "001"
-  },
-  {
-   "id": "2026-01-29-20",
-   "date": "2026-01-29",
-   "kind": "data",
-   "title": "US debt sales in January draw bids 3.1% above usual",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 1.4 points below usual, and the share left to dealers was 2.1 points below usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": -0.5,
-     "to": 3.1
-    },
-    {
-     "p": "auctions/outside",
-     "from": -2.0,
-     "to": -1.4
-    },
-    {
-     "p": "auctions/dealers",
-     "from": -1.7,
-     "to": -2.1
-    }
-   ]
   },
   {
    "date": "2026-01-31",
@@ -1382,32 +1357,6 @@
    "title": "US Supreme Court strikes down emergency tariffs",
    "url": "https://budgetlab.yale.edu/research/state-tariffs-february-21-2026",
    "id": "005"
-  },
-  {
-   "id": "2026-02-26-20",
-   "date": "2026-02-26",
-   "kind": "data",
-   "title": "US debt sales in February draw bids 1.2% below usual",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 3.7 points below usual, and the share left to dealers was as usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": 3.1,
-     "to": -1.2
-    },
-    {
-     "p": "auctions/outside",
-     "from": -1.4,
-     "to": -3.7
-    },
-    {
-     "p": "auctions/dealers",
-     "from": -2.1,
-     "to": 0.0
-    }
-   ]
   },
   {
    "date": "2026-02-28",
@@ -1552,32 +1501,6 @@
    "title": "Hormuz insurance quotes reach 7.5% to 10% for risky ships",
    "url": "https://thebostonreport.com/2026/10/18/strait-of-hormuz-war-risk-insurance-rates-explained/",
    "id": "014"
-  },
-  {
-   "id": "2026-03-26-20",
-   "date": "2026-03-26",
-   "kind": "data",
-   "title": "US debt sales in March draw bids 1.9% below usual",
-   "note": "Over the last seven note and bond sales. Outside investors' share was as usual, and the share left to dealers was 3.3 points above usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": -1.2,
-     "to": -1.9
-    },
-    {
-     "p": "auctions/outside",
-     "from": -3.7,
-     "to": 0.0
-    },
-    {
-     "p": "auctions/dealers",
-     "from": 0.0,
-     "to": 3.3
-    }
-   ]
   },
   {
    "date": "2026-03-27",
@@ -1740,32 +1663,6 @@
    "id": "024"
   },
   {
-   "id": "2026-04-28-20",
-   "date": "2026-04-28",
-   "kind": "data",
-   "title": "US debt sales in April draw about the usual bids",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 1.4 points above usual, and the share left to dealers was as usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": -1.9,
-     "to": 0.1
-    },
-    {
-     "p": "auctions/outside",
-     "from": 0.0,
-     "to": 1.4
-    },
-    {
-     "p": "auctions/dealers",
-     "from": 3.3,
-     "to": 0.0
-    }
-   ]
-  },
-  {
    "date": "2026-04-30",
    "kind": "data",
    "moves": [
@@ -1860,58 +1757,6 @@
    "title": "China's exports are up 14.1% on a year in April",
    "url": "https://www.investing.com/economic-calendar/china-exports-yoy-595",
    "id": "030"
-  },
-  {
-   "id": "2026-05-20-30",
-   "date": "2026-05-20",
-   "kind": "data",
-   "title": "Chips supply 27% of China's export growth in the three months to April",
-   "note": "Chip exports were 27% higher than in the three months before. Average export prices on a year earlier: cars 0.3% higher, steel 1.8% higher, in dollars.",
-   "src": "China customs, via ChinaData",
-   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
-   "moves": [
-    {
-     "p": "chinaexp/carprice",
-     "from": 5.1,
-     "to": 0.3
-    },
-    {
-     "p": "chinaexp/steelprice",
-     "from": -1.5,
-     "to": 1.8
-    },
-    {
-     "p": "chinaexp/aishare",
-     "from": 25,
-     "to": 27
-    }
-   ]
-  },
-  {
-   "id": "2026-05-28-20",
-   "date": "2026-05-28",
-   "kind": "data",
-   "title": "US debt sales in May draw bids 2.0% below usual",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 3.7 points above usual, and the share left to dealers was 0.7 points above usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": 0.1,
-     "to": -2.0
-    },
-    {
-     "p": "auctions/outside",
-     "from": 1.4,
-     "to": 3.7
-    },
-    {
-     "p": "auctions/dealers",
-     "from": 0.0,
-     "to": 0.7
-    }
-   ]
   },
   {
    "date": "2026-05-31",
@@ -2031,63 +1876,6 @@
    "id": "037"
   },
   {
-   "id": "2026-06-20-30",
-   "date": "2026-06-20",
-   "kind": "data",
-   "title": "Chips supply 42% of China's export growth in the three months to May",
-   "note": "Chip exports were 46% higher than in the three months before. Average export prices on a year earlier: cars 1.4% lower, steel 0.2% lower, in dollars.",
-   "src": "China customs, via ChinaData",
-   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
-   "moves": [
-    {
-     "p": "chinaexp/carprice",
-     "from": 0.3,
-     "to": -1.4
-    },
-    {
-     "p": "chinaexp/steelprice",
-     "from": 1.8,
-     "to": -0.2
-    },
-    {
-     "p": "chinaexp/aishare",
-     "from": 27,
-     "to": 42
-    },
-    {
-     "p": "chinaexp/chipval",
-     "from": 27,
-     "to": 46
-    }
-   ]
-  },
-  {
-   "id": "2026-06-25-20",
-   "date": "2026-06-25",
-   "kind": "data",
-   "title": "US debt sales in June draw bids 0.8% above usual",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 0.1 points above usual, and the share left to dealers was 0.5 points above usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": -2.0,
-     "to": 0.8
-    },
-    {
-     "p": "auctions/outside",
-     "from": 3.7,
-     "to": 0.1
-    },
-    {
-     "p": "auctions/dealers",
-     "from": 0.7,
-     "to": 0.5
-    }
-   ]
-  },
-  {
    "date": "2026-06-30",
    "kind": "data",
    "moves": [
@@ -2120,16 +1908,6 @@
    "id": "039"
   },
   {
-   "date": "2026-07-09",
-   "kind": "news",
-   "note": "It cited AI spending, rising debt and negative cash flow. The effect on borrowing costs shows up in November.",
-   "src": "S&P Global Ratings",
-   "tag": "aidebt",
-   "title": "S&P cuts Oracle to one step above junk",
-   "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101695609",
-   "id": "2026-07-09-1"
-  },
-  {
    "date": "2026-07-14",
    "kind": "data",
    "moves": [
@@ -2144,37 +1922,6 @@
    "title": "China's exports are up 27% on a year in June",
    "url": "https://www.investing.com/economic-calendar/china-exports-yoy-595",
    "id": "040"
-  },
-  {
-   "id": "2026-07-20-30",
-   "date": "2026-07-20",
-   "kind": "data",
-   "title": "Chips supply 29% of China's export growth in the three months to June",
-   "note": "Chip exports were 45% higher than in the three months before. Average export prices on a year earlier: cars 3.2% lower, steel 1.4% higher, in dollars.",
-   "src": "China customs, via ChinaData",
-   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
-   "moves": [
-    {
-     "p": "chinaexp/carprice",
-     "from": -1.4,
-     "to": -3.2
-    },
-    {
-     "p": "chinaexp/steelprice",
-     "from": -0.2,
-     "to": 1.4
-    },
-    {
-     "p": "chinaexp/aishare",
-     "from": 42,
-     "to": 29
-    },
-    {
-     "p": "chinaexp/chipval",
-     "from": 46,
-     "to": 45
-    }
-   ]
   },
   {
    "date": "2026-07-22",
@@ -2207,32 +1954,6 @@
    "title": "The 150-day US tariff expires and new ones replace most of it",
    "url": "https://budgetlab.yale.edu/sites/default/files/page_to_pdf/1568/publication_1568.pdf",
    "id": "042"
-  },
-  {
-   "id": "2026-07-28-20",
-   "date": "2026-07-28",
-   "kind": "data",
-   "title": "US debt sales in July draw about the usual bids",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 5.1 points above usual, and the share left to dealers was 0.6 points below usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": 0.8,
-     "to": 0.3
-    },
-    {
-     "p": "auctions/outside",
-     "from": 0.1,
-     "to": 5.1
-    },
-    {
-     "p": "auctions/dealers",
-     "from": 0.5,
-     "to": -0.6
-    }
-   ]
   },
   {
    "date": "2026-07-31",
@@ -2299,63 +2020,6 @@
    "id": "046"
   },
   {
-   "id": "2026-08-20-30",
-   "date": "2026-08-20",
-   "kind": "data",
-   "title": "Chips supply 27% of China's export growth in the three months to July",
-   "note": "Chip exports were 40% higher than in the three months before. Average export prices on a year earlier: cars 0.8% lower, steel 1.5% higher, in dollars.",
-   "src": "China customs, via ChinaData",
-   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
-   "moves": [
-    {
-     "p": "chinaexp/carprice",
-     "from": -3.2,
-     "to": -0.8
-    },
-    {
-     "p": "chinaexp/steelprice",
-     "from": 1.4,
-     "to": 1.5
-    },
-    {
-     "p": "chinaexp/aishare",
-     "from": 29,
-     "to": 27
-    },
-    {
-     "p": "chinaexp/chipval",
-     "from": 45,
-     "to": 40
-    }
-   ]
-  },
-  {
-   "id": "2026-08-27-20",
-   "date": "2026-08-27",
-   "kind": "data",
-   "title": "US debt sales in August draw about the usual bids",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 1.2 points above usual, and the share left to dealers was 0.4 points below usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": 0.3,
-     "to": 0.1
-    },
-    {
-     "p": "auctions/outside",
-     "from": 5.1,
-     "to": 1.2
-    },
-    {
-     "p": "auctions/dealers",
-     "from": -0.6,
-     "to": -0.4
-    }
-   ]
-  },
-  {
    "date": "2026-08-31",
    "kind": "data",
    "moves": [
@@ -2418,63 +2082,6 @@
    "title": "The Fed raises rates for the first time in 2026",
    "url": "https://www.schaeffersresearch.com/content/news/2026/12/09/a-look-back-at-the-feds-2026-interest-rate-decisions",
    "id": "050"
-  },
-  {
-   "id": "2026-09-20-30",
-   "date": "2026-09-20",
-   "kind": "data",
-   "title": "Chips supply 26% of China's export growth in the three months to August",
-   "note": "Chip exports were 23% higher than in the three months before. Average export prices on a year earlier: cars 1.4% higher, steel 2.9% higher, in dollars.",
-   "src": "China customs, via ChinaData",
-   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
-   "moves": [
-    {
-     "p": "chinaexp/carprice",
-     "from": -0.8,
-     "to": 1.4
-    },
-    {
-     "p": "chinaexp/steelprice",
-     "from": 1.5,
-     "to": 2.9
-    },
-    {
-     "p": "chinaexp/aishare",
-     "from": 27,
-     "to": 26
-    },
-    {
-     "p": "chinaexp/chipval",
-     "from": 40,
-     "to": 23
-    }
-   ]
-  },
-  {
-   "id": "2026-09-24-20",
-   "date": "2026-09-24",
-   "kind": "data",
-   "title": "US debt sales in September draw bids 1.2% above usual",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 1.5 points below usual, and the share left to dealers was 0.5 points below usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": 0.1,
-     "to": 1.2
-    },
-    {
-     "p": "auctions/outside",
-     "from": 1.2,
-     "to": -1.5
-    },
-    {
-     "p": "auctions/dealers",
-     "from": -0.4,
-     "to": -0.5
-    }
-   ]
   },
   {
    "date": "2026-09-25",
@@ -2557,22 +2164,6 @@
    "id": "055"
   },
   {
-   "date": "2026-09-30",
-   "kind": "data",
-   "moves": [
-    {
-     "from": 6,
-     "p": "credit/private",
-     "to": 6.3
-    }
-   ],
-   "note": "Up from 6.0% in the second quarter.",
-   "src": "Fitch, via The Lead",
-   "title": "US private credit defaults reach a record 6.3%",
-   "url": "https://theleadpc.com/middle-market-private-credit-11-9-2026/",
-   "id": "2026-09-30-9"
-  },
-  {
    "date": "2026-10-07",
    "kind": "news",
    "moves": [
@@ -2603,121 +2194,6 @@
    "title": "China's exports are up 36.3% on a year in September",
    "url": "https://www.investing.com/economic-calendar/china-exports-yoy-595",
    "id": "057"
-  },
-  {
-   "id": "2026-10-20-30",
-   "date": "2026-10-20",
-   "kind": "data",
-   "title": "Chips supply 25% of China's export growth in the three months to September",
-   "note": "Chip exports were 19% higher than in the three months before. Average export prices on a year earlier: cars 3.4% higher, steel 4.5% higher, in dollars.",
-   "src": "China customs, via ChinaData",
-   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
-   "moves": [
-    {
-     "p": "chinaexp/carprice",
-     "from": 1.4,
-     "to": 3.4
-    },
-    {
-     "p": "chinaexp/steelprice",
-     "from": 2.9,
-     "to": 4.5
-    },
-    {
-     "p": "chinaexp/aishare",
-     "from": 26,
-     "to": 25
-    },
-    {
-     "p": "chinaexp/chipval",
-     "from": 23,
-     "to": 19
-    }
-   ]
-  },
-  {
-   "date": "2026-10-22",
-   "kind": "data",
-   "moves": [
-    {
-     "from": 26.9,
-     "p": "credit/bankrupt",
-     "to": 27.1
-    }
-   ],
-   "note": "Up 12.5% on a year earlier. The rise to June was 17%.",
-   "src": "US Courts",
-   "title": "US business bankruptcies reach 27,054 in a year",
-   "url": "https://www.uscourts.gov/data-news/judiciary-news/2026/10/22/bankruptcy-filings-increase-114-percent",
-   "id": "2026-10-22-9"
-  },
-  {
-   "id": "2026-10-23-9",
-   "date": "2026-10-23",
-   "kind": "data",
-   "title": "About 30% of Chinese industrial firms are losing money this year",
-   "note": "That is double the share in 2018, by a Capital Economics estimate. Exports kept growing over the same period.",
-   "src": "IANS, citing Capital Economics",
-   "url": "https://english.punjabkesari.com/india/number-of-loss-making-firms-in-china-surge-amid-demand-slump",
-   "tag": "china"
-  },
-  {
-   "date": "2026-10-26",
-   "kind": "data",
-   "moves": [
-    {
-     "from": 8,
-     "p": "credit/weekly",
-     "to": 14
-    }
-   ],
-   "note": "S&P count, worldwide. US companies made up nine of the 14.",
-   "src": "S&P Global Ratings",
-   "title": "Weekly rating downgrades rise to 14 from 8 early in the month",
-   "url": "https://www.spglobal.com/ratings/en/research/credit-market-research",
-   "id": "2026-10-26-1"
-  },
-  {
-   "date": "2026-10-28",
-   "kind": "data",
-   "moves": [
-    {
-     "from": 6,
-     "p": "demand/insolv",
-     "to": 5
-    }
-   ],
-   "note": "Allianz Trade expects 5% more worldwide in 2026, against 6% in its June forecast, then 1% more in 2027.",
-   "src": "Allianz Trade",
-   "title": "Business failures are heading for a fifth yearly rise",
-   "url": "https://www.allianz-trade.com/en_GB/newsroom/allianz-trade-insolvency-report-h2-2026.html",
-   "id": "2026-10-28-9"
-  },
-  {
-   "id": "2026-10-29-20",
-   "date": "2026-10-29",
-   "kind": "data",
-   "title": "US debt sales in October draw bids 2.2% above usual",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 2.9 points below usual, and the share left to dealers was 2.4 points below usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": 1.2,
-     "to": 2.2
-    },
-    {
-     "p": "auctions/outside",
-     "from": -1.5,
-     "to": -2.9
-    },
-    {
-     "p": "auctions/dealers",
-     "from": -0.5,
-     "to": -2.4
-    }
-   ]
   },
   {
    "date": "2026-10-31",
@@ -2784,22 +2260,6 @@
    "id": "061"
   },
   {
-   "date": "2026-11-02",
-   "kind": "news",
-   "moves": [
-    {
-     "from": 1.45,
-     "p": "aidebt/price",
-     "to": 3.1
-    }
-   ],
-   "note": "It paid 1.45 points in February. The new bonds carry an 8% coupon.",
-   "src": "itbehere.com, citing Bank of America",
-   "title": "Oracle pays 3.1 points over Treasuries for 10-year money",
-   "url": "https://ifttt.itbehere.com/2026/12/20/658-billion-and-counting-ais-2026-debt-machine-has-moved-from-microsoft-to-junk-rated-bitcoin-miners-paying-10/",
-   "id": "2026-11-02-1"
-  },
-  {
    "date": "2026-11-10",
    "kind": "data",
    "moves": [
@@ -2825,53 +2285,6 @@
    "id": "063"
   },
   {
-   "id": "2026-11-20-30",
-   "date": "2026-11-20",
-   "kind": "data",
-   "title": "Chips supply 23% of China's export growth in the three months to October",
-   "note": "Chip exports were 12% higher than in the three months before. Average export prices on a year earlier: cars 3.7% higher, steel 6.2% higher, in dollars.",
-   "src": "China customs, via ChinaData",
-   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
-   "moves": [
-    {
-     "p": "chinaexp/carprice",
-     "from": 3.4,
-     "to": 3.7
-    },
-    {
-     "p": "chinaexp/steelprice",
-     "from": 4.5,
-     "to": 6.2
-    },
-    {
-     "p": "chinaexp/aishare",
-     "from": 25,
-     "to": 23
-    },
-    {
-     "p": "chinaexp/chipval",
-     "from": 19,
-     "to": 12
-    }
-   ]
-  },
-  {
-   "date": "2026-11-24",
-   "kind": "news",
-   "moves": [
-    {
-     "from": 15,
-     "p": "credit/coreweave",
-     "to": 17.9
-    }
-   ],
-   "note": "Its credit ratings had not been cut. It later raised $3bn linked to its shares instead of borrowing more.",
-   "src": "PitchBook",
-   "title": "CoreWeave's bonds fall to a yield of about 17.9%",
-   "url": "https://pitchbook.com/news/articles/choosing-equity-over-more-debt-coreweave-raises-3b-to-continue-buildout",
-   "id": "2026-11-24-1"
-  },
-  {
    "date": "2026-11-25",
    "kind": "news",
    "moves": [
@@ -2887,32 +2300,6 @@
    "title": "The US proposes more tariffs, lifting the average to 13.9%",
    "url": "https://www.edwardconard.com/macro-roundup/the-state-of-u-s-tariffs-november-25-2026/",
    "id": "064"
-  },
-  {
-   "id": "2026-11-25-20",
-   "date": "2026-11-25",
-   "kind": "data",
-   "title": "US debt sales in November draw bids 1.4% below usual",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 6.0 points below usual, and the share left to dealers was 1.1 points below usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": 2.2,
-     "to": -1.4
-    },
-    {
-     "p": "auctions/outside",
-     "from": -2.9,
-     "to": -6.0
-    },
-    {
-     "p": "auctions/dealers",
-     "from": -2.4,
-     "to": -1.1
-    }
-   ]
   },
   {
    "date": "2026-11-27",
@@ -3011,38 +2398,6 @@
    "id": "070"
   },
   {
-   "id": "2026-11-30-31",
-   "date": "2026-11-30",
-   "kind": "data",
-   "title": "Chinese carmakers' profits are down 26% in ten months",
-   "note": "They were down 16% in the eight months to August.",
-   "src": "National Bureau of Statistics, via Market Intel Labs",
-   "url": "https://marketintellabs.com/research/china-industrial-profits-growth-slows-november",
-   "moves": [
-    {
-     "p": "chinaexp/autoprofit",
-     "from": -16.0,
-     "to": -26.0
-    }
-   ]
-  },
-  {
-   "date": "2026-11-30",
-   "kind": "data",
-   "moves": [
-    {
-     "from": 6.3,
-     "p": "credit/private",
-     "to": 5.8
-    }
-   ],
-   "note": "The first reading below 6% since March.",
-   "src": "Fitch, via Global Finance",
-   "title": "US private credit defaults ease to 5.8%",
-   "url": "https://gfmag.com/private-credit/private-credit-defaults-ease-but-fitch-sees-little-relief-in-2027/",
-   "id": "2026-11-30-9"
-  },
-  {
    "date": "2026-12-01",
    "kind": "data",
    "moves": [
@@ -3059,26 +2414,6 @@
    "id": "071"
   },
   {
-   "date": "2026-12-01",
-   "kind": "data",
-   "note": "Job openings rose to 7.74 million. In the information sector the layoff rate rose from 1.8% to 2.7%.",
-   "src": "economyfacts.us, on the BLS report",
-   "tag": "mkt",
-   "title": "US layoffs fall to 1.57 million in October, lowest since June 2024",
-   "url": "https://economyfacts.us/releases/jolts/2026-10",
-   "id": "2026-12-01-1"
-  },
-  {
-   "date": "2026-12-03",
-   "kind": "data",
-   "note": "The highest November since 2022, with AI blamed for 28%. Cuts for the year so far are down 41%.",
-   "src": "4 Corner Resources, on the Challenger report",
-   "tag": "mkt",
-   "title": "US employers announce 75,321 job cuts in November",
-   "url": "https://www.4cornerresources.com/job-market-news/challenger-november-job-cuts-75321-2026/",
-   "id": "2026-12-03-1"
-  },
-  {
    "date": "2026-12-04",
    "kind": "news",
    "note": "Investors asked for about 15% back. No index measures this. It is judged on the Evidence page.",
@@ -3087,48 +2422,6 @@
    "title": "Cliffwater's $30bn credit fund caps withdrawals for a fourth quarter",
    "url": "https://admiralmarkets.com/analytics/traders-blog/private-credit-redemptions-ai-debt-december-2026",
    "id": "072"
-  },
-  {
-   "date": "2026-12-04",
-   "kind": "news",
-   "moves": [
-    {
-     "from": 3.1,
-     "p": "aidebt/price",
-     "to": 3.95
-    }
-   ],
-   "note": "Its bonds sold off as investors questioned AI borrowing. It paid 3.1 points on new bonds in November. No newer 10-year figure was found.",
-   "src": "Longbridge, citing Goldman Sachs",
-   "title": "Oracle's 10-year bond premium widens to 3.95 points",
-   "url": "https://longbridge.com/en/news/308022966",
-   "id": "2026-12-04-10"
-  },
-  {
-   "date": "2026-12-04",
-   "kind": "data",
-   "note": "There were 314 in November. A law raised the debt limit that month, which explains part of it. All business filings fell 12%.",
-   "src": "Epiq",
-   "tag": "credit",
-   "title": "US small-business bankruptcy cases jump 59%",
-   "url": "https://www.epiqglobal.com/en-us/resource-center/news/november-small-business-subchapter-v-elections-increase-59-year-over-year",
-   "id": "2026-12-04-9"
-  },
-  {
-   "date": "2026-12-07",
-   "kind": "data",
-   "moves": [
-    {
-     "from": 17.9,
-     "p": "credit/coreweave",
-     "to": 14.8
-    }
-   ],
-   "note": "They rose after it raised $3bn tied to its shares.",
-   "src": "PitchBook",
-   "title": "CoreWeave bonds recover to a yield of about 14.8%",
-   "url": "https://pitchbook.com/news/articles/choosing-equity-over-more-debt-coreweave-raises-3b-to-continue-buildout",
-   "id": "2026-12-07-1"
   },
   {
    "date": "2026-12-08",
@@ -3145,26 +2438,6 @@
    "title": "China's exports are up 30.2% on a year in November",
    "url": "https://www.investing.com/economic-calendar/china-exports-yoy-595",
    "id": "073"
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "data",
-   "note": "There were 892, up 14.6%. About nine in ten had fewer than 10 staff.",
-   "src": "Tokyo Shoko Research",
-   "tag": "demand",
-   "title": "Japan has its most November bankruptcies since 2012",
-   "url": "https://www.japantimes.co.jp/business/2026/12/08/business-failures-up-november/",
-   "id": "2026-12-08-8"
-  },
-  {
-   "date": "2026-12-08",
-   "kind": "data",
-   "note": "About 26,200 in 2026, up 9%. Firms with up to 10 staff made up 81.5%.",
-   "src": "Creditreform",
-   "tag": "demand",
-   "title": "German insolvencies reach their highest since 2012",
-   "url": "https://www.creditreform.de/aktuelles-wissen/pressemeldungen-fachbeitraege/news-details/show/insolvenzen-in-deutschland-jahr-2026",
-   "id": "2026-12-08-9"
   },
   {
    "date": "2026-12-09",
@@ -3199,32 +2472,6 @@
    "id": "075"
   },
   {
-   "date": "2026-12-14",
-   "kind": "data",
-   "moves": [
-    {
-     "from": 14,
-     "p": "credit/weekly",
-     "to": 16
-    }
-   ],
-   "note": "Most were companies already rated B or below. In November, downgrades beat upgrades for the first time since May.",
-   "src": "S&P Global Ratings",
-   "title": "Weekly downgrades reach 16, the most since June 2025",
-   "url": "https://www.spglobal.com/ratings/en/research/credit-market-research",
-   "id": "2026-12-14-2"
-  },
-  {
-   "date": "2026-12-15",
-   "kind": "data",
-   "note": "Their total still rose to $9.33 trillion because prices went up. China fell to its lowest since 2008, while Japan bought.",
-   "src": "The Company Chronicle, on Treasury data",
-   "tag": "refi",
-   "title": "Foreigners were net sellers of $13bn of Treasuries in October",
-   "url": "https://thecompanychronicle.com/story/foreign-treasury-holdings-october-2026-china-558-billion",
-   "id": "2026-12-15-1"
-  },
-  {
    "date": "2026-12-16",
    "kind": "news",
    "note": "It came four days after India concluded talks with Canada and a day after an interim deal with the US. The WTO figures don't include it yet.",
@@ -3233,16 +2480,6 @@
    "title": "India and the EU sign a free trade deal",
    "url": "https://yourstory.com/2026/12/india-and-eu-seal-historic-fta-after-nearly-two-decades",
    "id": "076"
-  },
-  {
-   "date": "2026-12-17",
-   "kind": "data",
-   "note": "It missed a 1.2bn yuan bond payment due on 15 December.",
-   "src": "Asia Daily",
-   "tag": "credit",
-   "title": "Fitch puts China Vanke in restricted default",
-   "url": "https://asiadaily.org/news/24196/",
-   "id": "2026-12-17-1"
   },
   {
    "date": "2026-12-21",
@@ -3261,89 +2498,6 @@
    "id": "077"
   },
   {
-   "id": "2026-12-21-30",
-   "date": "2026-12-21",
-   "kind": "data",
-   "title": "Chips supply 22% of China's export growth in the three months to November",
-   "note": "Chip exports were 7% higher than in the three months before. Average export prices on a year earlier: cars 4% higher, steel 6.8% higher, in dollars.",
-   "src": "China customs, via ChinaData",
-   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
-   "moves": [
-    {
-     "p": "chinaexp/carprice",
-     "from": 3.7,
-     "to": 4.0
-    },
-    {
-     "p": "chinaexp/steelprice",
-     "from": 6.2,
-     "to": 6.8
-    },
-    {
-     "p": "chinaexp/aishare",
-     "from": 23,
-     "to": 22
-    },
-    {
-     "p": "chinaexp/chipval",
-     "from": 12,
-     "to": 7
-    }
-   ]
-  },
-  {
-   "date": "2026-12-22",
-   "kind": "news",
-   "note": "The reasons were governance and export probes, not weak finances. Nvidia has guaranteed up to $118bn of partners' data centre debts.",
-   "src": "Yahoo Finance",
-   "tag": "aidebt",
-   "title": "S&P cuts Nvidia one step to AA-",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/p-just-cut-nvidia-credit-131316672.html",
-   "id": "2026-12-22-1"
-  },
-  {
-   "id": "2026-12-22-20",
-   "date": "2026-12-22",
-   "kind": "data",
-   "title": "US debt sales in early December draw bids 2.9% above usual",
-   "note": "Over the last seven note and bond sales. Outside investors' share was 1.4 points below usual, and the share left to dealers was 3.5 points below usual.",
-   "src": "US Treasury auction records",
-   "url": "https://github.com/datasets/us-treasury-auctions",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": -1.4,
-     "to": 2.9
-    },
-    {
-     "p": "auctions/outside",
-     "from": -6.0,
-     "to": -1.4
-    },
-    {
-     "p": "auctions/dealers",
-     "from": -1.1,
-     "to": -3.5
-    }
-   ]
-  },
-  {
-   "date": "2026-12-23",
-   "kind": "data",
-   "moves": [
-    {
-     "from": -11.5,
-     "p": "market/claims",
-     "to": -17.1
-    }
-   ],
-   "note": "The four-week average was 184,500, about 17% below a year earlier. This part already scored zero stress, so the index does not change.",
-   "src": "StockAnalysis, on Labor Department data",
-   "title": "US jobless claims average falls to the lowest since 1969",
-   "url": "https://stockanalysis.com/news/jobless-claims-december-23-2026/",
-   "id": "2026-12-23-1"
-  },
-  {
    "date": "2026-12-24",
    "kind": "news",
    "note": "Requests at four big funds fell about 10% in the quarter, after a 63% fall in the one before. Loan stress among borrowers is rising.",
@@ -3352,33 +2506,6 @@
    "title": "Withdrawals from private credit funds ease",
    "url": "https://wtaq.com/2026/12/24/private-credit-roundup-as-2026-closes-redemptions-ease-and-loan-stress-rises/",
    "id": "078"
-  },
-  {
-   "id": "2026-12-27-31",
-   "date": "2026-12-27",
-   "kind": "data",
-   "title": "Chinese carmakers' profits are down 28.5% in eleven months",
-   "note": "All industrial profits rose 14.8%, with electronics supplying about two-thirds of the gain.",
-   "src": "National Bureau of Statistics, via Market Intel Labs",
-   "url": "https://marketintellabs.com/research/china-industrial-profits-growth-slows-november",
-   "moves": [
-    {
-     "p": "chinaexp/autoprofit",
-     "from": -26.0,
-     "to": -28.5
-    }
-   ]
-  },
-  {
-   "id": "2026-12-27-9",
-   "date": "2026-12-27",
-   "kind": "news",
-   "title": "US law barring top AI chips from China will take effect on 1 January",
-   "note": "President Trump said he would not sign it but would let it become law, calling it unnecessary. China warned of countermeasures.",
-   "src": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/technology/articles/trump-lets-chip-bill-pass-103316355.html",
-   "tag": "aidebt",
-   "pending": true
   },
   {
    "date": "2026-12-28",
@@ -3439,6 +2566,880 @@
    "id": "082"
   },
   {
+   "date": "2026-01-29",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -0.5,
+     "p": "auctions/bids",
+     "to": 3.1
+    },
+    {
+     "from": -2,
+     "p": "auctions/outside",
+     "to": -1.4
+    },
+    {
+     "from": -1.7,
+     "p": "auctions/dealers",
+     "to": -2.1
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 1.4 points below usual, and the share left to dealers was 2.1 points below usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in January draw bids 3.1% above usual",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-01-29-20"
+  },
+  {
+   "date": "2026-02-26",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 3.1,
+     "p": "auctions/bids",
+     "to": -1.2
+    },
+    {
+     "from": -1.4,
+     "p": "auctions/outside",
+     "to": -3.7
+    },
+    {
+     "from": -2.1,
+     "p": "auctions/dealers",
+     "to": 0
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 3.7 points below usual, and the share left to dealers was as usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in February draw bids 1.2% below usual",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-02-26-20"
+  },
+  {
+   "date": "2026-03-26",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -1.2,
+     "p": "auctions/bids",
+     "to": -1.9
+    },
+    {
+     "from": -3.7,
+     "p": "auctions/outside",
+     "to": 0
+    },
+    {
+     "from": 0,
+     "p": "auctions/dealers",
+     "to": 3.3
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was as usual, and the share left to dealers was 3.3 points above usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in March draw bids 1.9% below usual",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-03-26-20"
+  },
+  {
+   "date": "2026-04-28",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -1.9,
+     "p": "auctions/bids",
+     "to": 0.1
+    },
+    {
+     "from": 0,
+     "p": "auctions/outside",
+     "to": 1.4
+    },
+    {
+     "from": 3.3,
+     "p": "auctions/dealers",
+     "to": 0
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 1.4 points above usual, and the share left to dealers was as usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in April draw about the usual bids",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-04-28-20"
+  },
+  {
+   "date": "2026-05-20",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 5.1,
+     "p": "chinaexp/carprice",
+     "to": 0.3
+    },
+    {
+     "from": -1.5,
+     "p": "chinaexp/steelprice",
+     "to": 1.8
+    },
+    {
+     "from": 25,
+     "p": "chinaexp/aishare",
+     "to": 27
+    }
+   ],
+   "note": "Chip exports were 27% higher than in the three months before. Average export prices on a year earlier: cars 0.3% higher, steel 1.8% higher, in dollars.",
+   "src": "China customs, via ChinaData",
+   "title": "Chips supply 27% of China's export growth in the three months to April",
+   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
+   "id": "2026-05-20-30"
+  },
+  {
+   "date": "2026-05-28",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 0.1,
+     "p": "auctions/bids",
+     "to": -2
+    },
+    {
+     "from": 1.4,
+     "p": "auctions/outside",
+     "to": 3.7
+    },
+    {
+     "from": 0,
+     "p": "auctions/dealers",
+     "to": 0.7
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 3.7 points above usual, and the share left to dealers was 0.7 points above usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in May draw bids 2.0% below usual",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-05-28-20"
+  },
+  {
+   "date": "2026-06-20",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 0.3,
+     "p": "chinaexp/carprice",
+     "to": -1.4
+    },
+    {
+     "from": 1.8,
+     "p": "chinaexp/steelprice",
+     "to": -0.2
+    },
+    {
+     "from": 27,
+     "p": "chinaexp/aishare",
+     "to": 42
+    },
+    {
+     "from": 27,
+     "p": "chinaexp/chipval",
+     "to": 46
+    }
+   ],
+   "note": "Chip exports were 46% higher than in the three months before. Average export prices on a year earlier: cars 1.4% lower, steel 0.2% lower, in dollars.",
+   "src": "China customs, via ChinaData",
+   "title": "Chips supply 42% of China's export growth in the three months to May",
+   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
+   "id": "2026-06-20-30"
+  },
+  {
+   "date": "2026-06-25",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -2,
+     "p": "auctions/bids",
+     "to": 0.8
+    },
+    {
+     "from": 3.7,
+     "p": "auctions/outside",
+     "to": 0.1
+    },
+    {
+     "from": 0.7,
+     "p": "auctions/dealers",
+     "to": 0.5
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 0.1 points above usual, and the share left to dealers was 0.5 points above usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in June draw bids 0.8% above usual",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-06-25-20"
+  },
+  {
+   "date": "2026-07-09",
+   "kind": "news",
+   "note": "It cited AI spending, rising debt and negative cash flow. The effect on borrowing costs shows up in November.",
+   "src": "S&P Global Ratings",
+   "tag": "aidebt",
+   "title": "S&P cuts Oracle to one step above junk",
+   "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101695609",
+   "id": "2026-07-09-1"
+  },
+  {
+   "date": "2026-07-20",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -1.4,
+     "p": "chinaexp/carprice",
+     "to": -3.2
+    },
+    {
+     "from": -0.2,
+     "p": "chinaexp/steelprice",
+     "to": 1.4
+    },
+    {
+     "from": 42,
+     "p": "chinaexp/aishare",
+     "to": 29
+    },
+    {
+     "from": 46,
+     "p": "chinaexp/chipval",
+     "to": 45
+    }
+   ],
+   "note": "Chip exports were 45% higher than in the three months before. Average export prices on a year earlier: cars 3.2% lower, steel 1.4% higher, in dollars.",
+   "src": "China customs, via ChinaData",
+   "title": "Chips supply 29% of China's export growth in the three months to June",
+   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
+   "id": "2026-07-20-30"
+  },
+  {
+   "date": "2026-07-28",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 0.8,
+     "p": "auctions/bids",
+     "to": 0.3
+    },
+    {
+     "from": 0.1,
+     "p": "auctions/outside",
+     "to": 5.1
+    },
+    {
+     "from": 0.5,
+     "p": "auctions/dealers",
+     "to": -0.6
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 5.1 points above usual, and the share left to dealers was 0.6 points below usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in July draw about the usual bids",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-07-28-20"
+  },
+  {
+   "date": "2026-08-20",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -3.2,
+     "p": "chinaexp/carprice",
+     "to": -0.8
+    },
+    {
+     "from": 1.4,
+     "p": "chinaexp/steelprice",
+     "to": 1.5
+    },
+    {
+     "from": 29,
+     "p": "chinaexp/aishare",
+     "to": 27
+    },
+    {
+     "from": 45,
+     "p": "chinaexp/chipval",
+     "to": 40
+    }
+   ],
+   "note": "Chip exports were 40% higher than in the three months before. Average export prices on a year earlier: cars 0.8% lower, steel 1.5% higher, in dollars.",
+   "src": "China customs, via ChinaData",
+   "title": "Chips supply 27% of China's export growth in the three months to July",
+   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
+   "id": "2026-08-20-30"
+  },
+  {
+   "date": "2026-08-27",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 0.3,
+     "p": "auctions/bids",
+     "to": 0.1
+    },
+    {
+     "from": 5.1,
+     "p": "auctions/outside",
+     "to": 1.2
+    },
+    {
+     "from": -0.6,
+     "p": "auctions/dealers",
+     "to": -0.4
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 1.2 points above usual, and the share left to dealers was 0.4 points below usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in August draw about the usual bids",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-08-27-20"
+  },
+  {
+   "date": "2026-09-20",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -0.8,
+     "p": "chinaexp/carprice",
+     "to": 1.4
+    },
+    {
+     "from": 1.5,
+     "p": "chinaexp/steelprice",
+     "to": 2.9
+    },
+    {
+     "from": 27,
+     "p": "chinaexp/aishare",
+     "to": 26
+    },
+    {
+     "from": 40,
+     "p": "chinaexp/chipval",
+     "to": 23
+    }
+   ],
+   "note": "Chip exports were 23% higher than in the three months before. Average export prices on a year earlier: cars 1.4% higher, steel 2.9% higher, in dollars.",
+   "src": "China customs, via ChinaData",
+   "title": "Chips supply 26% of China's export growth in the three months to August",
+   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
+   "id": "2026-09-20-30"
+  },
+  {
+   "date": "2026-09-24",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 0.1,
+     "p": "auctions/bids",
+     "to": 1.2
+    },
+    {
+     "from": 1.2,
+     "p": "auctions/outside",
+     "to": -1.5
+    },
+    {
+     "from": -0.4,
+     "p": "auctions/dealers",
+     "to": -0.5
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 1.5 points below usual, and the share left to dealers was 0.5 points below usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in September draw bids 1.2% above usual",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-09-24-20"
+  },
+  {
+   "date": "2026-09-30",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 6,
+     "p": "credit/private",
+     "to": 6.3
+    }
+   ],
+   "note": "Up from 6.0% in the second quarter.",
+   "src": "Fitch, via The Lead",
+   "title": "US private credit defaults reach a record 6.3%",
+   "url": "https://theleadpc.com/middle-market-private-credit-11-9-2026/",
+   "id": "2026-09-30-9"
+  },
+  {
+   "date": "2026-10-20",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 1.4,
+     "p": "chinaexp/carprice",
+     "to": 3.4
+    },
+    {
+     "from": 2.9,
+     "p": "chinaexp/steelprice",
+     "to": 4.5
+    },
+    {
+     "from": 26,
+     "p": "chinaexp/aishare",
+     "to": 25
+    },
+    {
+     "from": 23,
+     "p": "chinaexp/chipval",
+     "to": 19
+    }
+   ],
+   "note": "Chip exports were 19% higher than in the three months before. Average export prices on a year earlier: cars 3.4% higher, steel 4.5% higher, in dollars.",
+   "src": "China customs, via ChinaData",
+   "title": "Chips supply 25% of China's export growth in the three months to September",
+   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
+   "id": "2026-10-20-30"
+  },
+  {
+   "date": "2026-10-22",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 26.9,
+     "p": "credit/bankrupt",
+     "to": 27.1
+    }
+   ],
+   "note": "Up 12.5% on a year earlier. The rise to June was 17%.",
+   "src": "US Courts",
+   "title": "US business bankruptcies reach 27,054 in a year",
+   "url": "https://www.uscourts.gov/data-news/judiciary-news/2026/10/22/bankruptcy-filings-increase-114-percent",
+   "id": "2026-10-22-9"
+  },
+  {
+   "date": "2026-10-23",
+   "kind": "data",
+   "note": "That is double the share in 2018, by a Capital Economics estimate. Exports kept growing over the same period.",
+   "src": "IANS, citing Capital Economics",
+   "tag": "china",
+   "title": "About 30% of Chinese industrial firms are losing money this year",
+   "url": "https://english.punjabkesari.com/india/number-of-loss-making-firms-in-china-surge-amid-demand-slump",
+   "id": "2026-10-23-9"
+  },
+  {
+   "date": "2026-10-26",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 8,
+     "p": "credit/weekly",
+     "to": 14
+    }
+   ],
+   "note": "S&P count, worldwide. US companies made up nine of the 14.",
+   "src": "S&P Global Ratings",
+   "title": "Weekly rating downgrades rise to 14 from 8 early in the month",
+   "url": "https://www.spglobal.com/ratings/en/research/credit-market-research",
+   "id": "2026-10-26-1"
+  },
+  {
+   "date": "2026-10-28",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 6,
+     "p": "demand/insolv",
+     "to": 5
+    }
+   ],
+   "note": "Allianz Trade expects 5% more worldwide in 2026, against 6% in its June forecast, then 1% more in 2027.",
+   "src": "Allianz Trade",
+   "title": "Business failures are heading for a fifth yearly rise",
+   "url": "https://www.allianz-trade.com/en_GB/newsroom/allianz-trade-insolvency-report-h2-2026.html",
+   "id": "2026-10-28-9"
+  },
+  {
+   "date": "2026-10-29",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 1.2,
+     "p": "auctions/bids",
+     "to": 2.2
+    },
+    {
+     "from": -1.5,
+     "p": "auctions/outside",
+     "to": -2.9
+    },
+    {
+     "from": -0.5,
+     "p": "auctions/dealers",
+     "to": -2.4
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 2.9 points below usual, and the share left to dealers was 2.4 points below usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in October draw bids 2.2% above usual",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-10-29-20"
+  },
+  {
+   "date": "2026-11-02",
+   "kind": "news",
+   "moves": [
+    {
+     "from": 1.45,
+     "p": "aidebt/price",
+     "to": 3.1
+    }
+   ],
+   "note": "It paid 1.45 points in February. The new bonds carry an 8% coupon.",
+   "src": "itbehere.com, citing Bank of America",
+   "title": "Oracle pays 3.1 points over Treasuries for 10-year money",
+   "url": "https://ifttt.itbehere.com/2026/12/20/658-billion-and-counting-ais-2026-debt-machine-has-moved-from-microsoft-to-junk-rated-bitcoin-miners-paying-10/",
+   "id": "2026-11-02-1"
+  },
+  {
+   "date": "2026-11-20",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 3.4,
+     "p": "chinaexp/carprice",
+     "to": 3.7
+    },
+    {
+     "from": 4.5,
+     "p": "chinaexp/steelprice",
+     "to": 6.2
+    },
+    {
+     "from": 25,
+     "p": "chinaexp/aishare",
+     "to": 23
+    },
+    {
+     "from": 19,
+     "p": "chinaexp/chipval",
+     "to": 12
+    }
+   ],
+   "note": "Chip exports were 12% higher than in the three months before. Average export prices on a year earlier: cars 3.7% higher, steel 6.2% higher, in dollars.",
+   "src": "China customs, via ChinaData",
+   "title": "Chips supply 23% of China's export growth in the three months to October",
+   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
+   "id": "2026-11-20-30"
+  },
+  {
+   "date": "2026-11-24",
+   "kind": "news",
+   "moves": [
+    {
+     "from": 15,
+     "p": "credit/coreweave",
+     "to": 17.9
+    }
+   ],
+   "note": "Its credit ratings had not been cut. It later raised $3bn linked to its shares instead of borrowing more.",
+   "src": "PitchBook",
+   "title": "CoreWeave's bonds fall to a yield of about 17.9%",
+   "url": "https://pitchbook.com/news/articles/choosing-equity-over-more-debt-coreweave-raises-3b-to-continue-buildout",
+   "id": "2026-11-24-1"
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 2.2,
+     "p": "auctions/bids",
+     "to": -1.4
+    },
+    {
+     "from": -2.9,
+     "p": "auctions/outside",
+     "to": -6
+    },
+    {
+     "from": -2.4,
+     "p": "auctions/dealers",
+     "to": -1.1
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 6.0 points below usual, and the share left to dealers was 1.1 points below usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in November draw bids 1.4% below usual",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-11-25-20"
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -16,
+     "p": "chinaexp/autoprofit",
+     "to": -26
+    }
+   ],
+   "note": "They were down 16% in the eight months to August.",
+   "src": "National Bureau of Statistics, via Market Intel Labs",
+   "title": "Chinese carmakers' profits are down 26% in ten months",
+   "url": "https://marketintellabs.com/research/china-industrial-profits-growth-slows-november",
+   "id": "2026-11-30-31"
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 6.3,
+     "p": "credit/private",
+     "to": 5.8
+    }
+   ],
+   "note": "The first reading below 6% since March.",
+   "src": "Fitch, via Global Finance",
+   "title": "US private credit defaults ease to 5.8%",
+   "url": "https://gfmag.com/private-credit/private-credit-defaults-ease-but-fitch-sees-little-relief-in-2027/",
+   "id": "2026-11-30-9"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "data",
+   "note": "Job openings rose to 7.74 million. In the information sector the layoff rate rose from 1.8% to 2.7%.",
+   "src": "economyfacts.us, on the BLS report",
+   "tag": "mkt",
+   "title": "US layoffs fall to 1.57 million in October, lowest since June 2024",
+   "url": "https://economyfacts.us/releases/jolts/2026-10",
+   "id": "2026-12-01-1"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "data",
+   "note": "The highest November since 2022, with AI blamed for 28%. Cuts for the year so far are down 41%.",
+   "src": "4 Corner Resources, on the Challenger report",
+   "tag": "mkt",
+   "title": "US employers announce 75,321 job cuts in November",
+   "url": "https://www.4cornerresources.com/job-market-news/challenger-november-job-cuts-75321-2026/",
+   "id": "2026-12-03-1"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "news",
+   "moves": [
+    {
+     "from": 3.1,
+     "p": "aidebt/price",
+     "to": 3.95
+    }
+   ],
+   "note": "Its bonds sold off as investors questioned AI borrowing. It paid 3.1 points on new bonds in November. No newer 10-year figure was found.",
+   "src": "Longbridge, citing Goldman Sachs",
+   "title": "Oracle's 10-year bond premium widens to 3.95 points",
+   "url": "https://longbridge.com/en/news/308022966",
+   "id": "2026-12-04-10"
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "data",
+   "note": "There were 314 in November. A law raised the debt limit that month, which explains part of it. All business filings fell 12%.",
+   "src": "Epiq",
+   "tag": "credit",
+   "title": "US small-business bankruptcy cases jump 59%",
+   "url": "https://www.epiqglobal.com/en-us/resource-center/news/november-small-business-subchapter-v-elections-increase-59-year-over-year",
+   "id": "2026-12-04-9"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 17.9,
+     "p": "credit/coreweave",
+     "to": 14.8
+    }
+   ],
+   "note": "They rose after it raised $3bn tied to its shares.",
+   "src": "PitchBook",
+   "title": "CoreWeave bonds recover to a yield of about 14.8%",
+   "url": "https://pitchbook.com/news/articles/choosing-equity-over-more-debt-coreweave-raises-3b-to-continue-buildout",
+   "id": "2026-12-07-1"
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "data",
+   "note": "There were 892, up 14.6%. About nine in ten had fewer than 10 staff.",
+   "src": "Tokyo Shoko Research",
+   "tag": "demand",
+   "title": "Japan has its most November bankruptcies since 2012",
+   "url": "https://www.japantimes.co.jp/business/2026/12/08/business-failures-up-november/",
+   "id": "2026-12-08-8"
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "data",
+   "note": "About 26,200 in 2026, up 9%. Firms with up to 10 staff made up 81.5%.",
+   "src": "Creditreform",
+   "tag": "demand",
+   "title": "German insolvencies reach their highest since 2012",
+   "url": "https://www.creditreform.de/aktuelles-wissen/pressemeldungen-fachbeitraege/news-details/show/insolvenzen-in-deutschland-jahr-2026",
+   "id": "2026-12-08-9"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 14,
+     "p": "credit/weekly",
+     "to": 16
+    }
+   ],
+   "note": "Most were companies already rated B or below. In November, downgrades beat upgrades for the first time since May.",
+   "src": "S&P Global Ratings",
+   "title": "Weekly downgrades reach 16, the most since June 2025",
+   "url": "https://www.spglobal.com/ratings/en/research/credit-market-research",
+   "id": "2026-12-14-2"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "data",
+   "note": "Their total still rose to $9.33 trillion because prices went up. China fell to its lowest since 2008, while Japan bought.",
+   "src": "The Company Chronicle, on Treasury data",
+   "tag": "refi",
+   "title": "Foreigners were net sellers of $13bn of Treasuries in October",
+   "url": "https://thecompanychronicle.com/story/foreign-treasury-holdings-october-2026-china-558-billion",
+   "id": "2026-12-15-1"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "data",
+   "note": "It missed a 1.2bn yuan bond payment due on 15 December.",
+   "src": "Asia Daily",
+   "tag": "credit",
+   "title": "Fitch puts China Vanke in restricted default",
+   "url": "https://asiadaily.org/news/24196/",
+   "id": "2026-12-17-1"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "data",
+   "moves": [
+    {
+     "from": 3.7,
+     "p": "chinaexp/carprice",
+     "to": 4
+    },
+    {
+     "from": 6.2,
+     "p": "chinaexp/steelprice",
+     "to": 6.8
+    },
+    {
+     "from": 23,
+     "p": "chinaexp/aishare",
+     "to": 22
+    },
+    {
+     "from": 12,
+     "p": "chinaexp/chipval",
+     "to": 7
+    }
+   ],
+   "note": "Chip exports were 7% higher than in the three months before. Average export prices on a year earlier: cars 4% higher, steel 6.8% higher, in dollars.",
+   "src": "China customs, via ChinaData",
+   "title": "Chips supply 22% of China's export growth in the three months to November",
+   "url": "https://chinadata.live/insights/china-integrated-circuit-exports/",
+   "id": "2026-12-21-30"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "news",
+   "note": "The reasons were governance and export probes, not weak finances. Nvidia has guaranteed up to $118bn of partners' data centre debts.",
+   "src": "Yahoo Finance",
+   "tag": "aidebt",
+   "title": "S&P cuts Nvidia one step to AA-",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/p-just-cut-nvidia-credit-131316672.html",
+   "id": "2026-12-22-1"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -1.4,
+     "p": "auctions/bids",
+     "to": 2.9
+    },
+    {
+     "from": -6,
+     "p": "auctions/outside",
+     "to": -1.4
+    },
+    {
+     "from": -1.1,
+     "p": "auctions/dealers",
+     "to": -3.5
+    }
+   ],
+   "note": "Over the last seven note and bond sales. Outside investors' share was 1.4 points below usual, and the share left to dealers was 3.5 points below usual.",
+   "src": "US Treasury auction records",
+   "title": "US debt sales in early December draw bids 2.9% above usual",
+   "url": "https://github.com/datasets/us-treasury-auctions",
+   "id": "2026-12-22-20"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -11.5,
+     "p": "market/claims",
+     "to": -17.1
+    }
+   ],
+   "note": "The four-week average was 184,500, about 17% below a year earlier. This part already scored zero stress, so the index does not change.",
+   "src": "StockAnalysis, on Labor Department data",
+   "title": "US jobless claims average falls to the lowest since 1969",
+   "url": "https://stockanalysis.com/news/jobless-claims-december-23-2026/",
+   "id": "2026-12-23-1"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "data",
+   "moves": [
+    {
+     "from": -26,
+     "p": "chinaexp/autoprofit",
+     "to": -28.5
+    }
+   ],
+   "note": "All industrial profits rose 14.8%, with electronics supplying about two-thirds of the gain.",
+   "src": "National Bureau of Statistics, via Market Intel Labs",
+   "title": "Chinese carmakers' profits are down 28.5% in eleven months",
+   "url": "https://marketintellabs.com/research/china-industrial-profits-growth-slows-november",
+   "id": "2026-12-27-31"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "news",
+   "note": "President Trump said he would not sign it but would let it become law, calling it unnecessary. China warned of countermeasures.",
+   "pending": true,
+   "src": "Yahoo Finance",
+   "tag": "aidebt",
+   "title": "US law barring top AI chips from China will take effect on 1 January",
+   "url": "https://finance.yahoo.com/technology/articles/trump-lets-chip-bill-pass-103316355.html",
+   "id": "2026-12-27-9"
+  },
+  {
    "date": "2026-12-28",
    "kind": "data",
    "moves": [
@@ -3465,89 +3466,63 @@
    "id": "2026-12-28-2"
   },
   {
+   "date": "2026-12-28",
+   "kind": "news",
+   "note": "India said a drone hit the cargo ship Ocean Freedom, and the other 16 crew are safe. At least four vessels were hit in or near the strait from 26 to 28 December. No new insurance quote was found.",
+   "src": "BBN Times",
+   "tag": "geo",
+   "title": "A drone strike near Hormuz kills an Indian sailor",
+   "url": "https://www.bbntimes.com/financial/oil-price-today-brent-hormuz-attack-iran-terms",
+   "id": "2026-12-28-3"
+  },
+  {
    "date": "2026-12-29",
    "kind": "data",
+   "moves": [
+    {
+     "from": 2.9,
+     "p": "auctions/bids",
+     "to": 0.5
+    },
+    {
+     "from": -1.4,
+     "p": "auctions/outside",
+     "to": -0.6
+    },
+    {
+     "from": -3.5,
+     "p": "auctions/dealers",
+     "to": -2.4
+    }
+   ],
    "note": "Bids were 2.30 times the $44bn on sale, the lowest since December 2021. Outside investors took 50.5%, the least since February 2021. The 2-year and 5-year sales a day earlier were also weak.",
    "src": "TheStreet Pro",
    "title": "US 7-year Treasury sale draws the weakest demand since 2021",
    "url": "https://pro.thestreet.com/stock-market-today/2026-12-29",
-   "id": "2026-12-29-1",
-   "moves": [
-    {
-     "p": "auctions/bids",
-     "from": 2.9,
-     "to": 0.5
-    },
-    {
-     "p": "auctions/outside",
-     "from": -1.4,
-     "to": -0.6
-    },
-    {
-     "p": "auctions/dealers",
-     "from": -3.5,
-     "to": -2.4
-    }
-   ]
+   "id": "2026-12-29-1"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "news",
+   "note": "Iran says the US must first lift sanctions and end its naval blockade. The US offer of direct talks covered neither. A projectile exploded near a tanker off Iraq, but Brent still fell 0.9% to $89.37.",
+   "src": "The Nation Thailand",
+   "tag": "geo",
+   "title": "Iran sets terms for talks as another tanker has a near miss",
+   "url": "https://www.nationthailand.com/news/world/40075221",
+   "id": "2026-12-29-2"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "news",
+   "note": "The US says it removed an offensive drone and missile programme. Cuba says it never planned to attack and there was no justification. The UN chief called the strikes a violation of international law.",
+   "src": "ABC News",
+   "tag": "geo",
+   "title": "The UN Security Council meets over the US strikes on Cuba",
+   "url": "https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514",
+   "id": "2026-12-29-3"
   }
  ],
  "market": [
-  {
-   "asof": "2026-12-25",
-   "dec": 2,
-   "hi": 6,
-   "lo": -4,
-   "means": "Built by the US Treasury from 33 market measures. Zero is average, and it peaked near 29 in 2008.",
-   "name": "Financial Stress Index",
-   "now": -2.39,
-   "order": 1,
-   "pre": "",
-   "unit": "",
-   "w": 25,
-   "id": "fsi"
-  },
-  {
-   "asof": "2026-11-30",
-   "dec": 2,
-   "hi": 1.5,
-   "lo": -0.5,
-   "means": "What lenders charge beyond the expected losses. Below zero means they are relaxed.",
-   "name": "Extra risk premium on US company bonds",
-   "now": -0.07,
-   "order": 2,
-   "pre": "",
-   "unit": " pts",
-   "w": 25,
-   "id": "ebp"
-  },
-  {
-   "asof": "2026-10-31",
-   "dec": 1,
-   "hi": 60,
-   "lo": -15,
-   "means": "From the Fed survey of loan officers. It was 84% in late 2008.",
-   "name": "Banks tightening business loans, net share",
-   "now": 6,
-   "order": 3,
-   "pre": "",
-   "unit": "%",
-   "w": 20,
-   "id": "slo"
-  },
-  {
-   "asof": "2026-12-28",
-   "dec": 1,
-   "hi": 40,
-   "lo": 12,
-   "means": "It closed at a record 83 in March 2020.",
-   "name": "Expected share price swings (VIX)",
-   "now": 15.4,
-   "order": 4,
-   "pre": "",
-   "unit": "",
-   "w": 10,
-   "id": "vix"
-  },
   {
    "asof": "2026-12-19",
    "dec": 1,
@@ -3575,9 +3550,79 @@
    "unit": "%",
    "w": 10,
    "id": "delinq"
+  },
+  {
+   "asof": "2026-11-30",
+   "dec": 2,
+   "hi": 1.5,
+   "lo": -0.5,
+   "means": "What lenders charge beyond the expected losses. Below zero means they are relaxed.",
+   "name": "Extra risk premium on US company bonds",
+   "now": -0.07,
+   "order": 2,
+   "pre": "",
+   "unit": " pts",
+   "w": 25,
+   "id": "ebp"
+  },
+  {
+   "asof": "2026-12-25",
+   "dec": 2,
+   "hi": 6,
+   "lo": -4,
+   "means": "Built by the US Treasury from 33 market measures. Zero is average, and it peaked near 29 in 2008.",
+   "name": "Financial Stress Index",
+   "now": -2.39,
+   "order": 1,
+   "pre": "",
+   "unit": "",
+   "w": 25,
+   "id": "fsi"
+  },
+  {
+   "asof": "2026-10-31",
+   "dec": 1,
+   "hi": 60,
+   "lo": -15,
+   "means": "From the Fed survey of loan officers. It was 84% in late 2008.",
+   "name": "Banks tightening business loans, net share",
+   "now": 6,
+   "order": 3,
+   "pre": "",
+   "unit": "%",
+   "w": 20,
+   "id": "slo"
+  },
+  {
+   "asof": "2026-12-29",
+   "dec": 1,
+   "hi": 40,
+   "lo": 12,
+   "means": "It closed at a record 83 in March 2020.",
+   "name": "Expected share price swings (VIX)",
+   "now": 15.6,
+   "order": 4,
+   "pre": "",
+   "unit": "",
+   "w": 10,
+   "id": "vix"
   }
  ],
  "credit": [
+  {
+   "asof": "2026-09-30",
+   "dec": 1,
+   "hi": 61,
+   "lo": 14,
+   "means": "Up 12.5% on a year earlier and more than double 2022. The 2009 peak was about 61,000.",
+   "name": "US business bankruptcies in 12 months",
+   "now": 27.1,
+   "order": 7,
+   "pre": "",
+   "unit": "k",
+   "w": 10,
+   "id": "bankrupt"
+  },
   {
    "asof": "2026-12-28",
    "dec": 1,
@@ -3591,62 +3636,6 @@
    "unit": " pts",
    "w": 15,
    "id": "ccc"
-  },
-  {
-   "asof": "2026-11-30",
-   "dec": 1,
-   "hi": 9,
-   "lo": 2,
-   "means": "Fitch, 12 months. The record was 6.3% in August and September. Most are extended or deferred loans, not bankruptcies.",
-   "name": "US private credit default rate",
-   "now": 5.8,
-   "order": 2,
-   "pre": "",
-   "unit": "%",
-   "w": 15,
-   "id": "private"
-  },
-  {
-   "asof": "2026-12-14",
-   "dec": 0,
-   "hi": 40,
-   "lo": 5,
-   "means": "S&P count of companies and governments. The most since June 2025.",
-   "name": "Rating downgrades worldwide in a week",
-   "now": 16,
-   "order": 3,
-   "pre": "",
-   "unit": "",
-   "w": 10,
-   "id": "weekly"
-  },
-  {
-   "asof": "2026-11-30",
-   "dec": 1,
-   "hi": 4,
-   "lo": 0.5,
-   "means": "US high-yield bond issuers in November. Upgrades led in the year as a whole.",
-   "name": "High-yield downgrades for each upgrade",
-   "now": 1.4,
-   "order": 4,
-   "pre": "",
-   "unit": "",
-   "w": 10,
-   "id": "ratio"
-  },
-  {
-   "asof": "2026-11-30",
-   "dec": 1,
-   "hi": 15,
-   "lo": 2,
-   "means": "PitchBook. The fourth-highest level in ten years.",
-   "name": "US leveraged loans trading at distressed prices",
-   "now": 8.5,
-   "order": 5,
-   "pre": "",
-   "unit": "%",
-   "w": 10,
-   "id": "distress"
   },
   {
    "asof": "2026-12-07",
@@ -3663,18 +3652,18 @@
    "id": "coreweave"
   },
   {
-   "asof": "2026-09-30",
+   "asof": "2026-11-30",
    "dec": 1,
-   "hi": 61,
-   "lo": 14,
-   "means": "Up 12.5% on a year earlier and more than double 2022. The 2009 peak was about 61,000.",
-   "name": "US business bankruptcies in 12 months",
-   "now": 27.1,
-   "order": 7,
+   "hi": 15,
+   "lo": 2,
+   "means": "PitchBook. The fourth-highest level in ten years.",
+   "name": "US leveraged loans trading at distressed prices",
+   "now": 8.5,
+   "order": 5,
    "pre": "",
-   "unit": "k",
+   "unit": "%",
    "w": 10,
-   "id": "bankrupt"
+   "id": "distress"
   },
   {
    "asof": "2026-09-30",
@@ -3691,6 +3680,20 @@
    "id": "late"
   },
   {
+   "asof": "2026-11-30",
+   "dec": 1,
+   "hi": 9,
+   "lo": 2,
+   "means": "Fitch, 12 months. The record was 6.3% in August and September. Most are extended or deferred loans, not bankruptcies.",
+   "name": "US private credit default rate",
+   "now": 5.8,
+   "order": 2,
+   "pre": "",
+   "unit": "%",
+   "w": 15,
+   "id": "private"
+  },
+  {
    "asof": "2026-09-30",
    "dec": 2,
    "hi": 8.8,
@@ -3703,6 +3706,34 @@
    "unit": "%",
    "w": 10,
    "id": "property"
+  },
+  {
+   "asof": "2026-11-30",
+   "dec": 1,
+   "hi": 4,
+   "lo": 0.5,
+   "means": "US high-yield bond issuers in November. Upgrades led in the year as a whole.",
+   "name": "High-yield downgrades for each upgrade",
+   "now": 1.4,
+   "order": 4,
+   "pre": "",
+   "unit": "",
+   "w": 10,
+   "id": "ratio"
+  },
+  {
+   "asof": "2026-12-14",
+   "dec": 0,
+   "hi": 40,
+   "lo": 5,
+   "means": "S&P count of companies and governments. The most since June 2025.",
+   "name": "Rating downgrades worldwide in a week",
+   "now": 16,
+   "order": 3,
+   "pre": "",
+   "unit": "",
+   "w": 10,
+   "id": "weekly"
   }
  ],
  "ratings": [
@@ -3717,6 +3748,18 @@
    "url": "https://www.streetinsider.com/Corporate+News/Snap+receives+credit+rating+upgrades+from+S&P,+Moodys,+and+Fitch/27462838.html",
    "why": "Better profits. Announced that day, with one-step rises from Moody's and Fitch",
    "id": "2026-12-10-1"
+  },
+  {
+   "agency": "Moody's",
+   "company": "First Horizon",
+   "country": "United States",
+   "date": "2026-12-15",
+   "dir": "up",
+   "from": "Baa3",
+   "to": "Baa2",
+   "url": "https://www.prnewswire.com/news-releases/moodys-upgrades-first-horizon-to-baa2-from-baa3-outlook-stable-long-term-issuer-rating-302968588.html",
+   "why": "Long-term issuer rating raised, stable outlook. Date is that of the announcement",
+   "id": "2026-12-15-1"
   },
   {
    "agency": "S&P and Moody's",
@@ -3913,1722 +3956,1722 @@
  ],
  "failures": [
   {
-   "id": "china",
-   "order": 1,
-   "country": "China",
-   "what": "Bankruptcy cases taken by courts",
-   "count": 36919,
-   "chg": 18.0,
-   "period": "2025",
-   "src": "Supreme People's Court",
-   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/"
-  },
-  {
-   "id": "usa",
-   "order": 2,
-   "country": "United States",
-   "what": "Business bankruptcy filings",
-   "count": 27054,
-   "chg": 12.5,
-   "period": "Year to September 2026",
-   "src": "US Courts",
-   "url": "https://www.uscourts.gov/data-news/judiciary-news/2026/10/22/bankruptcy-filings-increase-114-percent"
-  },
-  {
-   "id": "germany",
-   "order": 3,
-   "country": "Germany",
-   "what": "Companies filing for insolvency, estimate",
-   "count": 26200,
-   "chg": 9.0,
-   "period": "2026",
-   "src": "Creditreform",
-   "url": "https://www.creditreform.de/aktuelles-wissen/pressemeldungen-fachbeitraege/news-details/show/insolvenzen-in-deutschland-jahr-2026"
-  },
-  {
-   "id": "japan",
-   "order": 4,
-   "country": "Japan",
-   "what": "Bankruptcies with debts of ¥10m or more",
-   "count": 9861,
-   "chg": 5.2,
-   "period": "January to November 2026",
-   "src": "Tokyo Shoko Research",
-   "url": "https://www.japantimes.co.jp/business/2026/12/08/business-failures-up-november/"
-  },
-  {
-   "id": "france",
-   "order": 5,
-   "country": "France",
-   "what": "Business failures",
-   "count": 71153,
-   "chg": 4.5,
-   "period": "Year to October 2026",
-   "src": "Banque de France",
-   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/"
-  },
-  {
-   "id": "uk",
-   "order": 6,
-   "country": "United Kingdom",
-   "what": "Insolvencies, forecast. November alone rose 5% in England and Wales",
-   "count": 25600,
-   "chg": -4.0,
-   "period": "2026",
-   "src": "Allianz Trade",
-   "url": "https://www.allianz-trade.com/en_GB/newsroom/allianz-trade-insolvency-report-h2-2026.html"
-  },
-  {
-   "id": "australia",
-   "order": 7,
-   "country": "Australia",
-   "what": "Companies entering administration",
+   "chg": -4,
    "count": 14153,
-   "chg": -4.0,
+   "country": "Australia",
+   "order": 7,
    "period": "Year to June 2026",
    "src": "ASIC",
-   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/"
+   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/",
+   "what": "Companies entering administration",
+   "id": "australia"
   },
   {
-   "id": "canada",
-   "order": 8,
-   "country": "Canada",
-   "what": "Business bankruptcies and proposals",
-   "count": 4768,
-   "chg": -5.6,
-   "period": "Year to September 2026",
-   "src": "Superintendent of Bankruptcy",
-   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/"
-  },
-  {
-   "id": "safrica",
-   "order": 9,
-   "country": "South Africa",
-   "what": "Company liquidations",
-   "count": 2490,
-   "chg": -9.6,
-   "period": "January to November 2026",
-   "src": "Statistics South Africa",
-   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/"
-  },
-  {
-   "id": "brazil",
-   "order": 10,
-   "country": "Brazil",
-   "what": "Court rescue cases",
-   "count": 435,
    "chg": -14.5,
+   "count": 435,
+   "country": "Brazil",
+   "order": 10,
    "period": "January to June 2026",
    "src": "Serasa Experian",
-   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/"
+   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/",
+   "what": "Court rescue cases",
+   "id": "brazil"
+  },
+  {
+   "chg": -5.6,
+   "count": 4768,
+   "country": "Canada",
+   "order": 8,
+   "period": "Year to September 2026",
+   "src": "Superintendent of Bankruptcy",
+   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/",
+   "what": "Business bankruptcies and proposals",
+   "id": "canada"
+  },
+  {
+   "chg": 18,
+   "count": 36919,
+   "country": "China",
+   "order": 1,
+   "period": "2025",
+   "src": "Supreme People's Court",
+   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/",
+   "what": "Bankruptcy cases taken by courts",
+   "id": "china"
+  },
+  {
+   "chg": 4.5,
+   "count": 71153,
+   "country": "France",
+   "order": 5,
+   "period": "Year to October 2026",
+   "src": "Banque de France",
+   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/",
+   "what": "Business failures",
+   "id": "france"
+  },
+  {
+   "chg": 9,
+   "count": 26200,
+   "country": "Germany",
+   "order": 3,
+   "period": "2026",
+   "src": "Creditreform",
+   "url": "https://www.creditreform.de/aktuelles-wissen/pressemeldungen-fachbeitraege/news-details/show/insolvenzen-in-deutschland-jahr-2026",
+   "what": "Companies filing for insolvency, estimate",
+   "id": "germany"
+  },
+  {
+   "chg": 5.2,
+   "count": 9861,
+   "country": "Japan",
+   "order": 4,
+   "period": "January to November 2026",
+   "src": "Tokyo Shoko Research",
+   "url": "https://www.japantimes.co.jp/business/2026/12/08/business-failures-up-november/",
+   "what": "Bankruptcies with debts of ¥10m or more",
+   "id": "japan"
+  },
+  {
+   "chg": -9.6,
+   "count": 2490,
+   "country": "South Africa",
+   "order": 9,
+   "period": "January to November 2026",
+   "src": "Statistics South Africa",
+   "url": "https://silency.io/readings/business-insolvencies-2026-country-sector/",
+   "what": "Company liquidations",
+   "id": "safrica"
+  },
+  {
+   "chg": -4,
+   "count": 25600,
+   "country": "United Kingdom",
+   "order": 6,
+   "period": "2026",
+   "src": "Allianz Trade",
+   "url": "https://www.allianz-trade.com/en_GB/newsroom/allianz-trade-insolvency-report-h2-2026.html",
+   "what": "Insolvencies, forecast. November alone rose 5% in England and Wales",
+   "id": "uk"
+  },
+  {
+   "chg": 12.5,
+   "count": 27054,
+   "country": "United States",
+   "order": 2,
+   "period": "Year to September 2026",
+   "src": "US Courts",
+   "url": "https://www.uscourts.gov/data-news/judiciary-news/2026/10/22/bankruptcy-filings-increase-114-percent",
+   "what": "Business bankruptcy filings",
+   "id": "usa"
   }
  ],
  "auctions": [
   {
-   "id": "bids",
-   "order": 1,
+   "asof": "2026-12-29",
+   "dec": 1,
+   "hi": -12,
+   "lo": 4,
+   "means": "Dollars bid for each dollar sold, over the last seven note and bond sales, against the past year. The last three sales, on 28 and 29 December, were 4% to 7% below usual. Earlier December sales were strong.",
    "name": "Bids for US debt, against the usual",
    "now": 0.5,
-   "lo": 4,
-   "hi": -12,
-   "w": 50,
+   "order": 1,
    "pre": "",
    "unit": "%",
-   "dec": 1,
-   "asof": "2026-12-29",
-   "means": "Dollars bid for each dollar sold, over the last seven note and bond sales, against the past year. The last three sales, on 28 and 29 December, were 4% to 7% below usual. Earlier December sales were strong."
+   "w": 50,
+   "id": "bids"
   },
   {
-   "id": "outside",
-   "order": 2,
-   "name": "Share bought by outside investors, against the usual",
-   "now": -0.6,
-   "lo": 5,
-   "hi": -12,
-   "w": 30,
-   "pre": "",
-   "unit": " pts",
-   "dec": 1,
    "asof": "2026-12-29",
-   "means": "This group includes foreign central banks and US funds. It took 50.5% of the 29 December sale, the least since February 2021."
-  },
-  {
-   "id": "dealers",
-   "order": 3,
+   "dec": 1,
+   "hi": 9,
+   "lo": -5,
+   "means": "Dealers must bid, so they take what others leave. Below zero means others bought more than usual.",
    "name": "Share left to big dealers, against the usual",
    "now": -2.4,
-   "lo": -5,
-   "hi": 9,
-   "w": 20,
+   "order": 3,
    "pre": "",
    "unit": " pts",
-   "dec": 1,
+   "w": 20,
+   "id": "dealers"
+  },
+  {
    "asof": "2026-12-29",
-   "means": "Dealers must bid, so they take what others leave. Below zero means others bought more than usual."
+   "dec": 1,
+   "hi": -12,
+   "lo": 5,
+   "means": "This group includes foreign central banks and US funds. It took 50.5% of the 29 December sale, the least since February 2021.",
+   "name": "Share bought by outside investors, against the usual",
+   "now": -0.6,
+   "order": 2,
+   "pre": "",
+   "unit": " pts",
+   "w": 30,
+   "id": "outside"
   }
  ],
  "signs": [
   {
-   "id": "hy",
-   "order": 1,
-   "name": "High-yield spread below 4 points",
+   "dec": 0,
+   "lim": 100,
+   "name": "Big tech pays for AI from its own cash",
+   "note": "",
    "op": "<",
-   "lim": 4,
-   "unit": " pts",
-   "dec": 2,
-   "src": "ICE BofA index, from FRED",
-   "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-   "note": "4 points is 400 basis points.",
-   "ref": "watch/hy"
+   "order": 10,
+   "ref": "aidebt/cash",
+   "src": "Company results",
+   "unit": "%",
+   "url": "",
+   "id": "cash"
   },
   {
-   "id": "claims",
-   "order": 2,
-   "name": "Jobless claims under 220,000 a week",
-   "op": "<",
+   "dec": 0,
+   "hit": 35,
    "lim": 220,
-   "unit": "k",
-   "dec": 0,
-   "src": "US Labor Department",
-   "url": "https://fred.stlouisfed.org/series/ICSA",
+   "name": "Jobless claims under 220,000 a week",
    "note": "Counts new layoffs only. It misses people who stopped looking.",
+   "op": "<",
+   "order": 2,
    "ref": "watch/claims",
-   "hit": 35
-  },
-  {
-   "id": "part",
-   "order": 3,
-   "name": "Share of adults in the workforce holding up",
-   "op": ">",
-   "lim": -0.3,
-   "unit": " pts",
-   "dec": 1,
    "src": "US Labor Department",
-   "url": "https://www.bls.gov/news.release/empsit.htm",
-   "note": "Down from 62.5% to 61.8% in a year. Falls this large have mostly come after recessions.",
-   "now": -0.7,
-   "asof": "2026-11-30",
-   "hit": 42
+   "unit": "k",
+   "url": "https://fred.stlouisfed.org/series/ICSA",
+   "id": "claims"
   },
   {
-   "id": "late",
-   "order": 4,
-   "name": "US bank loan lateness under 2%",
-   "op": "<",
-   "lim": 2,
-   "unit": "%",
-   "dec": 2,
-   "src": "Federal Reserve",
-   "url": "https://github.com/datasets/us-loan-delinquency-rates",
-   "note": "Banks only. Private credit funds are not counted.",
-   "ref": "market/delinq",
-   "hit": 31
-  },
-  {
-   "id": "fsi",
-   "order": 5,
-   "name": "Financial Stress Index below zero",
-   "op": "<",
-   "lim": 0,
-   "unit": "",
-   "dec": 2,
-   "src": "US Treasury, OFR",
-   "url": "https://github.com/datasets/financial-stress-index",
-   "note": "Its lowest reading ever was in February 2007.",
-   "ref": "market/fsi",
-   "hit": 39
-  },
-  {
-   "id": "factory",
-   "order": 6,
-   "name": "World factory survey above 50",
-   "op": ">",
-   "lim": 50,
-   "unit": "",
    "dec": 1,
-   "src": "J.P. Morgan and S&P Global",
-   "url": "https://www.mta.org.uk/resources/purchasing-managers-index-for-manufacturing-november-2026/",
-   "note": "Partly lifted by AI and defence orders.",
-   "ref": "demand/factory"
+   "lim": 2.5,
+   "name": "Core inflation at 2.5% or less",
+   "note": "",
+   "op": "<=",
+   "order": 11,
+   "ref": "watch/core",
+   "src": "US Labor Department",
+   "unit": "%",
+   "url": "https://fred.stlouisfed.org/series/CPILFESL",
+   "id": "core"
   },
   {
-   "id": "exports",
-   "order": 7,
-   "name": "China's export volumes growing",
-   "op": ">",
-   "lim": 0,
-   "unit": "%",
+   "asof": "2026-10-31",
    "dec": 0,
-   "src": "CF40 Research estimate",
-   "url": "https://cf40research.substack.com/p/export-volume-growth-slows-energy",
+   "lim": 0,
+   "name": "China's export volumes growing",
    "note": "Counts goods, not dollars. Export prices rose about 23%, so most of October's 35% growth was price.",
    "now": 10,
-   "asof": "2026-10-31"
+   "op": ">",
+   "order": 7,
+   "src": "CF40 Research estimate",
+   "unit": "%",
+   "url": "https://cf40research.substack.com/p/export-volume-growth-slows-energy",
+   "id": "exports"
   },
   {
-   "id": "slo",
-   "order": 8,
-   "name": "Banks not tightening business loans",
-   "op": "<=",
-   "lim": 0,
-   "unit": "% net",
-   "dec": 0,
-   "src": "Federal Reserve survey",
-   "url": "https://github.com/datasets/us-bank-lending-standards",
-   "note": "",
-   "ref": "market/slo",
-   "hit": 44
-  },
-  {
-   "id": "gap",
-   "order": 9,
-   "name": "Renewing risky bonds costs under 1 point more",
-   "op": "<",
-   "lim": 1,
-   "unit": " pts",
    "dec": 1,
-   "src": "Guggenheim",
-   "url": "",
-   "note": "",
-   "ref": "refi/gap"
+   "lim": 50,
+   "name": "World factory survey above 50",
+   "note": "Partly lifted by AI and defence orders.",
+   "op": ">",
+   "order": 6,
+   "ref": "demand/factory",
+   "src": "J.P. Morgan and S&P Global",
+   "unit": "",
+   "url": "https://www.mta.org.uk/resources/purchasing-managers-index-for-manufacturing-november-2026/",
+   "id": "factory"
   },
   {
-   "id": "cash",
-   "order": 10,
-   "name": "Big tech pays for AI from its own cash",
-   "op": "<",
-   "lim": 100,
-   "unit": "%",
-   "dec": 0,
-   "src": "Company results",
-   "url": "",
-   "note": "",
-   "ref": "aidebt/cash"
-  },
-  {
-   "id": "core",
-   "order": 11,
-   "name": "Core inflation at 2.5% or less",
-   "op": "<=",
-   "lim": 2.5,
-   "unit": "%",
-   "dec": 1,
-   "src": "US Labor Department",
-   "url": "https://fred.stlouisfed.org/series/CPILFESL",
-   "note": "",
-   "ref": "watch/core"
-  },
-  {
-   "id": "ff",
-   "order": 12,
-   "name": "Fed funds rate below 4%",
-   "op": "<",
-   "lim": 4,
-   "unit": "%",
    "dec": 2,
-   "src": "Federal Reserve",
-   "url": "https://fred.stlouisfed.org/series/DFEDTARU",
+   "lim": 4,
+   "name": "Fed funds rate below 4%",
    "note": "",
-   "ref": "ff"
+   "op": "<",
+   "order": 12,
+   "ref": "ff",
+   "src": "Federal Reserve",
+   "unit": "%",
+   "url": "https://fred.stlouisfed.org/series/DFEDTARU",
+   "id": "ff"
+  },
+  {
+   "dec": 2,
+   "hit": 39,
+   "lim": 0,
+   "name": "Financial Stress Index below zero",
+   "note": "Its lowest reading ever was in February 2007.",
+   "op": "<",
+   "order": 5,
+   "ref": "market/fsi",
+   "src": "US Treasury, OFR",
+   "unit": "",
+   "url": "https://github.com/datasets/financial-stress-index",
+   "id": "fsi"
+  },
+  {
+   "dec": 1,
+   "lim": 1,
+   "name": "Renewing risky bonds costs under 1 point more",
+   "note": "",
+   "op": "<",
+   "order": 9,
+   "ref": "refi/gap",
+   "src": "Guggenheim",
+   "unit": " pts",
+   "url": "",
+   "id": "gap"
+  },
+  {
+   "dec": 2,
+   "lim": 4,
+   "name": "High-yield spread below 4 points",
+   "note": "4 points is 400 basis points.",
+   "op": "<",
+   "order": 1,
+   "ref": "watch/hy",
+   "src": "ICE BofA index, from FRED",
+   "unit": " pts",
+   "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+   "id": "hy"
+  },
+  {
+   "dec": 2,
+   "hit": 31,
+   "lim": 2,
+   "name": "US bank loan lateness under 2%",
+   "note": "Banks only. Private credit funds are not counted.",
+   "op": "<",
+   "order": 4,
+   "ref": "market/delinq",
+   "src": "Federal Reserve",
+   "unit": "%",
+   "url": "https://github.com/datasets/us-loan-delinquency-rates",
+   "id": "late"
+  },
+  {
+   "asof": "2026-11-30",
+   "dec": 1,
+   "hit": 42,
+   "lim": -0.3,
+   "name": "Share of adults in the workforce holding up",
+   "note": "Down from 62.5% to 61.8% in a year. Falls this large have mostly come after recessions.",
+   "now": -0.7,
+   "op": ">",
+   "order": 3,
+   "src": "US Labor Department",
+   "unit": " pts",
+   "url": "https://www.bls.gov/news.release/empsit.htm",
+   "id": "part"
+  },
+  {
+   "dec": 0,
+   "hit": 44,
+   "lim": 0,
+   "name": "Banks not tightening business loans",
+   "note": "",
+   "op": "<=",
+   "order": 8,
+   "ref": "market/slo",
+   "src": "Federal Reserve survey",
+   "unit": "% net",
+   "url": "https://github.com/datasets/us-bank-lending-standards",
+   "id": "slo"
   }
  ],
  "chinaexp": [
   {
-   "id": "losses",
-   "order": 1,
-   "name": "Chinese industrial firms losing money",
-   "now": 30,
-   "lo": 10,
-   "hi": 45,
-   "w": 20,
-   "pre": "",
-   "unit": "%",
+   "asof": "2026-11-30",
    "dec": 0,
-   "asof": "2026-10-23",
-   "means": "Capital Economics estimate for 2026. It has doubled since 2018."
-  },
-  {
-   "id": "autoprofit",
-   "order": 2,
-   "name": "Chinese carmakers' profits, change on a year",
-   "now": -28.5,
-   "lo": 10,
-   "hi": -60,
-   "w": 15,
-   "pre": "",
-   "unit": "%",
-   "dec": 1,
-   "asof": "2026-11-30",
-   "means": "January to November. Price wars at home, while they sold 49% more cars abroad."
-  },
-  {
-   "id": "carprice",
-   "order": 3,
-   "name": "Average price of cars China exports",
-   "now": 4.0,
-   "lo": 5,
-   "hi": -15,
-   "w": 15,
-   "pre": "",
-   "unit": "%",
-   "dec": 1,
-   "asof": "2026-11-30",
-   "means": "In dollars, latest three months against a year earlier. A fall would point to dumping. More electric cars in the mix can hide price cuts."
-  },
-  {
-   "id": "steelprice",
-   "order": 4,
-   "name": "Average price of steel China exports",
-   "now": 6.8,
-   "lo": 5,
-   "hi": -25,
-   "w": 10,
-   "pre": "",
-   "unit": "%",
-   "dec": 1,
-   "asof": "2026-11-30",
-   "means": "In dollars, latest three months against a year earlier. A fall would point to dumping."
-  },
-  {
-   "id": "aishare",
-   "order": 5,
+   "hi": 80,
+   "lo": 0,
+   "means": "Latest three months. The higher it is, the more exports depend on one boom.",
    "name": "Share of China's export growth that comes from chips",
    "now": 22,
-   "lo": 0,
-   "hi": 80,
-   "w": 20,
+   "order": 5,
    "pre": "",
    "unit": "%",
-   "dec": 0,
-   "asof": "2026-11-30",
-   "means": "Latest three months. The higher it is, the more exports depend on one boom."
+   "w": 20,
+   "id": "aishare"
   },
   {
-   "id": "chipval",
-   "order": 6,
-   "name": "Value of China's chip exports, change over three months",
-   "now": 7,
+   "asof": "2026-11-30",
+   "dec": 1,
+   "hi": -60,
    "lo": 10,
-   "hi": -30,
-   "w": 20,
+   "means": "January to November. Price wars at home, while they sold 49% more cars abroad.",
+   "name": "Chinese carmakers' profits, change on a year",
+   "now": -28.5,
+   "order": 2,
    "pre": "",
    "unit": "%",
-   "dec": 0,
+   "w": 15,
+   "id": "autoprofit"
+  },
+  {
    "asof": "2026-11-30",
-   "means": "Against the three months before. Nearly all of this year's rise was price, so a fall here would hit total exports fast."
+   "dec": 1,
+   "hi": -15,
+   "lo": 5,
+   "means": "In dollars, latest three months against a year earlier. A fall would point to dumping. More electric cars in the mix can hide price cuts.",
+   "name": "Average price of cars China exports",
+   "now": 4,
+   "order": 3,
+   "pre": "",
+   "unit": "%",
+   "w": 15,
+   "id": "carprice"
+  },
+  {
+   "asof": "2026-11-30",
+   "dec": 0,
+   "hi": -30,
+   "lo": 10,
+   "means": "Against the three months before. Nearly all of this year's rise was price, so a fall here would hit total exports fast.",
+   "name": "Value of China's chip exports, change over three months",
+   "now": 7,
+   "order": 6,
+   "pre": "",
+   "unit": "%",
+   "w": 20,
+   "id": "chipval"
+  },
+  {
+   "asof": "2026-10-23",
+   "dec": 0,
+   "hi": 45,
+   "lo": 10,
+   "means": "Capital Economics estimate for 2026. It has doubled since 2018.",
+   "name": "Chinese industrial firms losing money",
+   "now": 30,
+   "order": 1,
+   "pre": "",
+   "unit": "%",
+   "w": 20,
+   "id": "losses"
+  },
+  {
+   "asof": "2026-11-30",
+   "dec": 1,
+   "hi": -25,
+   "lo": 5,
+   "means": "In dollars, latest three months against a year earlier. A fall would point to dumping.",
+   "name": "Average price of steel China exports",
+   "now": 6.8,
+   "order": 4,
+   "pre": "",
+   "unit": "%",
+   "w": 10,
+   "id": "steelprice"
   }
  ],
  "politics": [
   {
-   "id": "FRA",
-   "name": "France",
-   "fell": 1,
-   "minority": 1,
-   "protest": 1,
-   "down": 3,
-   "quarter": "Q3 2026",
    "asof": "2026-12-30",
-   "note": "Parliament ousted Bayrou in September 2025. Lecornu governs without a majority. Strikes since September, 575,000 marchers at the peak.",
-   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
-   "gdp": -0.2,
-   "hr": -14.6,
-   "hy": -0.8,
-   "hry": -2.8,
-   "hpeak": "2022",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 1.38,
-   "yl": 4.82,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "BEL",
-   "name": "Belgium",
-   "fell": 1,
-   "minority": 1,
-   "protest": 1,
    "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "The coalition resigned and has run routine business only since 12 December. Strikes and student protests.",
-   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
-   "ir": -9.2,
-   "iy": 2.3,
-   "ipeak": "2022",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 1.14,
-   "yl": 4.34,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "ESP",
-   "name": "Spain",
-   "fell": 1,
-   "minority": 1,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Housing protests, a general strike and a snap election lost on 29 November. No new government yet.",
-   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
-   "gdp": 0.6,
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.71,
-   "yl": 3.89,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "SRB",
-   "name": "Serbia",
-   "fell": 1,
-   "minority": 1,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "The ruling party lost October's election after mass protests. No prime minister had been named by late December.",
-   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/"
-  },
-  {
-   "id": "ROU",
-   "name": "Romania",
-   "fell": 1,
-   "minority": 1,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Lost a no-confidence vote on 5 May. A new cabinet took office on 20 October and leans on outside support.",
-   "url": "https://en.wikipedia.org/wiki/2026_Romanian_political_crisis",
-   "gdp": 2.0,
-   "fx": -13.0,
-   "mdate": "2026-12-15",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
-   "hr": -13.8,
-   "hy": 12.3,
-   "hry": 1.5,
-   "hpeak": "2020",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "ir": -12.4,
-   "iy": -4.4,
-   "ipeak": "2019",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production",
-   "rr": 0.0,
-   "rp": 6.5,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": -0.3,
-   "yl": 6.77,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "PRT",
-   "name": "Portugal",
    "fell": 0,
-   "minority": 1,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "A minority government. Tens of thousands marched over housing.",
-   "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
-   "ir": -10.0,
-   "iy": -1.7,
-   "ipeak": "2018",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.72,
-   "yl": 3.74,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "GBR",
-   "name": "United Kingdom",
-   "fell": 1,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Starmer quit in June and Burnham took over in July, the seventh prime minister in ten years. Labour keeps a large majority.",
-   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
-   "hr": -11.4,
-   "hy": 0.0,
-   "hry": -1.4,
-   "hpeak": "2022",
-   "hdate": "2026-11-30",
-   "hurl": "https://www.propertywire.com/uk-housing-market/"
-  },
-  {
-   "id": "BGR",
-   "name": "Bulgaria",
-   "fell": 1,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "The cabinet resigned in December 2025 after mass protests. A new government took office in May.",
-   "url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Bulgarian_protests",
-   "ir": -13.0,
-   "iy": -2.8,
-   "ipeak": "2023",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production"
-  },
-  {
-   "id": "NLD",
-   "name": "Netherlands",
-   "fell": 0,
-   "minority": 1,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "A minority government since February.",
-   "url": "https://europe.hss.de/en/news-global/jetten-i-a-new-minority-government-in-the-netherlands-news13782/",
-   "gdp": 0.6,
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.74,
-   "yl": 3.54,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "DEU",
-   "name": "Germany",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Protests over conscription, and in 40 cities on 12 December over the far right.",
-   "url": "https://www.mappr.co/europe-protests-map/",
-   "gdp": 0.1,
-   "hr": -21.0,
-   "hy": 0.6,
-   "hry": -1.9,
-   "hpeak": "2021",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "ir": -15.8,
-   "iy": -1.4,
-   "ipeak": "2018",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.64,
-   "yl": 3.3,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "ITA",
-   "name": "Italy",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "General strikes and clashes, but the government is stable.",
-   "url": "https://www.mappr.co/europe-protests-map/",
-   "gdp": 0.0,
-   "ir": -7.9,
-   "iy": 0.4,
-   "ipeak": "2018",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 1.24,
-   "yl": 4.68,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "CZE",
-   "name": "Czechia",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "A Prague rally of about 400,000 over public broadcasting on 15 November.",
-   "url": "https://en.wikipedia.org/wiki/2026_European_unrest"
-  },
-  {
-   "id": "ALB",
-   "name": "Albania",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Protests since May calling for the prime minister to go.",
-   "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
-   "ir": -10.4,
-   "iy": 1.4,
-   "ipeak": "2022",
    "idate": "2026-09-30",
-   "iurl": "https://github.com/datasets/eu-industrial-production"
-  },
-  {
-   "id": "GRC",
-   "name": "Greece",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Strikes over pay and student protests.",
-   "url": "https://www.mappr.co/europe-protests-map/",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.89,
-   "yl": 4.19,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "IRL",
-   "name": "Ireland",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "About 300,000 public workers struck on 14 October.",
-   "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
-   "gdp": 5.9,
-   "ir": -8.5,
-   "iy": -7.5,
-   "ipeak": "2025",
-   "idate": "2026-10-31",
+   "ipeak": "2022",
+   "ir": -10.4,
    "iurl": "https://github.com/datasets/eu-industrial-production",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.68,
-   "yl": 3.55,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "AUT",
-   "name": "Austria",
-   "fell": 0,
+   "iy": 1.4,
    "minority": 0,
+   "name": "Albania",
+   "note": "Protests since May calling for the prime minister to go.",
    "protest": 1,
-   "down": 0,
    "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "A 20,000-strong protest over university cuts on 22 October.",
    "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
-   "hr": -17.6,
-   "hy": 3.6,
-   "hry": 0.1,
-   "hpeak": "2022",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.75,
-   "yl": 3.69,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
+   "id": "ALB"
   },
   {
-   "id": "DNK",
-   "name": "Denmark",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
    "asof": "2026-12-30",
-   "note": "About 40,000 students struck over grants on 4 November.",
-   "url": "https://www.mappr.co/europe-protests-map/",
-   "rr": 0.75,
-   "rp": 2.35,
-   "rdate": "2026-12-18",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.73,
-   "yl": 3.23,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "LTU",
-   "name": "Lithuania",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 1,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Listed only because output fell in the third quarter.",
-   "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap",
-   "gdp": -0.8,
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.0,
-   "yl": 2.88,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "IDN",
-   "name": "Indonesia",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Protests over living costs and the handling of forest fires. The president's approval fell to 44.5% in October.",
-   "url": "https://globalpost.com/2026/12/02/indonesias-mounting-turmoil-revives-the-ghosts-of-1998/",
-   "fx": -9.4,
-   "eq": -40,
-   "mdate": "2026-12-24",
-   "murl": "https://0equilibrium.substack.com/p/zero-equilibrium-macro-and-markets-c72",
-   "hr": -10.8,
-   "hy": 0.7,
-   "hry": -2.2,
-   "hpeak": "2018",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "rr": 1.5,
-   "rp": 6.25,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "def": 1,
-   "dnote": "Stepped in to support the rupiah in December after it hit a record low.",
-   "durl": "https://piqmarkets.com/story/indonesia-s-central-bank-stays-in-market-to-steady-rupiah-after-record-low"
-  },
-  {
-   "id": "JPN",
-   "name": "Japan",
-   "fell": 1,
-   "minority": 0,
-   "protest": 0,
-   "down": 1,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Ishiba was pushed out in autumn 2025 and Takaichi then won a lower house majority. The opposition still controls the upper house.",
-   "url": "https://en.wikipedia.org/wiki/2026_Japanese_general_election",
-   "gdp": -0.2,
-   "rr": 0.75,
-   "rp": 1.5,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.84,
-   "yl": 2.64,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "def": 1,
-   "dnote": "Spent a record 27.1 trillion yen supporting the yen in 2026, though none from late August to late November.",
-   "durl": "https://www.ctol.digital/news/japanese-yen-163-dollar-intervention-risk-carry-trade-2027/"
-  },
-  {
-   "id": "THA",
-   "name": "Thailand",
-   "fell": 1,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "A court removed the prime minister in 2025. Anutin survived a no-confidence vote on 11 December.",
-   "url": "https://www.manilatimes.net/2026/12/12/world/asia-oceania/thailands-pm-survives-no-confidence-vote/2488482"
-  },
-  {
-   "id": "NPL",
-   "name": "Nepal",
-   "fell": 1,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Youth protests toppled the government in September 2025. A new party won a majority in March 2026, so things have settled.",
-   "url": "https://www.vivekiyyani.com/gen-z-toppled-four-governments-three-years/"
-  },
-  {
-   "id": "MDG",
-   "name": "Madagascar",
-   "fell": 1,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "The president was forced out in October 2025 after youth protests and an army mutiny.",
-   "url": "https://www.vivekiyyani.com/gen-z-toppled-four-governments-three-years/"
-  },
-  {
-   "id": "AUS",
-   "name": "Australia",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "No sign found. Output per person was flat in the third quarter.",
-   "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release",
-   "gdp": 0.3,
-   "hr": -8.5,
-   "hy": -5.8,
-   "hpeak": "2026",
-   "hdate": "2026-11-30",
-   "hurl": "https://discover.cotality.com/hubfs/Article-Reports/COTALITY%20HVI%20DEC%202026%20FINAL.pdf",
-   "hnom": 1,
-   "rr": 1.25,
-   "rp": 4.85,
-   "rdate": "2026-12-17",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.58,
-   "yl": 4.99,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "MEX",
-   "name": "Mexico",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "No sign now. Large protests in late 2025 have ended.",
-   "url": "https://en.wikipedia.org/wiki/2025_Mexican_protests",
-   "gdp": 0.9
-  },
-  {
-   "id": "ARG",
-   "name": "Argentina",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
    "down": 2,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "gdp": -1.6,
-   "note": "Output fell 1.0% and then 1.6% in the last two reported quarters. Unions held a nationwide strike on 21 December.",
-   "url": "https://batimes.com.ar/news/economy/indec-confirms-argentinas-economy-has-entered-recession.phtml",
+   "fell": 0,
    "fx": -10.5,
-   "mdate": "2026-12-04",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "gdp": -1.6,
+   "hcity": "Buenos Aires only, in pesos, since 2021. The past-year figure is an estimate from dollar prices, the exchange rate and inflation",
+   "hdate": "2026-06-30",
+   "hpeak": "2021",
    "hr": -41.2,
    "hry": -18,
-   "hpeak": "2021",
-   "hdate": "2026-06-30",
-   "hcity": "Buenos Aires only, in pesos, since 2021. The past-year figure is an estimate from dollar prices, the exchange rate and inflation",
-   "hurl": "https://white-index.com/en/infographics/world/real-house-prices"
+   "hurl": "https://white-index.com/en/infographics/world/real-house-prices",
+   "mdate": "2026-12-04",
+   "minority": 0,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Argentina",
+   "note": "Output fell 1.0% and then 1.6% in the last two reported quarters. Unions held a nationwide strike on 21 December.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "url": "https://batimes.com.ar/news/economy/indec-confirms-argentinas-economy-has-entered-recession.phtml",
+   "id": "ARG"
   },
   {
-   "id": "BOL",
-   "name": "Bolivia",
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "gdp": 0.3,
+   "hdate": "2026-11-30",
+   "hnom": 1,
+   "hpeak": "2026",
+   "hr": -8.5,
+   "hurl": "https://discover.cotality.com/hubfs/Article-Reports/COTALITY%20HVI%20DEC%202026%20FINAL.pdf",
+   "hy": -5.8,
+   "minority": 0,
+   "name": "Australia",
+   "note": "No sign found. Output per person was flat in the third quarter.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-17",
+   "rp": 4.85,
+   "rr": 1.25,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release",
+   "yc": 0.58,
+   "ydate": "2026-11",
+   "yl": 4.99,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "AUS"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "hdate": "2026-06-30",
+   "hpeak": "2022",
+   "hr": -17.6,
+   "hry": 0.1,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": 3.6,
+   "minority": 0,
+   "name": "Austria",
+   "note": "A 20,000-strong protest over university cuts on 22 October.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
+   "yc": 0.75,
+   "ydate": "2026-10",
+   "yl": 3.69,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "AUT"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "idate": "2026-10-31",
+   "ipeak": "2022",
+   "ir": -9.2,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": 2.3,
+   "minority": 1,
+   "name": "Belgium",
+   "note": "The coalition resigned and has run routine business only since 12 December. Strikes and student protests.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
+   "yc": 1.14,
+   "ydate": "2026-11",
+   "yl": 4.34,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "BEL"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
    "fell": 0,
    "minority": 0,
+   "name": "Bangladesh",
+   "note": "The banned Awami League has led shutdowns since November over Sheikh Hasina's planned return. At least 17 people had been killed by 29 December, and thousands arrested.",
    "protest": 1,
-   "down": 2,
    "quarter": "Q3 2026",
+   "url": "https://khanlist.com/story/tension-simmers-in-bangladesh-as-awami-league-begins-48-de8b7b7f",
+   "violence": 1,
+   "id": "BGD"
+  },
+  {
    "asof": "2026-12-30",
-   "note": "The IMF says it is in its third year of recession. A transport strike over fuel prices began on 30 November.",
-   "url": "https://www.wsws.org/en/articles/2026/12/16/ptee-d16.html",
+   "down": 0,
+   "fell": 1,
+   "idate": "2026-10-31",
+   "ipeak": "2023",
+   "ir": -13,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": -2.8,
+   "minority": 0,
+   "name": "Bulgaria",
+   "note": "The cabinet resigned in December 2025 after mass protests. A new government took office in May.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Bulgarian_protests",
+   "id": "BGR"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "idate": "2026-10-31",
+   "ipeak": "2018",
+   "ir": -11.7,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": -0.5,
+   "minority": 0,
+   "name": "Bosnia and Herzegovina",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "BIH"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 2,
+   "fell": 0,
    "fx": -40.8,
    "mdate": "2026-12-25",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/"
-  },
-  {
-   "id": "PER",
-   "name": "Peru",
-   "fell": 1,
    "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Congress removed two presidents, in October 2025 and February 2026.",
-   "url": "https://en.wikipedia.org/wiki/2025_Peruvian_protests",
-   "hr": -14.6,
-   "hy": 7.9,
-   "hry": 5.2,
-   "hpeak": "2019",
-   "hdate": "2026-03-30",
-   "hurl": "https://github.com/datasets/house-prices-global"
-  },
-  {
-   "id": "COL",
-   "name": "Colombia",
-   "fell": 0,
-   "minority": 0,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Bolivia",
+   "note": "The IMF says it is in its third year of recession. A transport strike over fuel prices began on 30 November.",
    "protest": 1,
-   "down": 0,
    "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Unions led a national strike on 19 November over a budget law.",
    "url": "https://www.wsws.org/en/articles/2026/12/16/ptee-d16.html",
-   "rr": 3.25,
-   "rp": 12.5,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 1.08,
-   "yl": 13.25,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
+   "id": "BOL"
   },
   {
-   "id": "ISR",
-   "name": "Israel",
-   "fell": 0,
-   "minority": 1,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
    "asof": "2026-12-30",
-   "note": "A new coalition took office on 10 December by 58 votes to 50 in the 120-seat parliament, after an election with no clear winner.",
-   "url": "https://www.everycrsreport.com/reports/IN12764.html"
-  },
-  {
-   "id": "IRN",
-   "name": "Iran",
-   "fell": 1,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "The supreme leader was killed in the February 2026 strikes. Protests restarted in November.",
-   "url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Iranian_protests",
-   "fx": -63,
-   "mdate": "2026-09-30",
-   "murl": "https://www.ebc.com/forex/lowest-currency-in-the-world-2025-top-20-weakest-by-value"
-  },
-  {
-   "id": "LBN",
-   "name": "Lebanon",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "Hezbollah-led protests against the government since 1 December have blocked roads in central Beirut.",
-   "url": "https://en.wikipedia.org/wiki/2026_Lebanese_protests"
-  },
-  {
-   "id": "VEN",
-   "name": "Venezuela",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "fx": -69.3,
-   "mdate": "2026-12-23",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/"
-  },
-  {
-   "id": "CUB",
-   "name": "Cuba",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "fx": -56.2,
-   "mdate": "2026-12-28",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/"
-  },
-  {
-   "id": "BWA",
-   "name": "Botswana",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "fx": -24.9,
-   "mdate": "2026-09-30",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
-   "rr": 2,
-   "rp": 5.5,
-   "rdate": "2026-12-27",
-   "rurl": "https://www.cnbcindonesia.com/research/20261227092053-128-797471/perang-bunga-dimulai-di-2026-bi-naik-bunga-5-kali-moldova-600-bps"
-  },
-  {
-   "id": "TUR",
-   "name": "Türkiye",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "fx": -16.7,
-   "mdate": "2026-12-15",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
-   "hr": -19.9,
-   "hy": 25.1,
-   "hry": -5.5,
-   "hpeak": "2023",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "rr": -2.0,
-   "rp": 36.0,
-   "rdate": "2026-12-18",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "def": 1,
-   "dnote": "Sold an estimated $41 billion from mid-September to early December to support the lira.",
-   "durl": "https://turkishminute.com/2026/12/04/turkeys-central-bank-has-sold-41-2-bln-in-foreign-currency-since-onset-of-fund-crisis/"
-  },
-  {
-   "id": "POL",
-   "name": "Poland",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "fx": -13.7,
-   "mdate": "2026-12-15",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
-   "rr": -0.25,
-   "rp": 3.75,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.9,
-   "yl": 6.18,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "SWE",
-   "name": "Sweden",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "fx": -12.2,
-   "mdate": "2026-12-15",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
-   "hr": -17.1,
-   "hy": 4.8,
-   "hry": 4.3,
-   "hpeak": "2022",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "rr": 0.25,
-   "rp": 2.0,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.37,
-   "yl": 3.03,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "CHL",
-   "name": "Chile",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "fx": -11.5,
-   "mdate": "2026-12-15",
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
-   "rr": 0.25,
-   "rp": 4.75,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.58,
-   "yl": 6.02,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "EGY",
-   "name": "Egypt",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "fx": -11.4,
-   "mdate": "2026-12-28",
-   "murl": "https://dev.to/sardaranamullahshad/33-of-40-currencies-lost-to-the-dollar-in-2026-a-10-line-pandas-check-5966"
-  },
-  {
-   "id": "NZL",
-   "name": "New Zealand",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "hr": -29.5,
-   "hy": -0.7,
-   "hry": -4.6,
-   "hpeak": "2021",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "rr": 0.75,
-   "rp": 3.0,
-   "rdate": "2026-12-18",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.57,
-   "yl": 4.78,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "CAN",
-   "name": "Canada",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "hr": -31.0,
-   "hy": -2.9,
-   "hry": -5.9,
-   "hpeak": "2022",
-   "hdate": "2026-11-30",
-   "hurl": "https://valery.ca/research/global-real-house-prices-canada-bis-analysis/"
-  },
-  {
-   "id": "FIN",
-   "name": "Finland",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "hr": -26.1,
-   "hy": -2.6,
-   "hry": -4.4,
-   "hpeak": "2021",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.66,
-   "yl": 3.7,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "KOR",
-   "name": "South Korea",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "hr": -16.6,
-   "hy": 2.5,
-   "hry": -0.5,
-   "hpeak": "2021",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "rr": 0.75,
-   "rp": 3.25,
-   "rdate": "2026-12-07",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.65,
-   "yl": 3.9,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "CHN",
-   "name": "China",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "hr": -25.3,
-   "hy": -5.9,
-   "hry": -7.0,
-   "hpeak": "2021",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global"
-  },
-  {
-   "id": "LUX",
-   "name": "Luxembourg",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "hr": -21.6,
-   "hy": -2.1,
-   "hry": -4.5,
-   "hpeak": "2022",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global",
-   "ir": -18.5,
-   "iy": -5.9,
-   "ipeak": "2018",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.8,
-   "yl": 3.69,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "MAR",
-   "name": "Morocco",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "hr": -20.0,
-   "hy": 0.9,
-   "hry": -0.1,
-   "hpeak": "2018",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global"
-  },
-  {
-   "id": "BIH",
-   "name": "Bosnia and Herzegovina",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "ir": -11.7,
-   "iy": -0.5,
-   "ipeak": "2018",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production"
-  },
-  {
-   "id": "EST",
-   "name": "Estonia",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "ir": -9.3,
-   "iy": 0.5,
-   "ipeak": "2022",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 1.03,
-   "yl": 4.27,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "HUN",
-   "name": "Hungary",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "ir": -7.6,
-   "iy": 3.9,
-   "ipeak": "2022",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production"
-  },
-  {
-   "id": "MKD",
-   "name": "Macedonia",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "ir": -7.8,
-   "iy": 1.7,
-   "ipeak": "2020",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production"
-  },
-  {
-   "id": "SVK",
-   "name": "Slovakia",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "ir": -12.9,
-   "iy": -1.2,
-   "ipeak": "2017",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production",
-   "rr": 0.75,
-   "rp": 2.75,
-   "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "yc": 0.91,
-   "yl": 4.31,
-   "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
-  },
-  {
-   "id": "UKR",
-   "name": "Ukraine",
-   "fell": 0,
-   "minority": 0,
-   "protest": 0,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "note": "",
-   "url": "",
-   "ir": -28.3,
-   "iy": -0.8,
-   "ipeak": "2022",
-   "idate": "2026-10-31",
-   "iurl": "https://github.com/datasets/eu-industrial-production"
-  },
-  {
-   "id": "BGD",
-   "name": "Bangladesh",
-   "fell": 0,
-   "minority": 0,
-   "protest": 1,
-   "down": 0,
-   "quarter": "Q3 2026",
-   "asof": "2026-12-30",
-   "note": "The banned Awami League has led shutdowns since November over Sheikh Hasina's planned return. At least 17 people had been killed by 29 December, and thousands arrested.",
-   "url": "https://khanlist.com/story/tension-simmers-in-bangladesh-as-awami-league-begins-48-de8b7b7f",
-   "violence": 1
-  },
-  {
-   "id": "BRA",
-   "name": "Brazil",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "rr": -1.25,
-   "rp": 13.75,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.22,
-   "yl": 9.29,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates",
    "def": 1,
    "dnote": "Sold $1 billion on 19 November to slow the fall of the real.",
-   "durl": "https://en.mercopress.com/2026/11/20/brazil-s-central-bank-sells-us-1-billion-to-curb-the-dollar-s-rise"
+   "durl": "https://en.mercopress.com/2026/11/20/brazil-s-central-bank-sells-us-1-billion-to-curb-the-dollar-s-rise",
+   "name": "Brazil",
+   "pol": 0,
+   "rdate": "2026-12-21",
+   "rp": 13.75,
+   "rr": -1.25,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "yc": 0.22,
+   "ydate": "2026-11",
+   "yl": 9.29,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "BRA"
   },
   {
-   "id": "CYP",
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "fx": -24.9,
+   "mdate": "2026-09-30",
+   "minority": 0,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Botswana",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-27",
+   "rp": 5.5,
+   "rr": 2,
+   "rurl": "https://www.cnbcindonesia.com/research/20261227092053-128-797471/perang-bunga-dimulai-di-2026-bi-naik-bunga-5-kali-moldova-600-bps",
+   "url": "",
+   "id": "BWA"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "hdate": "2026-11-30",
+   "hpeak": "2022",
+   "hr": -31,
+   "hry": -5.9,
+   "hurl": "https://valery.ca/research/global-real-house-prices-canada-bis-analysis/",
+   "hy": -2.9,
+   "minority": 0,
+   "name": "Canada",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "CAN"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "fx": -11.5,
+   "mdate": "2026-12-15",
+   "minority": 0,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Chile",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-21",
+   "rp": 4.75,
+   "rr": 0.25,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "",
+   "yc": 0.58,
+   "ydate": "2026-11",
+   "yl": 6.02,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "CHL"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "hdate": "2026-06-30",
+   "hpeak": "2021",
+   "hr": -25.3,
+   "hry": -7,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": -5.9,
+   "minority": 0,
+   "name": "China",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "CHN"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "minority": 0,
+   "name": "Colombia",
+   "note": "Unions led a national strike on 19 November over a budget law.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-21",
+   "rp": 12.5,
+   "rr": 3.25,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "https://www.wsws.org/en/articles/2026/12/16/ptee-d16.html",
+   "yc": 1.08,
+   "ydate": "2026-10",
+   "yl": 13.25,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "COL"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "fx": -56.2,
+   "mdate": "2026-12-28",
+   "minority": 0,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Cuba",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "CUB"
+  },
+  {
+   "asof": "2026-12-30",
    "name": "Cyprus",
-   "asof": "2026-12-30",
    "pol": 0,
-   "rr": 0.75,
-   "rp": 2.75,
    "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high"
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "id": "CYP"
   },
   {
-   "id": "HRV",
-   "name": "Croatia",
    "asof": "2026-12-30",
-   "pol": 0,
-   "rr": 0.75,
-   "rp": 2.75,
+   "down": 0,
+   "fell": 0,
+   "minority": 0,
+   "name": "Czechia",
+   "note": "A Prague rally of about 400,000 over public broadcasting on 15 November.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
+   "id": "CZE"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "gdp": 0.1,
+   "hdate": "2026-06-30",
+   "hpeak": "2021",
+   "hr": -21,
+   "hry": -1.9,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": 0.6,
+   "idate": "2026-10-31",
+   "ipeak": "2018",
+   "ir": -15.8,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": -1.4,
+   "minority": 0,
+   "name": "Germany",
+   "note": "Protests over conscription, and in 40 cities on 12 December over the far right.",
+   "protest": 1,
+   "quarter": "Q3 2026",
    "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://www.mappr.co/europe-protests-map/",
+   "yc": 0.64,
+   "ydate": "2026-11",
+   "yl": 3.3,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "DEU"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "minority": 0,
+   "name": "Denmark",
+   "note": "About 40,000 students struck over grants on 4 November.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-18",
+   "rp": 2.35,
+   "rr": 0.75,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "https://www.mappr.co/europe-protests-map/",
+   "yc": 0.73,
+   "ydate": "2026-10",
+   "yl": 3.23,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "DNK"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "fx": -11.4,
+   "mdate": "2026-12-28",
+   "minority": 0,
+   "murl": "https://dev.to/sardaranamullahshad/33-of-40-currencies-lost-to-the-dollar-in-2026-a-10-line-pandas-check-5966",
+   "name": "Egypt",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "EGY"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "gdp": 0.6,
+   "minority": 1,
+   "name": "Spain",
+   "note": "Housing protests, a general strike and a snap election lost on 29 November. No new government yet.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
+   "yc": 0.71,
+   "ydate": "2026-11",
+   "yl": 3.89,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "ESP"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "idate": "2026-10-31",
+   "ipeak": "2022",
+   "ir": -9.3,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": 0.5,
+   "minority": 0,
+   "name": "Estonia",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "",
+   "yc": 1.03,
+   "ydate": "2026-10",
+   "yl": 4.27,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "EST"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "hdate": "2026-06-30",
+   "hpeak": "2021",
+   "hr": -26.1,
+   "hry": -4.4,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": -2.6,
+   "minority": 0,
+   "name": "Finland",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "",
+   "yc": 0.66,
+   "ydate": "2026-11",
+   "yl": 3.7,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "FIN"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 3,
+   "fell": 1,
+   "gdp": -0.2,
+   "hdate": "2026-06-30",
+   "hpeak": "2022",
+   "hr": -14.6,
+   "hry": -2.8,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": -0.8,
+   "minority": 1,
+   "name": "France",
+   "note": "Parliament ousted Bayrou in September 2025. Lecornu governs without a majority. Strikes since September, 575,000 marchers at the peak.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
+   "yc": 1.38,
+   "ydate": "2026-11",
+   "yl": 4.82,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "FRA"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "hdate": "2026-11-30",
+   "hpeak": "2022",
+   "hr": -11.4,
+   "hry": -1.4,
+   "hurl": "https://www.propertywire.com/uk-housing-market/",
+   "hy": 0,
+   "minority": 0,
+   "name": "United Kingdom",
+   "note": "Starmer quit in June and Burnham took over in July, the seventh prime minister in ten years. Labour keeps a large majority.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
+   "id": "GBR"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "minority": 0,
+   "name": "Greece",
+   "note": "Strikes over pay and student protests.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://www.mappr.co/europe-protests-map/",
+   "yc": 0.89,
+   "ydate": "2026-11",
+   "yl": 4.19,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "GRC"
+  },
+  {
+   "asof": "2026-12-30",
+   "name": "Croatia",
+   "pol": 0,
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
    "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
    "yc": 0.67,
-   "yl": 3.59,
    "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
+   "yl": 3.59,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "HRV"
   },
   {
-   "id": "IND",
-   "name": "India",
    "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "idate": "2026-10-31",
+   "ipeak": "2022",
+   "ir": -7.6,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": 3.9,
+   "minority": 0,
+   "name": "Hungary",
+   "note": "",
    "pol": 0,
-   "rr": 0.75,
-   "rp": 6.0,
-   "rdate": "2026-12-04",
-   "rurl": "https://www.basispointinsight.com/Story/Home/rupee-defence-must-preserve-the-market-s-ability-to-manage-currency-risk_0c54ff7fa3c8.html",
-   "yc": 0.74,
-   "yl": 7.28,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "HUN"
+  },
+  {
+   "asof": "2026-12-30",
+   "def": 1,
+   "dnote": "Stepped in to support the rupiah in December after it hit a record low.",
+   "down": 0,
+   "durl": "https://piqmarkets.com/story/indonesia-s-central-bank-stays-in-market-to-steady-rupiah-after-record-low",
+   "eq": -40,
+   "fell": 0,
+   "fx": -9.4,
+   "hdate": "2026-06-30",
+   "hpeak": "2018",
+   "hr": -10.8,
+   "hry": -2.2,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": 0.7,
+   "mdate": "2026-12-24",
+   "minority": 0,
+   "murl": "https://0equilibrium.substack.com/p/zero-equilibrium-macro-and-markets-c72",
+   "name": "Indonesia",
+   "note": "Protests over living costs and the handling of forest fires. The president's approval fell to 44.5% in October.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-21",
+   "rp": 6.25,
+   "rr": 1.5,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "https://globalpost.com/2026/12/02/indonesias-mounting-turmoil-revives-the-ghosts-of-1998/",
+   "id": "IDN"
+  },
+  {
+   "asof": "2026-12-30",
    "def": 1,
    "dnote": "Reported to have sold dollars in October, and tightened currency rules to support the rupee. It has partly recovered since.",
-   "durl": "https://eastasiaforum.org/2026/12/24/indonesia-and-indias-currency-defence-comes-at-a-cost/"
-  },
-  {
-   "id": "ISL",
-   "name": "Iceland",
-   "asof": "2026-12-30",
+   "durl": "https://eastasiaforum.org/2026/12/24/indonesia-and-indias-currency-defence-comes-at-a-cost/",
+   "name": "India",
    "pol": 0,
+   "rdate": "2026-12-04",
+   "rp": 6,
    "rr": 0.75,
-   "rp": 8.0,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates"
+   "rurl": "https://www.basispointinsight.com/Story/Home/rupee-defence-must-preserve-the-market-s-ability-to-manage-currency-risk_0c54ff7fa3c8.html",
+   "yc": 0.74,
+   "ydate": "2026-11",
+   "yl": 7.28,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "IND"
   },
   {
-   "id": "LKA",
-   "name": "Sri Lanka",
    "asof": "2026-12-30",
-   "pol": 0,
-   "rr": 1.25,
-   "rp": 9,
-   "rdate": "2026-11-20",
-   "rurl": "https://economynext.com/sri-lanka-market-rates-rose-after-may-hike-central-bank-290798/"
-  },
-  {
-   "id": "LVA",
-   "name": "Latvia",
-   "asof": "2026-12-30",
-   "pol": 0,
-   "rr": 0.75,
-   "rp": 2.75,
+   "down": 0,
+   "fell": 0,
+   "gdp": 5.9,
+   "idate": "2026-10-31",
+   "ipeak": "2025",
+   "ir": -8.5,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": -7.5,
+   "minority": 0,
+   "name": "Ireland",
+   "note": "About 300,000 public workers struck on 14 October.",
+   "protest": 1,
+   "quarter": "Q3 2026",
    "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
+   "yc": 0.68,
+   "ydate": "2026-10",
+   "yl": 3.55,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "IRL"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "fx": -63,
+   "mdate": "2026-09-30",
+   "minority": 0,
+   "murl": "https://www.ebc.com/forex/lowest-currency-in-the-world-2025-top-20-weakest-by-value",
+   "name": "Iran",
+   "note": "The supreme leader was killed in the February 2026 strikes. Protests restarted in November.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Iranian_protests",
+   "id": "IRN"
+  },
+  {
+   "asof": "2026-12-30",
+   "name": "Iceland",
+   "pol": 0,
+   "rdate": "2026-12-21",
+   "rp": 8,
+   "rr": 0.75,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "id": "ISL"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "minority": 1,
+   "name": "Israel",
+   "note": "A new coalition took office on 10 December by 58 votes to 50 in the 120-seat parliament, after an election with no clear winner.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "https://www.everycrsreport.com/reports/IN12764.html",
+   "id": "ISR"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "gdp": 0,
+   "idate": "2026-10-31",
+   "ipeak": "2018",
+   "ir": -7.9,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": 0.4,
+   "minority": 0,
+   "name": "Italy",
+   "note": "General strikes and clashes, but the government is stable.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://www.mappr.co/europe-protests-map/",
+   "yc": 1.24,
+   "ydate": "2026-10",
+   "yl": 4.68,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "ITA"
+  },
+  {
+   "asof": "2026-12-30",
+   "def": 1,
+   "dnote": "Spent a record 27.1 trillion yen supporting the yen in 2026, though none from late August to late November.",
+   "down": 1,
+   "durl": "https://www.ctol.digital/news/japanese-yen-163-dollar-intervention-risk-carry-trade-2027/",
+   "fell": 1,
+   "gdp": -0.2,
+   "minority": 0,
+   "name": "Japan",
+   "note": "Ishiba was pushed out in autumn 2025 and Takaichi then won a lower house majority. The opposition still controls the upper house.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-21",
+   "rp": 1.5,
+   "rr": 0.75,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "https://en.wikipedia.org/wiki/2026_Japanese_general_election",
+   "yc": 0.84,
+   "ydate": "2026-11",
+   "yl": 2.64,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "JPN"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "hdate": "2026-06-30",
+   "hpeak": "2021",
+   "hr": -16.6,
+   "hry": -0.5,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": 2.5,
+   "minority": 0,
+   "name": "South Korea",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-07",
+   "rp": 3.25,
+   "rr": 0.75,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "",
+   "yc": 0.65,
+   "ydate": "2026-11",
+   "yl": 3.9,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "KOR"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "minority": 0,
+   "name": "Lebanon",
+   "note": "Hezbollah-led protests against the government since 1 December have blocked roads in central Beirut.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "url": "https://en.wikipedia.org/wiki/2026_Lebanese_protests",
+   "id": "LBN"
+  },
+  {
+   "asof": "2026-12-30",
+   "name": "Sri Lanka",
+   "pol": 0,
+   "rdate": "2026-11-20",
+   "rp": 9,
+   "rr": 1.25,
+   "rurl": "https://economynext.com/sri-lanka-market-rates-rose-after-may-hike-central-bank-290798/",
+   "id": "LKA"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 1,
+   "fell": 0,
+   "gdp": -0.8,
+   "minority": 0,
+   "name": "Lithuania",
+   "note": "Listed only because output fell in the third quarter.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap",
+   "yc": 0,
+   "ydate": "2026-10",
+   "yl": 2.88,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "LTU"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "hdate": "2026-06-30",
+   "hpeak": "2022",
+   "hr": -21.6,
+   "hry": -4.5,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": -2.1,
+   "idate": "2026-10-31",
+   "ipeak": "2018",
+   "ir": -18.5,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": -5.9,
+   "minority": 0,
+   "name": "Luxembourg",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "",
+   "yc": 0.8,
+   "ydate": "2026-10",
+   "yl": 3.69,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "LUX"
+  },
+  {
+   "asof": "2026-12-30",
+   "name": "Latvia",
+   "pol": 0,
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
    "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
    "yc": 0.99,
-   "yl": 4.28,
    "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
+   "yl": 4.28,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "LVA"
   },
   {
-   "id": "MDA",
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "hdate": "2026-06-30",
+   "hpeak": "2018",
+   "hr": -20,
+   "hry": -0.1,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": 0.9,
+   "minority": 0,
+   "name": "Morocco",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "MAR"
+  },
+  {
+   "asof": "2026-12-30",
    "name": "Moldova",
-   "asof": "2026-12-30",
    "pol": 0,
-   "rr": 6,
-   "rp": 11,
    "rdate": "2026-12-27",
-   "rurl": "https://www.cnbcindonesia.com/research/20261227092053-128-797471/perang-bunga-dimulai-di-2026-bi-naik-bunga-5-kali-moldova-600-bps"
+   "rp": 11,
+   "rr": 6,
+   "rurl": "https://www.cnbcindonesia.com/research/20261227092053-128-797471/perang-bunga-dimulai-di-2026-bi-naik-bunga-5-kali-moldova-600-bps",
+   "id": "MDA"
   },
   {
-   "id": "MLT",
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "minority": 0,
+   "name": "Madagascar",
+   "note": "The president was forced out in October 2025 after youth protests and an army mutiny.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "https://www.vivekiyyani.com/gen-z-toppled-four-governments-three-years/",
+   "id": "MDG"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "gdp": 0.9,
+   "minority": 0,
+   "name": "Mexico",
+   "note": "No sign now. Large protests in late 2025 have ended.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "https://en.wikipedia.org/wiki/2025_Mexican_protests",
+   "id": "MEX"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "idate": "2026-10-31",
+   "ipeak": "2020",
+   "ir": -7.8,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": 1.7,
+   "minority": 0,
+   "name": "Macedonia",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "MKD"
+  },
+  {
+   "asof": "2026-12-30",
    "name": "Malta",
-   "asof": "2026-12-30",
    "pol": 0,
-   "rr": 0.75,
-   "rp": 2.75,
    "rdate": "2026-12-23",
-   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high"
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "id": "MLT"
   },
   {
-   "id": "PHL",
-   "name": "Philippines",
    "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "gdp": 0.6,
+   "minority": 1,
+   "name": "Netherlands",
+   "note": "A minority government since February.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://europe.hss.de/en/news-global/jetten-i-a-new-minority-government-in-the-netherlands-news13782/",
+   "yc": 0.74,
+   "ydate": "2026-10",
+   "yl": 3.54,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "NLD"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "minority": 0,
+   "name": "Nepal",
+   "note": "Youth protests toppled the government in September 2025. A new party won a majority in March 2026, so things have settled.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "https://www.vivekiyyani.com/gen-z-toppled-four-governments-three-years/",
+   "id": "NPL"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "hdate": "2026-06-30",
+   "hpeak": "2021",
+   "hr": -29.5,
+   "hry": -4.6,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": -0.7,
+   "minority": 0,
+   "name": "New Zealand",
+   "note": "",
    "pol": 0,
-   "rr": 1.25,
-   "rp": 5.75,
+   "protest": 0,
+   "quarter": "Q3 2026",
    "rdate": "2026-12-18",
+   "rp": 3,
+   "rr": 0.75,
    "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "",
+   "yc": 0.57,
+   "ydate": "2026-11",
+   "yl": 4.78,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "NZL"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "hdate": "2026-03-30",
+   "hpeak": "2019",
+   "hr": -14.6,
+   "hry": 5.2,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": 7.9,
+   "minority": 0,
+   "name": "Peru",
+   "note": "Congress removed two presidents, in October 2025 and February 2026.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "https://en.wikipedia.org/wiki/2025_Peruvian_protests",
+   "id": "PER"
+  },
+  {
+   "asof": "2026-12-30",
    "def": 1,
    "dnote": "Used reserves in recent months to steady the peso, which hit a record low on 28 December.",
-   "durl": "https://www.manilatimes.net/2026/12/08/business/top-business/ph-reserves-bounce-back-above-100b/2485262"
+   "durl": "https://www.manilatimes.net/2026/12/08/business/top-business/ph-reserves-bounce-back-above-100b/2485262",
+   "name": "Philippines",
+   "pol": 0,
+   "rdate": "2026-12-18",
+   "rp": 5.75,
+   "rr": 1.25,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "id": "PHL"
   },
   {
-   "id": "RWA",
-   "name": "Rwanda",
    "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "fx": -13.7,
+   "mdate": "2026-12-15",
+   "minority": 0,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Poland",
+   "note": "",
    "pol": 0,
-   "rr": 2.75,
-   "rp": 9.5,
-   "rdate": "2026-12-27",
-   "rurl": "https://www.cnbcindonesia.com/research/20261227092053-128-797471/perang-bunga-dimulai-di-2026-bi-naik-bunga-5-kali-moldova-600-bps"
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-21",
+   "rp": 3.75,
+   "rr": -0.25,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "",
+   "yc": 0.9,
+   "ydate": "2026-11",
+   "yl": 6.18,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "POL"
   },
   {
-   "id": "SVN",
-   "name": "Slovenia",
    "asof": "2026-12-30",
-   "pol": 0,
-   "rr": 0.75,
-   "rp": 2.75,
+   "down": 0,
+   "fell": 0,
+   "idate": "2026-10-31",
+   "ipeak": "2018",
+   "ir": -10,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": -1.7,
+   "minority": 1,
+   "name": "Portugal",
+   "note": "A minority government. Tens of thousands marched over housing.",
+   "protest": 1,
+   "quarter": "Q3 2026",
    "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
+   "yc": 0.72,
+   "ydate": "2026-11",
+   "yl": 3.74,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "PRT"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "fx": -13,
+   "gdp": 2,
+   "hdate": "2026-06-30",
+   "hpeak": "2020",
+   "hr": -13.8,
+   "hry": 1.5,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": 12.3,
+   "idate": "2026-10-31",
+   "ipeak": "2019",
+   "ir": -12.4,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": -4.4,
+   "mdate": "2026-12-15",
+   "minority": 1,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Romania",
+   "note": "Lost a no-confidence vote on 5 May. A new cabinet took office on 20 October and leans on outside support.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-21",
+   "rp": 6.5,
+   "rr": 0,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "https://en.wikipedia.org/wiki/2026_Romanian_political_crisis",
+   "yc": -0.3,
+   "ydate": "2026-10",
+   "yl": 6.77,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "ROU"
+  },
+  {
+   "asof": "2026-12-30",
+   "name": "Rwanda",
+   "pol": 0,
+   "rdate": "2026-12-27",
+   "rp": 9.5,
+   "rr": 2.75,
+   "rurl": "https://www.cnbcindonesia.com/research/20261227092053-128-797471/perang-bunga-dimulai-di-2026-bi-naik-bunga-5-kali-moldova-600-bps",
+   "id": "RWA"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "minority": 1,
+   "name": "Serbia",
+   "note": "The ruling party lost October's election after mass protests. No prime minister had been named by late December.",
+   "protest": 1,
+   "quarter": "Q3 2026",
+   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
+   "id": "SRB"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "idate": "2026-10-31",
+   "ipeak": "2017",
+   "ir": -12.9,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": -1.2,
+   "minority": 0,
+   "name": "Slovakia",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
+   "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
+   "url": "",
+   "yc": 0.91,
+   "ydate": "2026-10",
+   "yl": 4.31,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "SVK"
+  },
+  {
+   "asof": "2026-12-30",
+   "name": "Slovenia",
+   "pol": 0,
+   "rdate": "2026-12-23",
+   "rp": 2.75,
+   "rr": 0.75,
    "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
    "yc": 0.88,
-   "yl": 3.99,
    "ydate": "2026-10",
-   "yurl": "https://github.com/datasets/long-term-interest-rates"
+   "yl": 3.99,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "SVN"
   },
   {
-   "id": "UGA",
-   "name": "Uganda",
    "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "fx": -12.2,
+   "hdate": "2026-06-30",
+   "hpeak": "2022",
+   "hr": -17.1,
+   "hry": 4.3,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": 4.8,
+   "mdate": "2026-12-15",
+   "minority": 0,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Sweden",
+   "note": "",
    "pol": 0,
-   "rr": 2.25,
-   "rp": 12,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "rdate": "2026-12-21",
+   "rp": 2,
+   "rr": 0.25,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "",
+   "yc": 0.37,
+   "ydate": "2026-11",
+   "yl": 3.03,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "SWE"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 1,
+   "minority": 0,
+   "name": "Thailand",
+   "note": "A court removed the prime minister in 2025. Anutin survived a no-confidence vote on 11 December.",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "https://www.manilatimes.net/2026/12/12/world/asia-oceania/thailands-pm-survives-no-confidence-vote/2488482",
+   "id": "THA"
+  },
+  {
+   "asof": "2026-12-30",
+   "def": 1,
+   "dnote": "Sold an estimated $41 billion from mid-September to early December to support the lira.",
+   "down": 0,
+   "durl": "https://turkishminute.com/2026/12/04/turkeys-central-bank-has-sold-41-2-bln-in-foreign-currency-since-onset-of-fund-crisis/",
+   "fell": 0,
+   "fx": -16.7,
+   "hdate": "2026-06-30",
+   "hpeak": "2023",
+   "hr": -19.9,
+   "hry": -5.5,
+   "hurl": "https://github.com/datasets/house-prices-global",
+   "hy": 25.1,
+   "mdate": "2026-12-15",
+   "minority": 0,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Türkiye",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
    "rdate": "2026-12-18",
-   "rurl": "https://www.cnbcindonesia.com/research/20261227092053-128-797471/perang-bunga-dimulai-di-2026-bi-naik-bunga-5-kali-moldova-600-bps",
+   "rp": 36,
+   "rr": -2,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "url": "",
+   "id": "TUR"
+  },
+  {
+   "asof": "2026-12-30",
    "def": 1,
    "dnote": "Sold dollars on 17 December to support the shilling.",
    "durl": "https://serrarigroup.com/uganda-sells-dollars-as-shilling-slumps-and-inflation-rises/",
    "fx": -16.6,
    "mdate": "2026-10-28",
-   "murl": "https://observer.ug/business/uganda-shilling-at-depreciation-a-market-correction-not-just-an-external-shock/"
+   "murl": "https://observer.ug/business/uganda-shilling-at-depreciation-a-market-correction-not-just-an-external-shock/",
+   "name": "Uganda",
+   "pol": 0,
+   "rdate": "2026-12-18",
+   "rp": 12,
+   "rr": 2.25,
+   "rurl": "https://www.cnbcindonesia.com/research/20261227092053-128-797471/perang-bunga-dimulai-di-2026-bi-naik-bunga-5-kali-moldova-600-bps",
+   "id": "UGA"
   },
   {
-   "id": "USA",
-   "name": "United States",
    "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "idate": "2026-10-31",
+   "ipeak": "2022",
+   "ir": -28.3,
+   "iurl": "https://github.com/datasets/eu-industrial-production",
+   "iy": -0.8,
+   "minority": 0,
+   "name": "Ukraine",
+   "note": "",
    "pol": 0,
-   "rr": 0.5,
-   "rp": 4.125,
-   "rdate": "2026-12-21",
-   "rurl": "https://github.com/datasets/central-bank-policy-rates",
-   "yc": 0.88,
-   "yl": 4.97,
-   "ydate": "2026-11",
-   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "UKR"
+  },
+  {
+   "asof": "2026-12-30",
+   "hdate": "2026-06-30",
+   "hpeak": "2024",
    "hr": -4.1,
    "hry": -2.6,
+   "hurl": "https://github.com/datasets/house-prices-global",
    "hy": 1.2,
-   "hpeak": "2024",
-   "hdate": "2026-06-30",
-   "hurl": "https://github.com/datasets/house-prices-global"
+   "name": "United States",
+   "pol": 0,
+   "rdate": "2026-12-21",
+   "rp": 4.125,
+   "rr": 0.5,
+   "rurl": "https://github.com/datasets/central-bank-policy-rates",
+   "yc": 0.88,
+   "ydate": "2026-11",
+   "yl": 4.97,
+   "yurl": "https://github.com/datasets/long-term-interest-rates",
+   "id": "USA"
+  },
+  {
+   "asof": "2026-12-30",
+   "down": 0,
+   "fell": 0,
+   "fx": -69.3,
+   "mdate": "2026-12-23",
+   "minority": 0,
+   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "name": "Venezuela",
+   "note": "",
+   "pol": 0,
+   "protest": 0,
+   "quarter": "Q3 2026",
+   "url": "",
+   "id": "VEN"
   }
  ]
 }
