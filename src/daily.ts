@@ -28,6 +28,7 @@ if (Object.keys(slow).length) console.log("Slow figures:", JSON.stringify(slow))
 vet(slow, live, errs, was); noteChanges(live, slow, was); Object.assign(live.values, slow);
 const m = payload(was, live);
 for (const k of ["blocks", "dxyhist", "headlines"]) delete m[k];   // worked out again on every run
+for (const w of m.watch ?? []) { delete w.was; delete w.wasday; }
 m.readings = m.readings!.slice(0, 500);
 
 /** One part that comes out wrong never stops the others: it keeps yesterday's rows. */

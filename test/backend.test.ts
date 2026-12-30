@@ -18,6 +18,7 @@ import { allowed, csv } from "../src/net.ts";
 import { addDays, ago, MODEL, monthEnd, read, ROOT, today, zoned } from "../src/util.ts";
 import { choose, parseTaiwan, parseUnido, slump, yearly } from "../src/plants.ts";
 import { cashShare, parseTpu, projected, quarters, renewalGap } from "../src/slow.ts";
+import { yearly as overYear } from "../src/sources.ts";
 import { lasting, ongoing, text } from "../src/tell.ts";
 import { tidy } from "../src/world.ts";
 import { sheets } from "../src/xlsx.ts";
@@ -278,4 +279,15 @@ test("house price layers: BIS yearly change after and before inflation, and pric
   const oecd = ["DATAFLOW,REF_AREA,FREQ,MEASURE,UNIT_MEASURE,TIME_PERIOD,OBS_VALUE", row("CAN", "HPI_YDH_AVG", "2026-Q2", 137.71), row("CAN", "HPI_YDH", "2026-Q2", 120), row("ISL", "HPI_YDH_AVG", "2019-Q4", 115), row("EA", "HPI_YDH_AVG", "2026-Q2", 109),
     long, row("HUN", "HPI_YDH", "2026-Q2", 120)].join("\n");
   assert.deepEqual(parseOecd(oecd, "2026-12-31"), { CAN: { q: "2026-Q2", v: 137.7, src: "o", since: "2026" }, POL: { q: "2025-Q4", v: 158.4, src: "c", since: "2011" } });   // too old, not a country, and too short a history are left out
+});
+
+test("closest to alarm: each signal gets its value a month earlier, or none", () => {
+  const w = (live: Partial<Live>, id: string) => { const m = read<Model>(MODEL, {}); for (const x of m.watch!) x.was = 999; const x = payload(m, empty(live)).watch!.find(x => x.id === id)!; return [x.was, x.wasday]; };
+  const sat = addDays(today(), -5), r = read<Model>(MODEL, {}).readings!.sort((a, b) => String(b.date).localeCompare(String(a.date)))[0]!, d = String(r.d_core), v = Number(r.core), none = [undefined, undefined];
+  assert.deepEqual(w({ values: { claims: [sat, 185] }, past: { claims: { [addDays(sat, -28)]: 191, [sat]: 185 } } }, "claims"), [191, addDays(sat, -28)]);
+  assert.deepEqual(w({ values: { core: [d, v] }, past: { core: { [ago(d)]: 2.7, [ago(d, 2)]: 2.6 } } }, "core"), [2.7, ago(d)]);
+  assert.deepEqual(w({ values: { core: [d, v] }, past: { core: { [ago(d, 2)]: 2.6 } } }, "core"), [2.6, ago(d, 2)]);   // a missing month: the one before it
+  assert.deepEqual(w({ values: { core: [d, v] }, past: { core: { [ago(d, 6)]: 2.6 } } }, "core"), none);   // too old
+  assert.deepEqual(w({ values: { claims: [addDays(today(), -60), 185] }, past: { claims: { [addDays(today(), -88)]: 191 } } }, "claims"), none);   // not the figure shown
+  assert.deepEqual(overYear({ "2025-01-01": 100, "2026-01-01": 103, "2026-02-01": 104 }), { "2026-01-01": 3 });
 });
