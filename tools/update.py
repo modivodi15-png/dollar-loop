@@ -67,4 +67,8 @@ if __name__ == "__main__":
     stop_if_bad(m, "The updated data")
     m["status"] = [{"id": "headlines", "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}]
     build(m)
+    new = json.loads(Path(str(ALERTS) + ".new").read_text(encoding="utf-8"))
+    if new and os.environ.get("GITHUB_OUTPUT"):   # handed to the job that sends phone alerts once the site is live
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("changes=" + json.dumps(new[:40]) + "\n")
     print(len(m["headlines"]), "headlines from", sorted({h["src"] for h in m["headlines"]}))
