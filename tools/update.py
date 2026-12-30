@@ -49,7 +49,11 @@ def build(m):
         sys.exit("index.html has a script inside the page, which the security policy blocks.")
     stamp = lambda f: hashlib.sha256((PUBLIC / f).read_bytes()).hexdigest()[:10]
     page = re.sub(r'<script src="([\w.]+)"', lambda x: f'<script src="{x[1]}?v={stamp(x[1])}"', page)   # old and new files never mix
-    page = page.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{CSP}"><meta name="referrer" content="no-referrer">', 1)
+    hub = re.search(r'<meta name="alerts" content="(https://[\w.-]+\.workers\.dev)?">', page)
+    if not hub:
+        sys.exit("The alert service address in index.html should be a https://….workers.dev address, or empty.")
+    csp = CSP.replace("connect-src 'self'", f"connect-src 'self' {hub[1]}") if hub[1] else CSP
+    page = page.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{csp}"><meta name="referrer" content="no-referrer">', 1)
     if feed.fred_key():
         page = page.replace("</main>", f'<p style="font-size:12px;opacity:.75;margin:16px 4px">{feed.FRED_NOTICE}</p></main>', 1)
     (OUT / "index.html").write_text(page, encoding="utf-8")
@@ -67,8 +71,4 @@ if __name__ == "__main__":
     stop_if_bad(m, "The updated data")
     m["status"] = [{"id": "headlines", "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}]
     build(m)
-    new = json.loads(Path(str(ALERTS) + ".new").read_text(encoding="utf-8"))
-    if new and os.environ.get("GITHUB_OUTPUT"):   # handed to the job that sends phone alerts once the site is live
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-            f.write("changes=" + json.dumps(new[:40]) + "\n")
     print(len(m["headlines"]), "headlines from", sorted({h["src"] for h in m["headlines"]}))

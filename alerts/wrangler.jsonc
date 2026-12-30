@@ -1,0 +1,9 @@
+{
+  // Dollarloop alerts on Cloudflare's free plan
+  "name": "dollarloop-alerts",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["*/2 * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "dollarloop-alerts" }]
+}

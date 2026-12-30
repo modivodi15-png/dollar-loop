@@ -6,4 +6,3 @@ _site/
 .env*
 __pycache__/
 /alerts.json
-/alerts.json.new

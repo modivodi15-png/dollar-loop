@@ -15,15 +15,12 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-    outputs:
-      changes: ${{ steps.data.outputs.changes }}
     steps:
       # Each action is fixed to one exact version, so a changed tag can't slip in new code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Fetch, check and build
-        id: data
         run: python3 tools/update.py
         env:
           TZ: Asia/Kolkata
@@ -44,20 +41,3 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-  alert:
-    needs: [build, deploy]
-    if: needs.build.outputs.changes != '' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Send phone alerts
-        run: python3 tools/notify.py
-        env:
-          CHANGES: ${{ needs.build.outputs.changes }}
-          TEST: ${{ github.event_name == 'workflow_dispatch' }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}

@@ -55,6 +55,6 @@ if(typeof module!=="undefined"&&typeof require!=="undefined"&&require.main===mod
  const before=(Array.isArray(old?.list)?old.list:[]).filter(x=>x&&S(x.t)&&S(x.d)&&S(x.g)&&/^[a-z]+(\/[A-Za-z]+){0,2}$/.test(x.to)&&/^20\d\d-\d\d-\d\dT[\d:]{8}Z$/.test(x.at)).map(x=>({g:x.g,to:x.to,t:x.t,d:x.d,at:x.at,...(x.big?{big:1}:{})}));
  const r=diff(was,snap(db),db),cut=new Date(Date.now()-30*864e5).toISOString();
  const list=[...r.list.map(x=>({...x,at})),...before].filter(x=>x.at>cut).slice(0,200);
- fs.writeFileSync(alertF,JSON.stringify({snap:r.snap,list}));fs.writeFileSync(alertF+".new",JSON.stringify(list.filter(x=>x.at===at)));db.changes=list;db.watching=1;fs.writeFileSync(dataF,JSON.stringify(db));
+ fs.writeFileSync(alertF,JSON.stringify({snap:r.snap,list}));db.changes=list;db.watching=1;fs.writeFileSync(dataF,JSON.stringify(db));
  console.log(r.list.length,"changes:",r.list.slice(0,12).map(x=>x.t).join("; "))}
 })(typeof window!=="undefined"?window:globalThis);
