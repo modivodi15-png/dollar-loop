@@ -5,11 +5,15 @@ import { apply } from "../src/add.ts";
 import { check } from "../src/check.ts";
 import { compare, grade, make, MAP, shapes, type Atlas, type Sources } from "../src/atlas.ts";
 import { compareFlags, FLAGS, makeFlags, PARTS, type Flags } from "../src/flags.ts";
+import { PLACES } from "../src/codes.ts";
+import { changeTo, latest, parseBis, parseTreasury } from "../src/currencies.ts";
 import { due } from "../src/due.ts";
+import { parseGrowth } from "../src/growth.ts";
 import { goodLink, parseFeed } from "../src/headlines.ts";
 import { noteChanges, payload, vet } from "../src/live.ts";
 import { allowed, csv } from "../src/net.ts";
 import { addDays, ago, MODEL, monthEnd, read, ROOT, today, zoned } from "../src/util.ts";
+import { choose, parseTaiwan, parseUnido, slump, yearly } from "../src/plants.ts";
 import { cashShare, parseTpu, quarters, renewalGap } from "../src/slow.ts";
 import { lasting, ongoing, text } from "../src/tell.ts";
 import { tidy } from "../src/world.ts";
@@ -134,12 +138,12 @@ test("map gaps are filled only from a source that matches, are marked, and are n
   const w = (iso3: string, year: number, g: string, p: string, d: string, b: string) => ({ iso3, year: String(year), weo_vintage: "2026-10", gdp_growth: g, inflation: p, gov_debt: d, gov_balance: b });
   const weo = [2001, 2002, 2003, 2004].flatMap(y => [w("AAA", y, "1", "2", "50", "-1"), w("BBB", y, "1", "2", "50", "-1")]).concat([w("AAA", 2005, "1", "", "", "-1"), w("BBB", 2005, "1", "", "", "-1"), w("COG", 1996, "1", "1", "0", "1")]);
   const cpi = (c: string, v: string) => [2001, 2002, 2003, 2004, 2005].map(y => ({ "Country Code": c, Year: String(y), Inflation: v }));
-  const s: Sources = { weo, prices: [...cpi("AAA", "2.3"), ...cpi("BBB", "30")], debt: [], oecd: [], gdp: [{ "Country Code": "AAA", Year: "2005", Value: "1000000000" }],
+  const s: Sources = { weo, prices: [...cpi("AAA", "2.3"), ...cpi("BBB", "30")], debt: [], oecd: [], un: [2001, 2002, 2003, 2004, 2005, 2007].map(y => ({ iso3: "AAA", year: String(y), growth: "1.4" })), gdp: [{ "Country Code": "AAA", Year: "2005", Value: "1000000000" }],
     defaults: [{ country_code: "AAA", year: "2005", debt_in_default_usd_million: "20", some_amounts_unknown: "false" }, { country_code: "AAA", year: "2006", debt_in_default_usd_million: "", some_amounts_unknown: "true" }] };
   const a = make(s, ["AAA", "BBB", "COG"]), at = (c: string, y: number) => [a.vals[c]!.split(";")[y - 1995], a.by[c]!.split(";")[y - 1995]];
   assert.deepEqual(at("AAA", 2005), ["1,2.3,50,-1,2", "iwcid"]);   // a match fills prices, debt is carried forward
   assert.deepEqual(at("BBB", 2005), ["1,2,50,-1,", "iccin"]);      // a source that disagrees is not used
-  assert.equal(at("AAA", 2006)[1]![4], "u"); assert.equal(at("AAA", 2008)[0], ",,,,"); assert.equal(at("COG", 1996)[0], "1,1,,1,");
+  assert.equal(at("AAA", 2006)[1]![4], "u"); assert.equal(at("AAA", 2008)[0], ",,,,"); assert.deepEqual([at("AAA", 2007)[0]!.split(",")[0], at("AAA", 2007)[1]![0]], ["1.4", "s"]); assert.equal(at("COG", 1996)[0], "1,1,,1,");
 });
 test("the saved map is whole, and a damaged update is refused", () => {
   const a = read<Atlas | null>(MAP, null)!, names = Object.keys(shapes().name), copy = () => structuredClone(a);
@@ -161,6 +165,36 @@ test("past warning flags: December to December, with the euro from each country'
   assert.equal(row(2000).rr, "-5"); assert.equal(row(2001).rr, "-1.5"); assert.equal(row(2000).fx, "-20"); assert.equal(row(2001).fx, "-1.8");
   assert.equal(row(2000).hr, "-25"); assert.equal(row(2000).hpeak, "1998");   // a peak nine years back doesn't count
   assert.equal(f[2000]!.GBR, undefined); assert.equal(f[2018]!.VEN, undefined);
+});
+test("currencies: one source for both ends, and a fall of more than half needs a second source", () => {
+  const month = (y: number, m = "12") => `${y}-${m}`, head = "FREQ,Frequency,REF_AREA,COLLECTION,TITLE,2023-12,2024,2024-12,2024-12-31,2025-12";
+  const bis = parseBis([head, 'M,Monthly,EG,E,"Pound, end",50,1,50,9,60', "M,Monthly,EG,A,Average,1,1,1,1,1", "D,Daily,EG,E,Day,2,2,2,2,2", "M,Monthly,SY,E,Pound,10,1,10,1,100", "M,Monthly,NG,E,Naira,10,1,10,1,100", "M,Monthly,CH,E,Franc,1,1,1,1,0.8", "M,Monthly,ZZ,E,None,1,1,1,1,1"].join("\n"));
+  const t = (name: string, day: string, v: string, from = day) => ({ record_date: day, effective_date: from, country_currency_desc: name, exchange_rate: v });
+  const treasury = parseTreasury([t("Nigeria-Naira", "2024-12-31", "10"), t("Nigeria-Naira", "2025-12-31", "95"), t("Iraq-Dinar", "2024-12-31", "1000"), t("Iraq-Dinar", "2025-12-31", "1250"), t("Iraq-Dinar", "2025-12-31", "9", "2026-01-15"), t("Iran-Rial", "2024-12-31", "42000"), t("Iran-Rial", "2025-12-31", "1000000"), t("Egypt-Pound", "2023-12-31", "20")], { NGA: "Nigeria", IRQ: "Iraq", IRN: "Iran", EGY: "Egypt" });
+  const c = { bis, treasury }, at = (id: string, y = 2025) => { const r = changeTo(c, id, month(y)); return r && [Math.round(r.v), r.src]; };
+  assert.deepEqual(bis.EGY, { "2023-12": 50, "2024-12": 50, "2025-12": 60 });
+  assert.deepEqual(at("EGY"), [-17, "b"]); assert.deepEqual(at("NGA"), [-90, "b"]); assert.deepEqual(at("IRQ"), [-20, "t"]); assert.deepEqual(at("LIE"), [25, "b"]);
+  assert.equal(at("SYR"), undefined);   // no second source
+  assert.equal(at("IRN"), undefined); assert.equal(at("PRK"), undefined);
+  assert.deepEqual(at("ECU"), [0, "d"]); assert.equal(at("ECU", 2000), undefined);
+  assert.equal(latest(c, "EGY", "2026-02-01")!.day, "2025-12-31"); assert.equal(latest(c, "EGY", "2026-09-01"), undefined);   // too old
+});
+test("factories: months and quarters become 12-month averages, and one source serves a country", () => {
+  const obs = (f: (i: number) => [string, number]) => Object.fromEntries(Array.from({ length: 48 }, (_, i) => { const [k, v] = f(i); return [k, [[v]]]; }));
+  const text = JSON.stringify({ data: { dataSets: [{ series: { "392.53.C.NA": { observations: { ...obs(i => [`${2018 + Math.floor(i / 12)} M${String(i % 12 + 1).padStart(2, "0")}`, i < 24 ? 100 : 85 - i / 100]), "2019": [[1]] } }, "036.52.C.NA": { observations: Object.fromEntries(Array.from({ length: 16 }, (_, i) => [`${2018 + Math.floor(i / 4)} Q${i % 4 + 1}`, [[100 + i]]])) } } }] } });
+  const u = parseUnido(text, { "392": "JPN", "036": "AUS" }), s = slump(u.JPN!.avg, "2021-12", "2017-12")!;
+  assert.ok(s.ir < -15 && s.ir > -16 && s.iy < 0); assert.equal(s.ipeak, "2018"); assert.equal(u.AUS!.avg["2021-12"], 113.5); assert.equal(u.AUS!.avg["2018-09"], undefined);
+  assert.equal(yearly({ "2020-01": 1 }, 1)["2020-01"], undefined);
+  assert.equal(choose([u, { JPN: { src: "o", avg: { ...u.JPN!.avg, "2022-02": 1 } } }]).JPN!.src, "u"); assert.equal(choose([u, { JPN: { src: "o", avg: { ...u.JPN!.avg, "2022-06": 1 } } }]).JPN!.src, "o");
+  const tw = parseTaiwan("\uFEFF" + Array.from({ length: 25 }, (_, i) => `x,C,y,${String(112 + Math.floor(i / 12))}${String(i % 12 + 1).padStart(2, "0")},100,`).join("\n"));
+  assert.equal(tw.TWN!.avg["2025-01"], 100);
+});
+test("the UN growth table is read by country number", () => {
+  const row = (n: string, k = "Gross Domestic Product (GDP)") => ({ A: n, B: "x", C: k, D: "1.5", E: "-2" }), top = { A: "CountryID", B: "Country", C: "IndicatorName", D: "1994", E: "2024" };
+  assert.throws(() => parseGrowth([[top, row("4")]]));
+  const all = parseGrowth([[{ A: "Title" }, top, ...PLACES.map(p => row(String(+p.un))), row("4", "Exports")]]);
+  assert.equal(all.length, 398); assert.deepEqual(all[1], { iso3: "ABW", year: "2024", growth: "-2" });
+  assert.deepEqual(PLACES.map(p => p.id).sort(), Object.keys(shapes().name).sort());
 });
 test("the saved flag history is whole and matches known years", () => {
   const f = read<Flags | null>(FLAGS, null)!, row = (y: number, c: string) => Object.fromEntries((f[y]?.[c] ?? "").split(",").map((x, i) => [PARTS[i], x === "" ? NaN : +x]));

@@ -1,6 +1,8 @@
 /** The crisis map's measured signs: rates, bond yields, currencies, home prices and factories. Political signs aren't measured here; they only run out. */
+import { currencies, latest, placeIds } from "./currencies.ts";
 import { table } from "./net.ts";
-import { addDays, ago, iso, need, number, round, soon, str, why } from "./util.ts";
+import { newest, plants, slump } from "./plants.ts";
+import { addDays, ago, iso, need, number, ROOT, round, soon, str, why } from "./util.ts";
 import type { Row, Series } from "./types.ts";
 
 const SRC = "https://github.com/datasets/";
@@ -25,6 +27,10 @@ const at = (s: Series, day: string, slack = 10): number => s[need(days(s).filter
 
 const clear = (r: Row, keys: string): void => { for (const k of keys.split(" ")) delete r[k]; };
 type Find = (code: string) => Row | undefined;
+/** Which source checked each country's currency and factories: f the Fed, b BIS, t US Treasury, d uses the dollar; e Eurostat, u UNIDO, o OECD, t Taiwan. The page needs it to tell "not flagged" from "not checked". */
+export interface Checked { fx: Record<string, string>; ir: Record<string, string> }
+export const CHECKED = ROOT + "data/checked.json";
+export const LINKS = { fx: { f: SRC + "exchange-rates", b: "https://data.bis.org/topics/XRU", t: "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange", d: "" }, ir: { e: SRC + "eu-industrial-production", u: "https://stat.unido.org/", o: "https://data-explorer.oecd.org/", t: "https://service.moea.gov.tw/EE520/" } } as Record<keyof Checked, Record<string, string>>;
 
 /** Change in the policy rate over 12 months. */
 export async function rates(find: Find): Promise<void> {
@@ -50,7 +56,7 @@ export async function yields(find: Find): Promise<void> {
   }
 }
 /** Change in a currency's value against the dollar over 12 months. */
-export async function money(find: Find): Promise<void> {
+export async function money(find: Find, seen: Checked["fx"]): Promise<void> {
   const all = bag(await table("exchange-rates", "daily"), "Country", "Date", "Exchange rate");
   const each: [string, Series | undefined][] = [...Object.entries(MONEY).map(([n, c]): [string, Series | undefined] => [c, all[n]]), ...EURO.map((c): [string, Series | undefined] => [c, all.Euro])];
   for (const [c, s] of each) {
@@ -59,7 +65,22 @@ export async function money(find: Find): Promise<void> {
     const d = lastDay(s);
     if (d < addDays(iso(Date.now()), -45) || d < str(r.mdate) && number(r.fx)) continue;
     let v: number; try { v = round((at(s, ago(d, 12)) / s[d]! - 1) * 100, 1); } catch { continue; }
+    seen[LANDS[c]![0]] = "f";
     if (v <= -8) { r.fx = v; r.mdate = d; r.murl = SRC + "exchange-rates"; }
+    else if (number(r.fx)) { delete r.fx; if (!number(r.eq)) clear(r, "mdate murl"); }
+  }
+}
+/** The same for the currencies that file doesn't have. */
+export async function moreMoney(place: (id: string) => Row, names: Record<string, string>, seen: Checked["fx"], errs: string[]): Promise<void> {
+  const { cash, problems } = await currencies(names);
+  errs.push(...problems);
+  for (const id of placeIds) {
+    const c = seen[id] === "f" || id === "USA" ? undefined : latest(cash, id);
+    if (!c) continue;
+    seen[id] = c.src;
+    const r = place(id), v = round(c.v, 1);
+    if (c.day < str(r.mdate) && number(r.fx)) continue;   // a newer figure was looked up
+    if (v <= -8) { r.fx = v; r.mdate = c.day; r.murl = LINKS.fx[c.src]!; }
     else if (number(r.fx)) { delete r.fx; if (!number(r.eq)) clear(r, "mdate murl"); }
   }
 }
@@ -77,15 +98,27 @@ export async function homes(find: Find): Promise<void> {
   }
 }
 /** Factory output in Europe: a 12-month average against its peak. */
-export async function factories(find: Find): Promise<void> {
+export async function factories(find: Find, seen: Checked["ir"]): Promise<void> {
   const all = bag(await table("eu-industrial-production", "monthly"), "country_code", "month", "manufacturing_12_month_average");
   for (const c of Object.keys(LANDS)) {
     const s = all[c], r = find(c);
     if (!s || !r) continue;
     const d = lastDay(s), y = s[ago(d, 12)], end = addDays(ago(d, -1), -1);
     if (y === undefined || end < str(r.idate) || d < ago(iso(Date.now()), 8)) continue;
+    seen[LANDS[c]![0]] = "e";
     const top = days(s).filter(x => x >= "2017-12").reduce((a, b) => s[b]! > s[a]! ? b : a);
     Object.assign(r, { ir: round((s[d]! / s[top]! - 1) * 100, 1), iy: round((s[d]! / y - 1) * 100, 1), ipeak: top.slice(0, 4), idate: end, iurl: SRC + "eu-industrial-production" });
+  }
+}
+/** The same outside Eurostat's area. */
+export async function moreFactories(place: (id: string) => Row, names: Record<string, string>, seen: Checked["ir"], errs: string[]): Promise<void> {
+  const got = await plants();
+  errs.push(...got.problems);
+  for (const [id, p] of Object.entries(got.plants)) {
+    const m = newest(p.avg), s = m && names[id] && seen[id] !== "e" ? slump(p.avg, m, "2017-12") : undefined;
+    if (!s) continue;
+    seen[id] = p.src;
+    Object.assign(place(id), { ir: round(s.ir, 1), iy: round(s.iy, 1), ipeak: s.ipeak, idate: addDays(ago(m + "-01", -1), -1), iurl: LINKS.ir[p.src]! });
   }
 }
 
@@ -101,20 +134,22 @@ export function tidy(r: Row, now = iso(Date.now())): void {
   if (!number(r.fx) && !number(r.eq)) clear(r, "mdate murl");
   if (v(r.rr, 0) < .75 && v(r.yc, 0) < .75 && r.def !== 1 && v(r.fx, 0) > -10) clear(r, "rr rp rdate rurl yc yl ydate yurl");
   if (v(r.hr, 0) > -10 && v(r.hy, 0) > -5 && !ALWAYS_HOMES.includes(str(r.id))) clear(r, "hr hry hy hpeak hdate hurl hnom hcity");
-  if (v(r.ir, 0) > -7) clear(r, "ir iy ipeak idate iurl");
+  if (v(r.ir, 0) > -7 || str(r.idate) < ago(now, 15)) clear(r, "ir iy ipeak idate iurl");
 }
 
-export async function updateWorld(rows: Row[], errs: string[]): Promise<Row[]> {
+export async function updateWorld(rows: Row[], errs: string[], names: Record<string, string>, was: Checked): Promise<{ rows: Row[]; checked: Checked }> {
   const list = rows.map(r => ({ ...r })), fresh = new Map<string, Row>();
-  const find: Find = c => {
-    const [id, name] = LANDS[c]!;
+  const checked: Checked = { fx: {}, ir: {} }, place = (id: string, name = names[id] ?? id): Row => {
     let r = list.find(x => x.id === id) ?? fresh.get(id);
     if (!r) { r = { id, name, asof: iso(Date.now()), pol: 0 }; fresh.set(id, r); }
     return r;
   };
-  for (const [name, f] of Object.entries({ rates, yields, money, homes, factories })) try { await f(find); } catch (e) { errs.push(`map, ${name}: ${why(e)}`); }
+  const find: Find = c => place(...LANDS[c]!);
+  const jobs: Record<string, () => Promise<void>> = { rates: () => rates(find), yields: () => yields(find), money: () => money(find, checked.fx), "more money": () => moreMoney(place, names, checked.fx, errs), homes: () => homes(find), factories: () => factories(find, checked.ir), "more factories": () => moreFactories(place, names, checked.ir, errs) };
+  for (const [name, f] of Object.entries(jobs)) try { await f(); } catch (e) { errs.push(`map, ${name}: ${why(e)}`); }
   for (const r of [...list, ...fresh.values()]) tidy(r);
-  return [...list, ...[...fresh.values()].filter(r => Object.keys(r).length > 4)].sort((a, b) => str(a.id).localeCompare(str(b.id)));
+  for (const k of ["fx", "ir"] as const) if (Object.keys(checked[k]).length < Object.keys(was[k] ?? {}).length * .6) checked[k] = was[k];   // a source was down: the rows stay too
+  return { rows: [...list, ...[...fresh.values()].filter(r => Object.keys(r).length > 4)].sort((a, b) => str(a.id).localeCompare(str(b.id))), checked };
 }
 
 /** Change on a year in the share of US adults in the workforce, for the reverse test. */

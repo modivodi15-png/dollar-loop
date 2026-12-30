@@ -1,7 +1,7 @@
 /** Reads the rows of an Excel file without any package. An .xlsx is a zip of XML files. */
 import { inflateRawSync } from "node:zlib";
 
-function unzip(b: Buffer): Map<string, () => string> {
+export function unzip(b: Buffer, most = 80_000_000): Map<string, () => string> {
   let end = b.length - 22;
   while (end >= 0 && b.readUInt32LE(end) !== 0x06054b50) end--;
   if (end < 0) throw new Error("not a zip file");
@@ -11,7 +11,7 @@ function unzip(b: Buffer): Map<string, () => string> {
     const way = b.readUInt16LE(at + 10), size = b.readUInt32LE(at + 20), name = b.readUInt16LE(at + 28), start = b.readUInt32LE(at + 42);
     out.set(b.toString("utf8", at + 46, at + 46 + name), () => {
       const from = start + 30 + b.readUInt16LE(start + 26) + b.readUInt16LE(start + 28), raw = b.subarray(from, from + size);
-      return (way === 0 ? raw : inflateRawSync(raw, { maxOutputLength: 80_000_000 })).toString("utf8");
+      return (way === 0 ? raw : inflateRawSync(raw, { maxOutputLength: most })).toString("utf8");
     });
     at += 46 + name + b.readUInt16LE(at + 30) + b.readUInt16LE(at + 32);
   }

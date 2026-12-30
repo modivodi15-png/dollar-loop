@@ -9,8 +9,8 @@ import { ongoing, type State } from "./tell.ts";
 import { report } from "./overdue.ts";
 import { carryOn } from "./site.ts";
 import { LIVE, MODEL, pool, read, ROOT, stamp, str, why, write } from "./util.ts";
-import { updateWorld, workforce } from "./world.ts";
-import { gapReport, MAP, updateAtlas, type Atlas } from "./atlas.ts";
+import { CHECKED, updateWorld, workforce, type Checked } from "./world.ts";
+import { gapReport, MAP, shapes, updateAtlas, type Atlas } from "./atlas.ts";
 import { updateFlags } from "./flags.ts";
 import type { Dated, Model } from "./types.ts";
 
@@ -39,14 +39,17 @@ async function part(name: string, make: () => Promise<Model[string]>): Promise<v
   } catch (e) { if (!errs.some(x => x.startsWith(name))) errs.push(`${name}: ${why(e)}`); }
 }
 await part("calendar", () => updateCalendar(m.calendar!, live.figs, live.looked, errs));
-await part("politics", () => updateWorld(m.politics!, errs));
+const known = read<Checked>(CHECKED, { fx: {}, ir: {} });
+let checked = known;
+await part("politics", async () => { const w = await updateWorld(m.politics!, errs, shapes().name, known); checked = w.checked; return w.rows; });
 await part("signs", async () => { const s = structuredClone(m.signs!); await workforce(s); return s; });
 let gaps = "";
-try { gaps = gapReport(await updateAtlas()); } catch (e) { errs.push(`map figures kept as they were: ${e instanceof Error ? e.message.slice(0, 80).replace(/https?:\S+/g, "") : "error"}`); }
+try { gaps = gapReport(await updateAtlas(errs)); } catch (e) { errs.push(`map figures kept as they were: ${e instanceof Error ? e.message.slice(0, 80).replace(/https?:\S+/g, "") : "error"}`); }
 try { gaps += "\n" + await updateFlags((read<Atlas | null>(MAP, null)?.now ?? 2026) - 1); } catch (e) { errs.push(`flag history kept as it was: ${e instanceof Error ? e.message.slice(0, 80).replace(/https?:\S+/g, "") : "error"}`); }
 
 stopIfBad(m, "The updated data");
 write(MODEL, m, 1);
+write(CHECKED, checked);
 const half = read<{ errors?: unknown }>(LIVE, {}).errors, seen = [...errs, ...(Array.isArray(half) ? half.filter(x => typeof x === "string") : [])];
 write(STATE, { at: stamp(now), problems: errs, since: ongoing(old.since, seen) }, 1);
 const news = m.events!.length - was.events!.length, text = `Saved. Latest reading ${str(m.readings[0]!.date)}, ${news} new events, ${m.calendar!.length} calendar rows, ${m.politics!.length} countries.${errs.length ? "\nProblems: " + errs.join("; ") : ""}`;
