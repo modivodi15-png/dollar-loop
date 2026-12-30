@@ -61,6 +61,20 @@ async function tick(db) {
   await save(db, "job", results.length === BATCH ? { after: results.at(-1).id } : null);
 }
 
+/* At :12 and :42 each hour, ask GitHub to run "Update site", because GitHub's own timer isn't reliable.
+   GH_KEY is a secret in Cloudflare: a GitHub key that can only run actions in this one project. */
+const RUN = "https://api.github.com/repos/modivodi15-png/dollar-loop/actions/workflows/update.yml/dispatches";
+async function refresh(env, when) {
+  if (!env.GH_KEY || ![12, 42].includes(new Date(when).getUTCMinutes())) return;
+  let code = 0;
+  try {
+    const r = await fetch(RUN, { method: "POST", redirect: "manual", body: '{"ref":"main"}', headers: { Authorization: "Bearer " + env.GH_KEY.trim(), Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "dollarloop-timer", "X-GitHub-Api-Version": "2022-11-28" } });
+    code = r.status;
+  } catch { /* the next slot tries again */ }
+  await setup(env.DB);
+  await save(env.DB, "refresh", { at: new Date(when).toISOString(), ok: code >= 200 && code < 300, code });
+}
+
 const cors = { "Access-Control-Allow-Origin": HOME, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const say = (code, x) => new Response(JSON.stringify(x), { status: code, headers: { ...cors, "Content-Type": "application/json" } });
 
@@ -68,6 +82,7 @@ async function web(req, db) {
   const path = new URL(req.url).pathname;
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method === "GET" && path === "/key") { await setup(db); return say(200, { key: (await keys(db)).pub }); }
+  if (req.method === "GET" && path === "/timer") { await setup(db); return say(200, (await read(db, "refresh")) || { ok: false, code: null }); }   // did the last update request work?
   if (req.method !== "POST" || !["/on", "/off"].includes(path)) return say(404, { error: "not found" });
   if (req.headers.get("Origin") !== HOME) return say(403, { error: "not allowed" });
   const raw = await req.text();
@@ -86,5 +101,5 @@ async function web(req, db) {
 
 export default {
   async fetch(req, env) { try { return await web(req, env.DB); } catch { return say(500, { error: "try again" }); } },
-  async scheduled(event, env) { await tick(env.DB); },
+  async scheduled(event, env) { await Promise.allSettled([tick(env.DB), refresh(env, event.scheduledTime)]); },
 };
