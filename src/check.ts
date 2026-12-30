@@ -6,7 +6,7 @@ export const INDEXES = ["banking", "refi", "aidebt", "demand", "geo", "leverage"
 /** Lowest, highest, and largest believable jump as a share. */
 export const RANGE: Record<string, [number, number, number]> = {
   dxy: [60, 180, .06], usdjpy: [50, 400, .08], usdinr: [40, 250, .06], oil: [5, 400, .25], hy: [1, 30, .4], claims: [80, 8000, .4], u: [1, 30, .4], cpi: [-20, 60, 1], core: [-20, 60, 1],
-  services: [-20, 60, 1], ff: [-1, 25, .5], y10: [-1, 25, .2], spx: [500, 60000, .15], btc: [1000, 5_000_000, .35], gold: [200, 60000, .12], nifty: [2000, 400000, .12],
+  services: [-20, 60, 1], ff: [-1, 25, .5], dots: [0, 20, .5], y10: [-1, 25, .2], spx: [500, 60000, .15], btc: [1000, 5_000_000, .35], gold: [200, 60000, .12], nifty: [2000, 400000, .12],
 };
 export const URL_OK = /^https:\/\/[A-Za-z0-9.-]+\.[a-z]{2,}(\/[^\s<>"'`\\]*)?$/, ID = /^[\w.-]{1,80}$/;
 const SECRET = /api_key=|\bgh[pousr]_\w{20}|github_pat_|\bsk-[\w-]{16}|\bAKIA[0-9A-Z]{12}|BEGIN [A-Z ]*PRIVATE KEY|[A-Za-z]:\\Users\\|\/home\/\w+\/|[\w.+-]+@[\w-]+\.\w{2,}/;
@@ -18,7 +18,7 @@ export const NEED: Record<string, string[]> = {
 };
 const words = (s: string): Set<string> => new Set(s.split(" "));
 const TEXTS = words("id name title note means unit pre src url asof date quarter verdict who company agency country kind month period what why tag day key basis");
-const NUMBERS = words("now lo hi w order n dec trig lim dxy oil hy ff core u cpi y10 spx btc gold inr nifty factory chg count gdp fx eq hr hry rr rp yc yl ir iy fell minority protest violence down pol def exp act prev proj");
+const NUMBERS = words("now lo hi w order n dec trig lim dxy oil hy ff dots core u cpi y10 spx btc gold inr nifty factory chg count gdp fx eq hr hry rr rp yc yl ir iy fell minority protest violence down pol def exp act prev proj");
 
 export const partRows = (m: Model): Record<string, Row> => Object.fromEntries(INDEXES.flatMap(c => (Array.isArray(m[c]) ? m[c] : []).filter(r => r && typeof r === "object").map(r => [`${c}/${r.id}`, r])));
 

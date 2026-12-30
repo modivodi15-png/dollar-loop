@@ -148,6 +148,7 @@ export function payload(model = loadModel(), live = savedState(model)): Model {
     for (const [k, from] of Object.entries(DAILY)) { const x = v[from]; if (x && x[0] >= dayOf(base, k)) { put(k, x); if (k !== "btc" && k !== "gold" && x[0] > newest) newest = x[0]; } }   // these two also trade at weekends
     const month = ago(str(base.date).slice(0, 8) + "01").slice(0, 7);
     for (const k of MONTHLY) { const x = v[k], own = str(base["d_" + k]); if (x && (own ? x[0] >= own : x[0].slice(0, 7) >= month)) put(k, x); }
+    if (v.dots && v.dots[0] >= str(base.d_dots)) put("dots", v.dots);   // the Fed's projection, which the forecasts lean on
     if (changed) {
       for (const k of Object.keys(DAILY)) if (number(cur[k])) cur["d_" + k] ??= str(base.date);   // a figure carried over keeps its own day, so the next one isn't missed
       if (newest > str(base.date)) cur.note = "Latest published figures, updated automatically. Each has its own date.";
