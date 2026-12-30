@@ -62,6 +62,7 @@ test("a change is logged once, and small moves add up", () => {
 });
 test("a slow source still gets through after the reading was saved", () => {
   const m = model(), r = m.readings![0]!, day = String(r.date), day1 = addDays(day, 1);
+  for (const k of ["dxy", "oil"]) r["d_" + k] = day;   // the saved data may already hold a figure with an older date of its own
   // Brent comes out days late: its own date decides, not the date of the reading
   const live = empty({ values: { dxy: [day1, 107], oil: [addDays(day, -5), 95] } }), a = payload(m, live);
   assert.equal(a.readings![0]!.dxy, 107); assert.equal(a.readings![0]!.oil, r.oil); assert.equal(a.readings![0]!.d_oil, day);
