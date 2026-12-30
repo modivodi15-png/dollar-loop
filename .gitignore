@@ -1,0 +1,5 @@
+public/data.json
+public/live.json
+*.txt
+*.db
+__pycache__/

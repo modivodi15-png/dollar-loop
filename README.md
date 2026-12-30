@@ -1,2 +1,12 @@
-# dollar-loop
-A live macro dashboard for the US dollar: crisis map, stress indexes and hourly headlines
+# Dollar loop
+
+A live macro dashboard for the US dollar: crisis map, stress indexes, forecasts and headlines.
+
+Site: https://modivodi15-png.github.io/dollar-loop/
+
+- `public/` is the website.
+- `data/model.json` holds the evidence, events and index parts.
+- `tools/update.py` runs every hour on GitHub. It fetches headlines (title, source and link only) and public market figures.
+- `tools/sync.py` rebuilds `data/model.json` after the analysis update.
+
+The odds come from a simple model that rests partly on judgement. They are not a forecast you should trade on, and this isn't investment advice.
