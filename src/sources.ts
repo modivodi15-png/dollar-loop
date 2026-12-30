@@ -127,16 +127,21 @@ async function claimsYear(): Promise<Dated> {
   const d = newestDay(r);
   return [d, round((r[d]! / need(r[addDays(d, -364)]) - 1) * 100, 1)];
 }
-/** Share of marketable Treasury debt that falls due within a year, %. */
-export async function dueSoon(): Promise<Dated> {
+/** Every marketable Treasury security at the end of the latest month. Amounts are in $ millions. */
+export async function holdings(): Promise<Record<string, string>[]> {
   const base = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3_market?";
   const day = (await getJson(base + "fields=record_date&sort=-record_date&page[size]=1")).data[0].record_date as string;
   if (!soon(day)) throw new Error("bad date");
-  const x = await getJson(`${base}fields=record_date,maturity_date,outstanding_amt&filter=record_date:eq:${day}&page[size]=10000`);
+  const x = await getJson(`${base}fields=record_date,maturity_date,outstanding_amt,security_class1_desc,interest_rate_pct,yield_pct&filter=record_date:eq:${day}&page[size]=10000`);
   if (x.meta?.["total-pages"] > 1) throw new Error("too many rows");
-  const rows = (x.data as Record<string, string>[]).filter(r => /^\d{4}-\d\d-\d\d$/.test(r.maturity_date ?? "") && Number(r.outstanding_amt) > 0), end = addDays(day, 365);
+  const rows = (x.data as Record<string, string>[]).filter(r => /^\d{4}-\d\d-\d\d$/.test(r.maturity_date ?? "") && Number(r.outstanding_amt) > 0);
+  if (rows.length < 200 || rows.reduce((s, r) => s + Number(r.outstanding_amt), 0) < 20e6) throw new Error("file incomplete");
+  return rows;
+}
+/** Share of marketable Treasury debt that falls due within a year, %. */
+export async function dueSoon(): Promise<Dated> {
+  const rows = await holdings(), day = rows[0]!.record_date!, end = addDays(day, 365);
   const all = rows.reduce((s, r) => s + Number(r.outstanding_amt), 0), near = rows.filter(r => r.maturity_date! <= end).reduce((s, r) => s + Number(r.outstanding_amt), 0);
-  if (rows.length < 200 || all < 20e6) throw new Error("file incomplete");   // amounts are in $ millions
   return [day, round(near / all * 100, 1)];
 }
 

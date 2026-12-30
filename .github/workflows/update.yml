@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+    outputs:
+      saved: ${{ steps.save.outputs.saved }}
     steps:
       # Each action is fixed to one exact version, so a changed tag can't slip in new code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,6 +33,7 @@ jobs:
         env:
           FRED_KEY: ${{ secrets.FRED_KEY }}
       - name: Save it in the project
+        id: save
         run: |
           git add data
           if git diff --cached --quiet; then exit 0; fi
@@ -38,6 +41,28 @@ jobs:
           auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
           git -c http.https://github.com/.extraheader="$auth" pull -q --rebase origin main
           git -c http.https://github.com/.extraheader="$auth" push -q origin HEAD:main
+          echo "saved=yes" >> "$GITHUB_OUTPUT"
+        env:
+          TOKEN: ${{ github.token }}
+  # After the daily part: opens an issue when a source has failed for two days in a row, and closes it when all is well
+  tell:
+    needs: daily
+    if: ${{ needs.daily.outputs.saved == 'yes' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node src/tell.ts
         env:
           TOKEN: ${{ github.token }}
   build:

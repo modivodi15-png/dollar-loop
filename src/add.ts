@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 import { partRows } from "./check.ts";
 import { LOOKED } from "./due.ts";
 import { stopIfBad } from "./live.ts";
-import { FIGURES } from "./sources.ts";
+import { byItself } from "./slow.ts";
 import { MODEL, number, read, soon, str, today, write } from "./util.ts";
 import type { Model, Row, Value } from "./types.ts";
 
@@ -17,7 +17,7 @@ const OPEN = ["calendar", "politics", "failures", "countries", "watch"], LOG = [
 export function setPart(m: Model, x: Part): string {
   const r = Object.hasOwn(partRows(m), x.id) ? partRows(m)[x.id] : undefined;
   if (!r) throw new Error(`there is no index part called "${x.id}"`);
-  if (Object.hasOwn(FIGURES, x.id)) throw new Error(`${x.id} updates by itself`);
+  if (byItself(x.id)) throw new Error(`${x.id} updates by itself`);
   if (!number(x.value)) throw new Error(`${x.id}: the value should be a plain number, such as 5.6`);
   if (!soon(x.day) || x.day > today()) throw new Error(`${x.id}: the date should be a past day, such as 2026-12-31`);
   if (x.day < str(r.asof)) throw new Error(`${x.id}: the figure already there is newer (${r.asof})`);

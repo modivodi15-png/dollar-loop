@@ -7,8 +7,8 @@ import type { Model, Row } from "./types.ts";
 
 export const LOOKED = ROOT + "data/looked.json";
 /** Days from a figure's date until the next one can be published. Days to wait after a look that found nothing: 7, or less for quick ones. */
-const NEXT: Record<string, number> = { "geo/hormuz": 1, "geo/strikes": 7, "geo/tpu": 7, "geo/tariff": 21, "credit/weekly": 7, "credit/coreweave": 7, "aidebt/price": 7, "aidebt/chips": 30, "demand/factory": 33, "demand/exports": 38, "demand/cement": 46, "demand/cuworld": 80, "demand/cuchina": 80,
-  "demand/oil": 30, "leverage/margin": 48, "chinaexp/carprice": 49, "chinaexp/steelprice": 49, "chinaexp/aishare": 49, "chinaexp/chipval": 49, "chinaexp/autoprofit": 57, "banking/losses": 145, "aidebt/cash": 122, "refi/tgap": 40, "refi/gap": 45, "refi/weak": 150, "aidebt/capex": 150,
+const NEXT: Record<string, number> = { "geo/hormuz": 1, "geo/strikes": 7, "geo/tariff": 21, "credit/weekly": 7, "credit/coreweave": 7, "aidebt/price": 7, "aidebt/chips": 30, "demand/factory": 33, "demand/exports": 38, "demand/cement": 46, "demand/cuworld": 80, "demand/cuchina": 80,
+  "demand/oil": 30, "leverage/margin": 48, "chinaexp/carprice": 49, "chinaexp/steelprice": 49, "chinaexp/aishare": 49, "chinaexp/chipval": 49, "chinaexp/autoprofit": 57, "banking/losses": 145, "refi/gap": 45, "refi/weak": 150, "aidebt/capex": 150,
   "aidebt/total": 150, "aidebt/issue": 40, "banking/china": 300, "refi/cre": 350, "geo/curbs": 165, "leverage/etf": 100, "leverage/hedge": 200, "credit/bankrupt": 120, "demand/insolv": 120, "chinaexp/losses": 300 };
 const WAIT: Record<string, number> = { "geo/hormuz": 1 };
 export interface Due { parts: { id: string; name: string; now: number; asof: string; unit: string; about: string }[]; results: string[]; soon: string[]; countries: string[]; tables: string[] }

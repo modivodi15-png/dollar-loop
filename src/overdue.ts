@@ -1,13 +1,13 @@
 /** Lists the figures no public source gives, which have gone longer without an update than they should. */
 import { pathToFileURL } from "node:url";
 import { partRows } from "./check.ts";
-import { FIGURES } from "./sources.ts";
+import { byItself } from "./slow.ts";
 import { addDays, MODEL, read, str, today } from "./util.ts";
 import type { Model } from "./types.ts";
 
 /** Days a figure may stay without a new one. Yearly and one-off estimates get longer. */
-const ALLOW: Record<string, number> = { "banking/china": 400, "banking/losses": 170, "refi/cre": 400, "refi/weak": 250, "refi/gap": 200, "aidebt/capex": 200, "aidebt/total": 250, "aidebt/cash": 170, "chinaexp/losses": 400, "geo/curbs": 250, "leverage/hedge": 250, "leverage/etf": 200, "demand/insolv": 200, "credit/bankrupt": 170, "credit/weekly": 21, "geo/hormuz": 30, "geo/strikes": 45 };
-export const byHand = (m: Model): string[] => Object.keys(partRows(m)).filter(k => !Object.hasOwn(FIGURES, k));
+const ALLOW: Record<string, number> = { "banking/china": 400, "banking/losses": 170, "refi/cre": 400, "refi/weak": 250, "refi/gap": 200, "aidebt/capex": 200, "aidebt/total": 250, "chinaexp/losses": 400, "geo/curbs": 250, "leverage/hedge": 250, "leverage/etf": 200, "demand/insolv": 200, "credit/bankrupt": 170, "credit/weekly": 21, "geo/hormuz": 30, "geo/strikes": 45 };
+export const byHand = (m: Model): string[] => Object.keys(partRows(m)).filter(k => !byItself(k));
 export function overdue(m: Model): { id: string; name: string; asof: string }[] {
   const rows = partRows(m);
   return byHand(m).filter(k => str(rows[k]!.asof) < addDays(today(), -(ALLOW[k] ?? 75))).map(k => ({ id: k, name: str(rows[k]!.name), asof: str(rows[k]!.asof) })).sort((a, b) => a.asof < b.asof ? -1 : 1);
