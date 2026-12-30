@@ -25,7 +25,7 @@ def clean(s, n):
 
 # ---------- fetching: https only, only from these hosts, also after a redirect
 HOSTS = {"api.stlouisfed.org", "fred.stlouisfed.org", "api.frankfurter.dev", "raw.githubusercontent.com", "markets.newyorkfed.org", "api.bls.gov",
-         "api.coinbase.com", "www.federalreserve.gov", "www.ecb.europa.eu", "feeds.bbci.co.uk", "www.aljazeera.com", "www.theguardian.com",
+         "api.coinbase.com", "api.exchange.coinbase.com", "www.federalreserve.gov", "www.ecb.europa.eu", "feeds.bbci.co.uk", "www.aljazeera.com", "www.theguardian.com",
          "www.cnbc.com", "economictimes.indiatimes.com"}
 
 
@@ -148,6 +148,142 @@ def nyfed_repo():
     return max(days), round(max(days.values()) / 1e9, 1)
 
 
+# ---------- a month earlier: past values for the figure blocks, and the latest US data releases
+def ago(d, months=1):
+    """The same day of an earlier month, or that month's last day."""
+    d = dt.date.fromisoformat(d)
+    y, m = divmod(d.year * 12 + d.month - 1 - months, 12)
+    return dt.date(y, m + 1, min(d.day, (dt.date(y + (m + 1) // 12, (m + 1) % 12 + 1, 1) - dt.timedelta(days=1)).day)).isoformat()
+
+
+def before(rows, day, slack=7):
+    """The last value on or up to a week before a day, as [date, value], or None."""
+    near = [d for d in rows if (dt.date.fromisoformat(day) - dt.timedelta(days=slack)).isoformat() <= d <= day]
+    return [max(near), rows[max(near)]] if near else None
+
+
+def past_fx():
+    since = (dt.date.today() - dt.timedelta(days=75)).isoformat()
+    days = json.loads(get(f"https://api.frankfurter.dev/v1/{since}..?base=USD&symbols=" + ",".join([*PAIRS, "INR"])))["rates"]
+    return {"dxy": {d: round(dollar_index(r), 2) for d, r in days.items() if all(k in r for k in PAIRS)}, "inr": {d: r["INR"] for d, r in days.items() if "INR" in r}}
+
+
+def past_target():
+    since = (dt.date.today() - dt.timedelta(days=75)).isoformat()
+    rows = json.loads(get(f"https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate={since}&endDate={today()}"))["refRates"]
+    return {r["effectiveDate"]: (float(r["targetRateFrom"]) + float(r["targetRateTo"])) / 2 for r in rows}
+
+
+def past_yield():
+    return {r["date"]: float(r["10yr"]) for r in table("us-treasury-yield-curve", "us-treasury-yield-curve")[-60:] if r["10yr"]}
+
+
+def past_btc():
+    return {dt.datetime.fromtimestamp(r[0], dt.timezone.utc).date().isoformat(): float(r[4]) for r in json.loads(get("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400"))[:75]}
+
+
+PAST = {"ff": past_target, "y10": past_yield, "btc": past_btc, "hy": lambda: dict(fred("BAMLH0A0HYM2", 75)), "spx": lambda: dict(fred("SP500", 75))}
+
+
+def pick(name, col):
+    """A weekly oil stock, million barrels, against four weeks earlier."""
+    r = [(x["week"], float(x[col])) for x in table("us-fuel-stocks", name)[-12:] if x[col]]
+    d, v = r[-1]
+    return d, v, dict(r)[(dt.date.fromisoformat(d) - dt.timedelta(days=28)).isoformat()]
+
+
+def level(series, days=200, div=1):
+    """Latest value and the one before it."""
+    r = fred(series, days)
+    return r[-1][0], r[-1][1] / div, r[-2][1] / div
+
+
+def pace(year_series, month_series=None):
+    """Change on a year earlier, %, and change on the month before, %, seasonally adjusted."""
+    y, m = dict(fred(year_series, 500)), dict(fred(month_series or year_series, 500))
+    d = max(y)
+    if d != max(m):
+        raise ValueError("months differ")
+    return d, (y[d] / y[ago(d, 12)] - 1) * 100, (m[d] / m[ago(d)] - 1) * 100
+
+
+def jobs():
+    r = fred("PAYEMS", 200)
+    return r[-1][0], r[-1][1] - r[-2][1], r[-2][1] - r[-3][1]
+
+
+def claims():
+    try:
+        r = dict(fred("ICSA", 75))
+    except Exception:
+        r = {x["week_ending"]: float(x["initial_claims_sa"]) for x in table("us-jobless-claims", "us-jobless-claims")[-12:] if x["initial_claims_sa"]}
+    d = max(r)
+    return d, r[d] / 1000, r[(dt.date.fromisoformat(d) - dt.timedelta(days=28)).isoformat()] / 1000
+
+
+def jobless():
+    try:
+        return level("UNRATE")
+    except Exception:
+        r = [x for x in table("us-fed-funds-rate", "monthly") if x["unemployment_rate"]]
+        return r[-1]["date"], float(r[-1]["unemployment_rate"]), float(r[-2]["unemployment_rate"])
+
+
+# id: (source, lowest, highest). Each gives a date, the figure, and either the earlier figure or, for the four price and pay rates and output, the change on the month.
+FIGS = {
+    "crude": (lambda: pick("weekly", "crude_oil_commercial"), 100, 900), "distillate": (lambda: pick("weekly", "diesel_and_heating_oil"), 20, 400),
+    "cpi": (lambda: pace("CPIAUCNS", "CPIAUCSL"), -20, 60), "core": (lambda: pace("CPILFENS", "CPILFESL"), -20, 60), "pce": (lambda: pace("PCEPILFE"), -20, 60),
+    "ppi": (lambda: pace("PPIFIS"), -40, 90), "pay": (lambda: pace("CES0500000003"), -20, 60), "output": (lambda: pace("INDPRO"), -50, 50),
+    "jobs": (jobs, -30000, 10000), "u": (jobless, 1, 30), "claims": (claims, 80, 8000), "openings": (lambda: level("JTSJOL", 200, 1000), 1, 30),
+    "retail": (lambda: level("RSAFS", 200, 1000), 200, 3000), "gdp": (lambda: level("A191RL1Q225SBEA", 500), -60, 60),
+}
+
+
+def look_back(was, errs):
+    """Past values and US releases. A source that doesn't answer keeps its last ones. Asked at most every 100 minutes, to go easy on FRED."""
+    past, figs, at = was["past"], was["figs"], was["looked"]
+    if at and (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(at)).total_seconds() < 6000:
+        return past, figs, at
+    def ask(job):
+        kind, k, fn = job
+        try:
+            return kind, k, fn(), None
+        except Exception as e:
+            return kind, k, None, f"{k} a month earlier: {type(e).__name__}" if kind == "past" else f"US data, {k}: {type(e).__name__}"
+    todo = [("fx", "currencies", past_fx)] + [("past", k, f) for k, f in PAST.items()] + [("fig", k, f[0]) for k, f in FIGS.items()]
+    with ThreadPoolExecutor(6) as pool:
+        for kind, k, val, err in pool.map(ask, todo):
+            if err:
+                errs.append(err)
+            elif kind == "fig":
+                figs[k] = [val[0], round(val[1], 3), round(val[2], 3)]
+            else:
+                past.update(val if kind == "fx" else {k: val})
+    return past, good_figs(figs), dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def good_figs(x):
+    return {k: v for k, v in x.items() if k in FIGS and isinstance(v, list) and len(v) == 3 and soon(v[0]) and number(v[1]) and number(v[2]) and FIGS[k][1] <= v[1] <= FIGS[k][2]} if isinstance(x, dict) else {}
+
+
+def good_past(x):
+    return {k: {d: v for d, v in r.items() if soon(d) and number(v) and v > 0} for k, r in x.items() if k in MARKET and isinstance(r, dict)} if isinstance(x, dict) else {}
+
+
+MARKET = ("dxy", "ff", "y10", "hy", "oil", "gold", "btc", "spx", "nifty", "inr")
+
+
+def blocks(m, last, live):
+    """What the figure blocks need: the value a month before the one shown, and the latest US releases."""
+    cur, old, out = m["readings"][0], good_past(read(MODEL.with_name("history.json"), {})), []
+    for k in MARKET:
+        rows = {**old.get(k, {}), **{r["date"]: r[k] for r in m["readings"] if number(r.get(k)) and r["date"] < cur["date"]}, **live["past"].get(k, {})}
+        hit = before(rows, ago(cur["date"]))
+        if hit and number(cur.get(k)) and not (k == "oil" and cur[k] != last[k]):   # Brent's past values are futures, so they aren't set against a spot price
+            out.append({"id": k, "was": hit[1], "from": hit[0]})
+    return out + [{"id": "us-" + k, "asof": v[0], "now": v[1], "was": v[2]} for k, v in live["figs"].items()]
+
+
 # ---------- checks. Nothing reaches the site unless it passes.
 RANGE = {"dxy": (60, 180, .06), "usdjpy": (50, 400, .08), "usdinr": (40, 250, .06), "oil": (5, 400, .25), "hy": (1, 30, .4), "claims": (80, 8000, .4), "u": (1, 30, .4),
          "cpi": (-20, 60, 1), "core": (-20, 60, 1), "ff": (-1, 25, .5), "y10": (-1, 25, .2), "spx": (500, 60000, .15), "btc": (1000, 5_000_000, .35)}   # lowest, highest, largest believable jump
@@ -251,7 +387,9 @@ def saved_state():
            isinstance(e.get("moves"), list) and e["moves"] and all(isinstance(q, dict) and q.get("p") in rows and number(q.get("from")) and number(q.get("to")) for q in e["moves"])]
     heads = [h for h in x.get("headlines", []) if isinstance(h, dict) and h.get("src") in FEEDS and isinstance(h.get("title"), str) and h.get("at") and good_link(h["src"], str(h.get("url")))]
     hist = [h for h in x.get("hist", []) if isinstance(h, list) and len(h) == 2 and soon(h[0]) and number(h[1]) and 60 <= h[1] <= 180]
-    return {"hist": hist, "values": pairs(x.get("values")), "held": pairs(x.get("held")), "log": log, "headlines": heads}
+    at = x.get("looked")
+    at = at if isinstance(at, str) and re.fullmatch(r"20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00", at) else ""
+    return {"past": good_past(x.get("past")), "figs": good_figs(x.get("figs")), "looked": at, "hist": hist, "values": pairs(x.get("values")), "held": pairs(x.get("held")), "log": log, "headlines": heads}
 
 
 def pull():
@@ -317,7 +455,8 @@ def pull():
     except Exception as e:
         hist = was["hist"]
         errs.append(f"dollar history: {type(e).__name__}")
-    write(LIVE, {"hist": hist, "checked": dt.datetime.now().isoformat(timespec="minutes"), "values": old, "held": held, "errors": errs, "log": log[-400:], "headlines": headlines(errs, was["headlines"])})
+    past, figs, looked = look_back(was, errs)
+    write(LIVE, {"past": good_past(past), "figs": figs, "looked": looked, "hist": hist, "checked": dt.datetime.now().isoformat(timespec="minutes"), "values": old, "held": held, "errors": errs, "log": log[-400:], "headlines": headlines(errs, was["headlines"])})
     print(time.strftime("%H:%M"), "Data checked.", (why or "FRED refused, so other public sources were used where they exist. ") if fred_down.is_set() else "", "Problems: " + "; ".join(errs) if errs else "All sources answered.")
 
 
@@ -499,6 +638,7 @@ def payload():
     saved = saved_state()
     live = saved["values"]
     reads = sorted(m["readings"], key=lambda r: r["date"], reverse=True)
+    base = reads[0] if reads else {}
     if reads and live:
         last, new = reads[0], dict(reads[0])
         newest = last["date"]
@@ -532,6 +672,7 @@ def payload():
             r["asof"], r["now"] = live[k]
     known = {(e["date"], x["p"]) for e in m.get("events", []) for x in e.get("moves", [])}
     m["events"] = m.get("events", []) + [e for e in saved.get("log", []) if (e["date"], e["moves"][0]["p"]) not in known]
+    m["blocks"] = blocks(m, base, saved) if reads else []
     m["dxyhist"] = [{"id": d, "v": v} for d, v in saved["hist"]]
     m["headlines"] = saved["headlines"]
     return m
