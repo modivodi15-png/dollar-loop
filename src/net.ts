@@ -2,8 +2,8 @@
 const HOSTS = new Set(["api.stlouisfed.org", "fred.stlouisfed.org", "api.frankfurter.dev", "raw.githubusercontent.com", "markets.newyorkfed.org", "api.bls.gov", "www.bls.gov",
   "api.coinbase.com", "api.exchange.coinbase.com", "www.federalreserve.gov", "www.ecb.europa.eu", "feeds.bbci.co.uk", "www.aljazeera.com", "www.theguardian.com", "www.cnbc.com",
   "economictimes.indiatimes.com", "archives.nseindia.com", "api.fiscaldata.treasury.gov", "apps.bea.gov", "www.clevelandfed.org", "data.sec.gov", "www.matteoiacoviello.com",
-  "data.bis.org", "unstats.un.org", "stat.unido.org", "sdmx.oecd.org", "service.moea.gov.tw", "bank.gov.ua", "cpx.cbc.gov.tw", "api.db.nomics.world"]);
-const LARGE = new Set(["data.bis.org", "service.moea.gov.tw", "bank.gov.ua"]);   // big files on slow servers get more time
+  "data.bis.org", "unstats.un.org", "stat.unido.org", "sdmx.oecd.org", "service.moea.gov.tw", "bank.gov.ua", "cpx.cbc.gov.tw", "api.db.nomics.world", "ucdp.uu.se", "api.worldbank.org"]);
+const LARGE = new Set(["data.bis.org", "service.moea.gov.tw", "bank.gov.ua", "ucdp.uu.se"]);   // big files on slow servers get more time
 
 export function allowed(url: string): URL {
   const u = new URL(url);

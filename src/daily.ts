@@ -13,6 +13,7 @@ import { CHECKED, updateWorld, workforce, type Checked } from "./world.ts";
 import { gapReport, MAP, shapes, updateAtlas, type Atlas } from "./atlas.ts";
 import { updateFlags } from "./flags.ts";
 import { homesNote, updateHomes } from "./homes.ts";
+import { updateViolence, violenceNote } from "./violence.ts";
 import type { Dated, Model } from "./types.ts";
 
 const STATE = ROOT + "data/daily.json", FROM_HOUR = 1;   // 01:00 UTC is 06:30 in India, after US markets have closed
@@ -50,6 +51,7 @@ try { gaps = gapReport(await updateAtlas(errs)); } catch (e) { errs.push(`map fi
 try { gaps += "\n" + await updateFlags((read<Atlas | null>(MAP, null)?.now ?? 2026) - 1); } catch (e) { errs.push(`flag history kept as it was: ${e instanceof Error ? e.message.slice(0, 80).replace(/https?:\S+/g, "") : "error"}`); }
 
 try { gaps += "\n" + homesNote(await updateHomes(errs)); } catch (e) { errs.push(`house price layers kept as they were: ${why(e)}`); }
+try { gaps += "\n" + violenceNote(await updateViolence(errs)); } catch (e) { errs.push(`conflict deaths kept as they were: ${why(e)}`); }
 
 stopIfBad(m, "The updated data");
 write(MODEL, m, 1);

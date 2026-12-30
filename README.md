@@ -24,7 +24,7 @@ A short Claude run, Tuesday to Saturday, looks up what is due: `npm run due` lis
 
 Economists' forecasts, and release dates outside the US other than central bank meetings, aren't fetched by the backend. Free feeds such as Forex Factory's don't allow a public site to show them.
 
-Rating changes, written news events, evidence and the political signs on the map are judgements, so nothing updates them automatically. Political signs run out when nobody has checked them for some months.
+Rating changes, written news events, evidence and the political signs on the map are judgements, so nothing updates them automatically. Political signs run out when nobody has checked them for some months. Countries without them show as "Politics not checked". The map's "Deadly conflict" flag is measured: `src/violence.ts` adds up the Uppsala Conflict Data Program's monthly files in `data/violence.json`. They are provisional.
 
 ## Working on it
 
