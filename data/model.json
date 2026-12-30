@@ -581,21 +581,34 @@
  ],
  "readings": [
   {
-   "btc": 47890,
+   "btc": 47982.14,
    "core": 2.9,
    "cpi": 3.7,
    "date": "2026-12-29",
-   "dxy": 106.8,
+   "dxy": 106.5,
    "ff": 4.125,
    "gold": 3542,
    "hy": 3.52,
-   "inr": 93.57,
+   "inr": 93.58,
    "nifty": 25275,
    "note": "The 10-year yield is the reported close. Dollar index, gold and bitcoin are late-session figures. High-yield spread is for 28 December. CPI, core CPI and unemployment are for November.",
    "oil": 89.37,
    "spx": 7393.4,
    "u": 4,
    "y10": 5.07,
+   "d_dxy": "2026-12-29",
+   "d_ff": "2026-12-29",
+   "d_spx": "2026-12-29",
+   "d_btc": "2026-12-29",
+   "d_inr": "2026-12-29",
+   "d_u": "2026-11-01",
+   "d_cpi": "2026-11-01",
+   "d_core": "2026-11-01",
+   "d_oil": "2026-12-29",
+   "d_hy": "2026-12-29",
+   "d_y10": "2026-12-29",
+   "d_gold": "2026-12-29",
+   "d_nifty": "2026-12-29",
    "id": "2026-12-29"
   }
  ],
@@ -646,7 +659,7 @@
    "from": 98,
    "means": "The stage where a squeeze abroad gets serious. 29 December reading.",
    "name": "Dollar index",
-   "now": 106.8,
+   "now": 106.5,
    "order": 10,
    "trig": 112,
    "id": "dxy"
@@ -654,7 +667,7 @@
   {
    "dec": 2,
    "from": 2.5,
-   "means": "A sign that lenders are pulling back. 28 December reading.",
+   "means": "A sign that lenders are pulling back. 29 December reading.",
    "name": "High-yield credit spread",
    "now": 3.52,
    "order": 1,
@@ -689,7 +702,7 @@
    "from": 90,
    "means": "May's record low for the rupee. 29 December reading.",
    "name": "Rupees per dollar",
-   "now": 93.57,
+   "now": 93.58,
    "order": 9,
    "trig": 96.96,
    "id": "usdinr"
@@ -698,7 +711,7 @@
    "from": 145,
    "means": "Joint US and Japanese intervention becomes more likely. 29 December reading.",
    "name": "Yen per dollar",
-   "now": 162.75,
+   "now": 162.8,
    "order": 8,
    "trig": 165,
    "id": "usdjpy"
@@ -719,14 +732,14 @@
    "id": "china"
   },
   {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "dec": 1,
    "hi": 550,
    "lo": 1,
    "log": true,
-   "means": "Seven banks in 2026, two in 2025, five in 2023 worth $549bn.",
+   "means": "Five banks failed in 2023, worth $549bn.",
    "name": "Assets of US banks failed in the last 12 months",
-   "now": 7.3,
+   "now": 7.4,
    "order": 4,
    "pre": "$",
    "unit": "bn",
@@ -747,7 +760,7 @@
    "id": "losses"
   },
   {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "dec": 1,
    "hi": 100,
    "lo": 0,
@@ -761,13 +774,13 @@
    "id": "repo"
   },
   {
-   "asof": "2026-12-24",
+   "asof": "2026-12-28",
    "dec": 1,
    "hi": 30,
    "lo": -5,
    "means": "Five-day average. A rising gap means cash is getting scarce.",
    "name": "Repo rate above the Fed's reserve rate",
-   "now": 3.6,
+   "now": 4.4,
    "order": 2,
    "unit": " bps",
    "w": 15,
@@ -790,7 +803,7 @@
  ],
  "leverage": [
   {
-   "asof": "2026-12-18",
+   "asof": "2026-12-30",
    "dec": 1,
    "hi": 45,
    "lo": 15,
@@ -3520,6 +3533,20 @@
    "title": "The UN Security Council meets over the US strikes on Cuba",
    "url": "https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514",
    "id": "2026-12-29-3"
+  },
+  {
+   "id": "2026-12-28-banking-sofr",
+   "date": "2026-12-28",
+   "kind": "data",
+   "title": "Repo rate above the Fed's reserve rate: 3.6 to 4.4 bps",
+   "note": "Updated automatically from published data.",
+   "moves": [
+    {
+     "p": "banking/sofr",
+     "from": 3.6,
+     "to": 4.4
+    }
+   ]
   }
  ],
  "market": [
@@ -4452,7 +4479,10 @@
    "ydate": "2026-10",
    "yl": 3.69,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "AUT"
+   "id": "AUT",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4477,7 +4507,10 @@
    "ydate": "2026-11",
    "yl": 4.34,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "BEL"
+   "id": "BEL",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4507,7 +4540,10 @@
    "protest": 0,
    "quarter": "Q3 2026",
    "url": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Bulgarian_protests",
-   "id": "BGR"
+   "id": "BGR",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4599,6 +4635,15 @@
    "id": "CAN"
   },
   {
+   "id": "CHE",
+   "name": "Switzerland",
+   "asof": "2026-12-30",
+   "pol": 0,
+   "fx": -8.5,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
+  },
+  {
    "asof": "2026-12-30",
    "down": 0,
    "fell": 0,
@@ -4685,7 +4730,10 @@
    "rp": 2.75,
    "rr": 0.75,
    "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "id": "CYP"
+   "id": "CYP",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4729,7 +4777,10 @@
    "ydate": "2026-11",
    "yl": 3.3,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "DEU"
+   "id": "DEU",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4749,7 +4800,10 @@
    "ydate": "2026-10",
    "yl": 3.23,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "DNK"
+   "id": "DNK",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4786,7 +4840,10 @@
    "ydate": "2026-11",
    "yl": 3.89,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "ESP"
+   "id": "ESP",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4812,7 +4869,10 @@
    "ydate": "2026-10",
    "yl": 4.27,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "EST"
+   "id": "EST",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4839,7 +4899,10 @@
    "ydate": "2026-11",
    "yl": 3.7,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "FIN"
+   "id": "FIN",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4866,7 +4929,10 @@
    "ydate": "2026-11",
    "yl": 4.82,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "FRA"
+   "id": "FRA",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4904,7 +4970,10 @@
    "ydate": "2026-11",
    "yl": 4.19,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "GRC"
+   "id": "GRC",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -4918,7 +4987,10 @@
    "ydate": "2026-10",
    "yl": 3.59,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "HRV"
+   "id": "HRV",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5008,7 +5080,10 @@
    "ydate": "2026-10",
    "yl": 3.55,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "IRL"
+   "id": "IRL",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5071,7 +5146,10 @@
    "ydate": "2026-10",
    "yl": 4.68,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "ITA"
+   "id": "ITA",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5088,7 +5166,7 @@
    "quarter": "Q3 2026",
    "rdate": "2026-12-21",
    "rp": 1.5,
-   "rr": 0.75,
+   "rr": 1,
    "rurl": "https://github.com/datasets/central-bank-policy-rates",
    "url": "https://en.wikipedia.org/wiki/2026_Japanese_general_election",
    "yc": 0.84,
@@ -5165,7 +5243,10 @@
    "ydate": "2026-10",
    "yl": 2.88,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "LTU"
+   "id": "LTU",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5197,7 +5278,10 @@
    "ydate": "2026-10",
    "yl": 3.69,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "LUX"
+   "id": "LUX",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5211,7 +5295,10 @@
    "ydate": "2026-10",
    "yl": 4.28,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "LVA"
+   "id": "LVA",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5265,7 +5352,10 @@
    "protest": 0,
    "quarter": "Q3 2026",
    "url": "https://en.wikipedia.org/wiki/2025_Mexican_protests",
-   "id": "MEX"
+   "id": "MEX",
+   "fx": -9.7,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5293,7 +5383,10 @@
    "rp": 2.75,
    "rr": 0.75,
    "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "id": "MLT"
+   "id": "MLT",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5314,7 +5407,10 @@
    "ydate": "2026-10",
    "yl": 3.54,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "NLD"
+   "id": "NLD",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5359,7 +5455,7 @@
    "asof": "2026-12-30",
    "down": 0,
    "fell": 1,
-   "hdate": "2026-03-30",
+   "hdate": "2026-03-31",
    "hpeak": "2019",
    "hr": -14.6,
    "hry": 5.2,
@@ -5433,7 +5529,10 @@
    "ydate": "2026-11",
    "yl": 3.74,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "PRT"
+   "id": "PRT",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5516,7 +5615,10 @@
    "ydate": "2026-10",
    "yl": 4.31,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "SVK"
+   "id": "SVK",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5530,22 +5632,25 @@
    "ydate": "2026-10",
    "yl": 3.99,
    "yurl": "https://github.com/datasets/long-term-interest-rates",
-   "id": "SVN"
+   "id": "SVN",
+   "fx": -9.1,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
    "down": 0,
    "fell": 0,
-   "fx": -12.2,
+   "fx": -12.5,
    "hdate": "2026-06-30",
    "hpeak": "2022",
    "hr": -17.1,
    "hry": 4.3,
    "hurl": "https://github.com/datasets/house-prices-global",
    "hy": 4.8,
-   "mdate": "2026-12-15",
+   "mdate": "2026-12-24",
    "minority": 0,
-   "murl": "https://monitor-monedas.pages.dev/en/currencies/",
+   "murl": "https://github.com/datasets/exchange-rates",
    "name": "Sweden",
    "note": "",
    "pol": 0,
@@ -5572,7 +5677,10 @@
    "protest": 0,
    "quarter": "Q3 2026",
    "url": "https://www.manilatimes.net/2026/12/12/world/asia-oceania/thailands-pm-survives-no-confidence-vote/2488482",
-   "id": "THA"
+   "id": "THA",
+   "fx": -8.3,
+   "mdate": "2026-12-24",
+   "murl": "https://github.com/datasets/exchange-rates"
   },
   {
    "asof": "2026-12-30",
@@ -5713,31 +5821,14 @@
   {
    "day": "2026-12-04",
    "country": "US",
-   "name": "Unemployment rate",
-   "hi": 1,
-   "at": "2026-12-04T13:30:00Z",
-   "period": "November",
-   "key": "u",
-   "exp": 4.1,
-   "act": 4.0,
-   "prev": 4.1,
-   "unit": "%",
-   "dec": 1,
-   "src": "Benzinga",
-   "url": "https://www.benzinga.com/markets/economic-data/26/12/63867174/november-jobs-report-nonfarm-payrolls-unemployment-rate",
-   "id": "2026-12-04-us-u"
-  },
-  {
-   "day": "2026-12-04",
-   "country": "US",
    "name": "Hourly pay",
    "hi": 0,
    "at": "2026-12-04T13:30:00Z",
    "period": "November",
    "key": "pay",
    "basis": "Change on a year earlier",
-   "exp": 3.0,
-   "act": 3.0,
+   "exp": 3,
+   "act": 3,
    "prev": 3.2,
    "unit": "%",
    "dec": 1,
@@ -5746,23 +5837,21 @@
    "id": "2026-12-04-us-pay"
   },
   {
-   "day": "2026-12-10",
+   "day": "2026-12-04",
    "country": "US",
-   "name": "Inflation (CPI)",
+   "name": "Unemployment rate",
    "hi": 1,
-   "at": "2026-12-10T13:30:00Z",
+   "at": "2026-12-04T13:30:00Z",
    "period": "November",
-   "key": "cpi",
-   "basis": "Change on a year earlier",
-   "exp": 3.7,
-   "act": 3.7,
-   "prev": 3.7,
+   "key": "u",
+   "exp": 4.1,
+   "act": 4,
+   "prev": 4.1,
    "unit": "%",
    "dec": 1,
-   "note": "Previous is September, as October had no yearly figure",
-   "src": "Nowflation",
-   "url": "https://nowflation.com/cpi/november-2026",
-   "id": "2026-12-10-us-cpi"
+   "src": "Benzinga",
+   "url": "https://www.benzinga.com/markets/economic-data/26/12/63867174/november-jobs-report-nonfarm-payrolls-unemployment-rate",
+   "id": "2026-12-04-us-u"
   },
   {
    "day": "2026-12-10",
@@ -5782,6 +5871,25 @@
    "src": "Nowflation",
    "url": "https://nowflation.com/cpi/november-2026",
    "id": "2026-12-10-us-core"
+  },
+  {
+   "day": "2026-12-10",
+   "country": "US",
+   "name": "Inflation (CPI)",
+   "hi": 1,
+   "at": "2026-12-10T13:30:00Z",
+   "period": "November",
+   "key": "cpi",
+   "basis": "Change on a year earlier",
+   "exp": 3.7,
+   "act": 3.7,
+   "prev": 3.7,
+   "unit": "%",
+   "dec": 1,
+   "note": "Previous is September, as October had no yearly figure",
+   "src": "Nowflation",
+   "url": "https://nowflation.com/cpi/november-2026",
+   "id": "2026-12-10-us-cpi"
   },
   {
    "day": "2026-12-15",
@@ -5964,16 +6072,6 @@
   },
   {
    "day": "2027-01-04",
-   "country": "CN",
-   "name": "Private factory survey (PMI)",
-   "hi": 0,
-   "period": "December",
-   "src": "Finance Calendar",
-   "url": "https://www.financecalendar.com/china/",
-   "id": "2027-01-04-cn-pmi2"
-  },
-  {
-   "day": "2027-01-04",
    "country": "EA",
    "name": "Factory survey (PMI), final",
    "hi": 0,
@@ -5985,6 +6083,16 @@
    "src": "Admiral Markets",
    "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
    "id": "2027-01-04-ea-pmi"
+  },
+  {
+   "day": "2027-01-04",
+   "country": "CN",
+   "name": "Private factory survey (PMI)",
+   "hi": 0,
+   "period": "December",
+   "src": "Finance Calendar",
+   "url": "https://www.financecalendar.com/china/",
+   "id": "2027-01-04-cn-pmi2"
   },
   {
    "day": "2027-01-05",
@@ -6025,7 +6133,7 @@
    "hi": 1,
    "at": "2027-01-05T15:00:00Z",
    "period": "December",
-   "exp": 55.0,
+   "exp": 55,
    "prev": 55.4,
    "unit": "",
    "dec": 1,
@@ -6042,28 +6150,12 @@
    "period": "November",
    "key": "openings",
    "exp": 7.75,
-   "prev": 7.739,
+   "prev": 7.74,
    "unit": "m",
    "dec": 2,
    "src": "Admiral Markets",
    "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
    "id": "2027-01-05-us-openings"
-  },
-  {
-   "day": "2027-01-06",
-   "country": "EA",
-   "name": "Inflation, first estimate",
-   "hi": 1,
-   "at": "2027-01-06T10:00:00Z",
-   "period": "December",
-   "basis": "Change on a year earlier",
-   "exp": 3.7,
-   "prev": 3.7,
-   "unit": "%",
-   "dec": 1,
-   "src": "Admiral Markets",
-   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
-   "id": "2027-01-06-ea-cpi"
   },
   {
    "day": "2027-01-06",
@@ -6083,6 +6175,22 @@
   },
   {
    "day": "2027-01-06",
+   "country": "EA",
+   "name": "Inflation, first estimate",
+   "hi": 1,
+   "at": "2027-01-06T10:00:00Z",
+   "period": "December",
+   "basis": "Change on a year earlier",
+   "exp": 3.7,
+   "prev": 3.7,
+   "unit": "%",
+   "dec": 1,
+   "src": "Admiral Markets",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
+   "id": "2027-01-06-ea-cpi"
+  },
+  {
+   "day": "2027-01-06",
    "country": "US",
    "name": "Private jobs (ADP)",
    "hi": 0,
@@ -6098,14 +6206,19 @@
    "id": "2027-01-06-us-adp"
   },
   {
+   "id": "2027-01-07-us-claims",
    "day": "2027-01-07",
-   "country": "IN",
-   "name": "GDP, first advance estimate",
-   "hi": 1,
-   "period": "Year to March 2027",
-   "src": "India statistics ministry",
-   "url": "https://www.mospi.gov.in/uploads/documents/releaseCalender/1770293210621-ADVANCE%20RELEASE%20CALENDAR%202026-27%20FINAL%2005.02.2026.pdf",
-   "id": "2027-01-07-in-gdp"
+   "country": "US",
+   "name": "Weekly jobless claims",
+   "hi": 0,
+   "at": "2027-01-07T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.dol.gov/ui/data.pdf",
+   "key": "claims",
+   "unit": "k",
+   "dec": 0,
+   "period": "Week to 2 January",
+   "prev": 181
   },
   {
    "day": "2027-01-07",
@@ -6138,6 +6251,16 @@
    "id": "2027-01-07-us-ismserv"
   },
   {
+   "day": "2027-01-07",
+   "country": "IN",
+   "name": "GDP, first advance estimate",
+   "hi": 1,
+   "period": "Year to March 2027",
+   "src": "India statistics ministry",
+   "url": "https://www.mospi.gov.in/uploads/documents/releaseCalender/1770293210621-ADVANCE%20RELEASE%20CALENDAR%202026-27%20FINAL%2005.02.2026.pdf",
+   "id": "2027-01-07-in-gdp"
+  },
+  {
    "day": "2027-01-08",
    "country": "EA",
    "name": "Retail sales",
@@ -6152,6 +6275,21 @@
    "src": "Admiral Markets",
    "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
    "id": "2027-01-08-ea-retail"
+  },
+  {
+   "day": "2027-01-08",
+   "country": "CA",
+   "name": "Jobs added",
+   "hi": 0,
+   "at": "2027-01-08T13:30:00Z",
+   "period": "December",
+   "prev": 24,
+   "unit": "k",
+   "dec": 0,
+   "plus": 1,
+   "src": "Admiral Markets",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
+   "id": "2027-01-08-ca-jobs"
   },
   {
    "day": "2027-01-08",
@@ -6174,23 +6312,6 @@
   {
    "day": "2027-01-08",
    "country": "US",
-   "name": "Unemployment rate",
-   "hi": 1,
-   "at": "2027-01-08T13:30:00Z",
-   "period": "December",
-   "key": "u",
-   "exp": 4.1,
-   "prev": 4.0,
-   "unit": "%",
-   "dec": 1,
-   "note": "Early forecast. The full survey of economists usually comes in the days before",
-   "src": "Admiral Markets",
-   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
-   "id": "2027-01-08-us-u"
-  },
-  {
-   "day": "2027-01-08",
-   "country": "US",
    "name": "Hourly pay",
    "hi": 0,
    "at": "2027-01-08T13:30:00Z",
@@ -6198,7 +6319,7 @@
    "key": "pay",
    "basis": "Change on a year earlier",
    "exp": 3.1,
-   "prev": 3.0,
+   "prev": 3,
    "unit": "%",
    "dec": 1,
    "note": "Early forecast. The full survey of economists usually comes in the days before",
@@ -6208,18 +6329,20 @@
   },
   {
    "day": "2027-01-08",
-   "country": "CA",
-   "name": "Jobs added",
-   "hi": 0,
+   "country": "US",
+   "name": "Unemployment rate",
+   "hi": 1,
    "at": "2027-01-08T13:30:00Z",
    "period": "December",
-   "prev": 24,
-   "unit": "k",
-   "dec": 0,
-   "plus": 1,
+   "key": "u",
+   "exp": 4.1,
+   "prev": 4,
+   "unit": "%",
+   "dec": 1,
+   "note": "Early forecast. The full survey of economists usually comes in the days before",
    "src": "Admiral Markets",
    "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
-   "id": "2027-01-08-ca-jobs"
+   "id": "2027-01-08-us-u"
   },
   {
    "day": "2027-01-08",
@@ -6266,23 +6389,6 @@
   {
    "day": "2027-01-13",
    "country": "US",
-   "name": "Inflation (CPI)",
-   "hi": 1,
-   "at": "2027-01-13T13:30:00Z",
-   "period": "December",
-   "key": "cpi",
-   "basis": "Change on a year earlier",
-   "proj": 3.4,
-   "prev": 3.7,
-   "unit": "%",
-   "dec": 1,
-   "src": "Cleveland Fed estimate, via MacroMicro",
-   "url": "https://en.macromicro.me/charts/27688/us-cleveland-inflation-cpi",
-   "id": "2027-01-13-us-cpi"
-  },
-  {
-   "day": "2027-01-13",
-   "country": "US",
    "name": "Core inflation (CPI)",
    "hi": 1,
    "at": "2027-01-13T13:30:00Z",
@@ -6293,9 +6399,26 @@
    "prev": 2.9,
    "unit": "%",
    "dec": 1,
-   "src": "Cleveland Fed estimate, via Admiral Markets",
-   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-11-15-january-2027-us-cpi-banks-tsmc",
+   "src": "Cleveland Fed estimate",
+   "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
    "id": "2027-01-13-us-core"
+  },
+  {
+   "day": "2027-01-13",
+   "country": "US",
+   "name": "Inflation (CPI)",
+   "hi": 1,
+   "at": "2027-01-13T13:30:00Z",
+   "period": "December",
+   "key": "cpi",
+   "basis": "Change on a year earlier",
+   "proj": 3.4,
+   "prev": 3.7,
+   "unit": "%",
+   "dec": 1,
+   "src": "Cleveland Fed estimate",
+   "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+   "id": "2027-01-13-us-cpi"
   },
   {
    "day": "2027-01-14",
@@ -6307,6 +6430,21 @@
    "src": "India Inflation",
    "url": "https://indiainflation.com/release-calendar",
    "id": "2027-01-14-in-wpi"
+  },
+  {
+   "id": "2027-01-14-us-claims",
+   "day": "2027-01-14",
+   "country": "US",
+   "name": "Weekly jobless claims",
+   "hi": 0,
+   "at": "2027-01-14T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.dol.gov/ui/data.pdf",
+   "key": "claims",
+   "unit": "k",
+   "dec": 0,
+   "period": "Week to 9 January",
+   "prev": 181
   },
   {
    "day": "2027-01-14",
@@ -6410,6 +6548,21 @@
    "id": "2027-01-20-uk-cpi"
   },
   {
+   "id": "2027-01-21-us-claims",
+   "day": "2027-01-21",
+   "country": "US",
+   "name": "Weekly jobless claims",
+   "hi": 0,
+   "at": "2027-01-21T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.dol.gov/ui/data.pdf",
+   "key": "claims",
+   "unit": "k",
+   "dec": 0,
+   "period": "Week to 16 January",
+   "prev": 181
+  },
+  {
    "day": "2027-01-21",
    "country": "JP",
    "name": "Inflation (CPI)",
@@ -6451,14 +6604,19 @@
    "id": "2027-01-27-us-rate"
   },
   {
+   "id": "2027-01-28-us-claims",
    "day": "2027-01-28",
-   "country": "IN",
-   "name": "Industrial output",
+   "country": "US",
+   "name": "Weekly jobless claims",
    "hi": 0,
-   "period": "December",
-   "src": "Gen Z Economics",
-   "url": "https://genz-economics.com/calendar/",
-   "id": "2027-01-28-in-iip"
+   "at": "2027-01-28T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.dol.gov/ui/data.pdf",
+   "key": "claims",
+   "unit": "k",
+   "dec": 0,
+   "period": "Week to 23 January",
+   "prev": 181
   },
   {
    "day": "2027-01-28",
@@ -6473,8 +6631,8 @@
    "prev": 4.3,
    "unit": "%",
    "dec": 1,
-   "src": "Atlanta Fed estimate, via investingLive",
-   "url": "https://investinglive.com/central-banks/atlanta-fed-gdpnow-estimate-for-q4-growth-falls-sharply-to-0-8-from-1-5/",
+   "src": "Atlanta Fed GDPNow",
+   "url": "https://www.atlantafed.org/cqer/research/gdpnow",
    "id": "2027-01-28-us-gdp"
   },
   {
@@ -6490,9 +6648,19 @@
    "prev": 3.4,
    "unit": "%",
    "dec": 1,
-   "src": "Cleveland Fed estimate, via MacroMicro",
-   "url": "https://en.macromicro.me/collections/5/us-price-relative/27686/us-cleveland-inflation-pce",
+   "src": "Cleveland Fed estimate",
+   "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
    "id": "2027-01-28-us-pce"
+  },
+  {
+   "day": "2027-01-28",
+   "country": "IN",
+   "name": "Industrial output",
+   "hi": 0,
+   "period": "December",
+   "src": "Gen Z Economics",
+   "url": "https://genz-economics.com/calendar/",
+   "id": "2027-01-28-in-iip"
   },
   {
    "day": "2027-01-29",
@@ -6517,6 +6685,21 @@
    "id": "2027-01-29-us-eci"
   },
   {
+   "id": "2027-02-02-us-openings",
+   "day": "2027-02-02",
+   "country": "US",
+   "name": "Job openings (JOLTS)",
+   "hi": 1,
+   "at": "2027-02-02T15:00:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "key": "openings",
+   "unit": "m",
+   "dec": 2,
+   "period": "December",
+   "prev": 7.74
+  },
+  {
    "day": "2027-02-04",
    "country": "UK",
    "name": "Bank of England rate decision",
@@ -6537,6 +6720,53 @@
    "id": "2027-02-04-ea-rate"
   },
   {
+   "id": "2027-02-05-us-jobs",
+   "day": "2027-02-05",
+   "country": "US",
+   "name": "Jobs added (nonfarm payrolls)",
+   "hi": 1,
+   "at": "2027-02-05T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "key": "jobs",
+   "unit": "k",
+   "dec": 0,
+   "period": "January",
+   "plus": 1,
+   "prev": -6
+  },
+  {
+   "id": "2027-02-05-us-pay",
+   "day": "2027-02-05",
+   "country": "US",
+   "name": "Hourly pay",
+   "hi": 0,
+   "at": "2027-02-05T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "key": "pay",
+   "unit": "%",
+   "dec": 1,
+   "period": "January",
+   "basis": "Change on a year earlier",
+   "prev": 3
+  },
+  {
+   "id": "2027-02-05-us-u",
+   "day": "2027-02-05",
+   "country": "US",
+   "name": "Unemployment rate",
+   "hi": 1,
+   "at": "2027-02-05T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "key": "u",
+   "unit": "%",
+   "dec": 1,
+   "period": "January",
+   "prev": 4
+  },
+  {
    "day": "2027-02-05",
    "country": "IN",
    "name": "RBI rate decision",
@@ -6544,6 +6774,54 @@
    "src": "India Inflation",
    "url": "https://indiainflation.com/release-calendar",
    "id": "2027-02-05-in-rate"
+  },
+  {
+   "id": "2027-02-11-us-core",
+   "day": "2027-02-11",
+   "country": "US",
+   "name": "Core inflation (CPI)",
+   "hi": 1,
+   "at": "2027-02-11T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "key": "core",
+   "unit": "%",
+   "dec": 1,
+   "period": "January",
+   "basis": "Change on a year earlier",
+   "prev": 2.9
+  },
+  {
+   "id": "2027-02-11-us-cpi",
+   "day": "2027-02-11",
+   "country": "US",
+   "name": "Inflation (CPI)",
+   "hi": 1,
+   "at": "2027-02-11T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "key": "cpi",
+   "unit": "%",
+   "dec": 1,
+   "period": "January",
+   "basis": "Change on a year earlier",
+   "prev": 3.7
+  },
+  {
+   "id": "2027-02-12-us-ppi",
+   "day": "2027-02-12",
+   "country": "US",
+   "name": "Producer prices (PPI)",
+   "hi": 1,
+   "at": "2027-02-12T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.bls.gov/schedule/news_release/",
+   "key": "ppi",
+   "unit": "%",
+   "dec": 1,
+   "period": "January",
+   "basis": "Change on a year earlier",
+   "prev": 5.7
   }
  ]
 }
