@@ -4,7 +4,7 @@ A live macro dashboard for the US dollar: crisis map, stress indexes, forecasts 
 
 Site: https://dollarloop.pages.dev/ (also at https://modivodi15-png.github.io/dollar-loop/)
 
-The backend is TypeScript. It runs on GitHub and Cloudflare for free, uses no AI, and has no packages at run time. Node 24 runs it as it is.
+The backend is TypeScript. It runs on GitHub and Cloudflare for free, uses no AI for what public sources give, and has no packages at run time. Node 24 runs it as it is.
 
 - `public/` is the website. `data/model.json` holds the evidence, events, index parts, calendar and map.
 - `src/update.ts` runs every half hour. It fetches headlines (title, source and link only) and market figures, checks them, and builds the site. If a check fails, the site stays as it was.
@@ -19,7 +19,9 @@ The backend is TypeScript. It runs on GitHub and Cloudflare for free, uses no AI
 
 39 of the 59 index parts have no free public source, such as private credit defaults or Oracle's bond spread. Most change monthly, quarterly or yearly. They keep their last figure and its date. To change one, open Actions, choose "Set a figure", and type the part, the value and the date. The summary of each daily run lists the overdue ones; so does `npm run overdue`.
 
-Economists' forecasts, and release dates outside the US other than central bank meetings, aren't fetched either. Free feeds such as Forex Factory's don't allow a public site to show them.
+A short Claude run, Tuesday to Saturday, looks up what is due: `npm run due` lists it, and `node src/add.ts found.json` saves it after the same checks. It covers the parts below when a new figure can be out, forecasts and releases outside the US, rating changes, big news events and political signs.
+
+Economists' forecasts, and release dates outside the US other than central bank meetings, aren't fetched by the backend. Free feeds such as Forex Factory's don't allow a public site to show them.
 
 Rating changes, written news events, evidence and the political signs on the map are judgements, so nothing updates them automatically. Political signs run out when nobody has checked them for some months.
 

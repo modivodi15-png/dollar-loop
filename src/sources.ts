@@ -85,7 +85,7 @@ export async function nifty(): Promise<Dated> {
     const d = addDays(today(), -i), week = new Date(d).getUTCDay();
     if (week === 0 || week === 6) continue;
     try {
-      const line = (await get(`https://nsearchives.nseindia.com/content/indices/ind_close_all_${d.slice(8)}${d.slice(5, 7)}${d.slice(0, 4)}.csv`)).split(/\r?\n/).find(x => /^"?Nifty 50"?,/i.test(x));
+      const line = (await get(`https://archives.nseindia.com/content/indices/ind_close_all_${d.slice(8)}${d.slice(5, 7)}${d.slice(0, 4)}.csv`)).split(/\r?\n/).find(x => /^"?Nifty 50"?,/i.test(x));
       const c = need(line).replaceAll('"', "").split(",");
       if (c[1] !== `${d.slice(8)}-${d.slice(5, 7)}-${d.slice(0, 4)}`) throw new Error("wrong day");
       return [d, asNumber(c[5])];

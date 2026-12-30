@@ -110,7 +110,7 @@ export function claimsDays(from: string, n = 5): Row[] {
 
 // ---------- model estimates by the Cleveland and Atlanta Feds
 export function parseNowcast(html: string): { month: string; cpi?: number; core?: number; pce?: number }[] {
-  const at = html.search(/year-over-year percent change/i), t = at < 0 ? "" : /<table[\s\S]*?<\/table>/i.exec(html.slice(at))?.[0] ?? "";
+  const t = (html.match(/<table[\s\S]*?<\/table>/gi) ?? []).find(x => /<caption>[^<]*year-over-year percent change/i.test(x)) ?? "";
   const out = (t.match(/<tr[\s\S]*?<\/tr>/gi) ?? []).flatMap(tr => {
     const c = (tr.match(/<t[dh][\s\S]*?<\/t[dh]>/gi) ?? []).map(x => x.replace(/<[^>]+>|&nbsp;/g, " ").trim()), m = /^([A-Z][a-z]+) (20\d\d)$/.exec(c[0] ?? ""), n = m ? MONTHS.indexOf(m[1]!) : -1;
     if (n < 0 || c.length < 5) return [];

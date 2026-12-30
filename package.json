@@ -8,6 +8,7 @@
     "daily": "node src/daily.ts",
     "set": "node src/set.ts",
     "overdue": "node src/overdue.ts",
+    "due": "node src/due.ts",
     "workers": "node src/workers.ts",
     "types": "tsc --noEmit",
     "test": "node --test test/*.test.ts"

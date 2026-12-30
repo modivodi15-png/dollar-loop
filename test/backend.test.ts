@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { claimsDays, fillResults, fixed, merge, parseBea, parseBls, parseNowcast, periodStart, prune, type Schedule } from "../src/calendar.ts";
+import { apply } from "../src/add.ts";
 import { check } from "../src/check.ts";
+import { due } from "../src/due.ts";
 import { goodLink, parseFeed } from "../src/headlines.ts";
 import { noteChanges, payload, vet } from "../src/live.ts";
 import { allowed, csv } from "../src/net.ts";
@@ -92,11 +94,27 @@ test("old calendar rows go, but the latest result stays", () => {
 });
 test("the Cleveland Fed's table", () => {
   const t = (c: string[]) => `<tr>${c.map(x => `<td>${x}</td>`).join("")}</tr>`;
-  assert.deepEqual(parseNowcast(`<h3>Inflation, month-over-month percent change</h3><table>${t(["December 2026", "9", "9", "9", "9", "12/29"])}</table><h3>Inflation, year-over-year percent change</h3><table>${t(["December 2026", "3.40", "2.93", "3.57", "3.38", "12/29"])}${t(["November 2026", "", "", "3.60", "3.36", "12/29"])}</table>`),
+  assert.deepEqual(parseNowcast(`<table><caption>Inflation, month-over-month percent change</caption>${t(["December 2026", "9", "9", "9", "9", "12/29"])}</table><table><caption>Inflation, year-over-year percent change</caption>${t(["December 2026", "3.40", "2.93", "3.57", "3.38", "12/29"])}${t(["November 2026", "", "", "3.60", "3.36", "12/29"])}</table>`),
     [{ month: "2026-12-01", cpi: 3.4, core: 2.9, pce: 3.4 }, { month: "2026-11-01", cpi: undefined, core: undefined, pce: 3.4 }]);
 });
 test("signs nobody has checked lately run out", () => {
   const r: Row = { id: "XXX", name: "X", asof: "2026-08-01", fell: 1, protest: 1, violence: 1, minority: 1, def: 1, dnote: "a", durl: "b" };
   tidy(r, "2026-12-30"); assert.deepEqual([r.protest, r.violence, r.def, r.pol], [0, undefined, 1, undefined]);
   tidy(r, "2027-03-01"); assert.deepEqual([r.def, r.pol, r.fell], [undefined, 0, 1]);
+});
+
+test("figures looked up by hand or by Claude pass the same checks", () => {
+  const d = today(), m = model(), r = m.credit!.find(x => x.id === "private")!; r.asof = addDays(d, -40); r.now = 5.8;
+  const n = m.events!.length;
+  apply(m, { parts: [{ id: "credit/private", value: 6.2, day: addDays(d, -9), url: "https://example.com/a", src: "Fitch" }] });
+  assert.equal(r.now, 6.2); assert.equal(m.events!.length, n + 1); assert.deepEqual(m.events!.at(-1)!.moves, [{ p: "credit/private", from: 5.8, to: 6.2 }]);
+  const no = (x: object) => assert.throws(() => apply(model(), x));
+  no({ parts: [{ id: "market/vix", value: 20, day: d }] }); no({ parts: [{ id: "credit/private", value: 600, day: d }] }); no({ parts: [{ id: "credit/private", value: 6, day: "2020-01-01" }] });
+  no({ rows: { readings: [{ id: d }] } }); no({ rows: { events: [{ id: String(m.events![0]!.id), title: "changed" }] } }); no({ remove: { events: ["x"] } }); no({ other: 1 });
+  apply(m, { rows: { politics: [{ id: "FRA", fx: null }] } }); assert.equal(m.politics!.find(x => x.id === "FRA")!.fx, undefined);
+});
+test("a figure is due only when a new one can be out and nobody has just looked", () => {
+  const m = model(), r = m.credit!.find(x => x.id === "private")!; r.asof = "2026-11-30";
+  const has = (day: string, looked = {}) => due(m, looked, day).parts.some(x => x.id === "credit/private");
+  assert.equal(has("2026-12-20"), false); assert.equal(has("2027-01-15"), true); assert.equal(has("2027-01-15", { "credit/private": "2027-01-13" }), false); assert.equal(has("2027-01-22", { "credit/private": "2027-01-13" }), true);
 });
