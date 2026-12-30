@@ -3665,13 +3665,13 @@
    "id": "ccc"
   },
   {
-   "asof": "2026-12-07",
+   "asof": "2026-12-24",
    "dec": 1,
    "hi": 22,
    "lo": 8,
-   "means": "Shows what lenders charge a heavily indebted AI company. It reached 17.9% in November.",
+   "means": "Middle of the 14.0% to 15.1% range on its bonds. Shows what lenders charge a heavily indebted AI company. It reached 17.9% in November.",
    "name": "Yield on CoreWeave bonds",
-   "now": 14.8,
+   "now": 14.6,
    "order": 6,
    "pre": "",
    "unit": "%",
