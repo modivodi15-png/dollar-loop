@@ -577,6 +577,30 @@
    "verdict": "Partly true: losses yes, falling prices no",
    "who": "you",
    "id": "e48"
+  },
+  {
+   "id": "e49",
+   "n": 49,
+   "date": "2026-12-29",
+   "who": "data",
+   "title": "US home prices are still rising, but by less than inflation",
+   "verdict": "Mixed",
+   "note": "Prices rose 1.9% in the year to October, against 3.7% inflation, the 17th month in a row that they lagged (S&P Case-Shiller, 29 December). Signed contracts to buy homes hit a third record low in November (NAR, 17 December). This updates the earlier point \"US housing is in recession even with rents up\".",
+   "src": "Trend & Ticker, citing S&P",
+   "url": "https://trendandticker.com/news/markets/real-estate/2026-12-29/case-shiller-home-prices-october-1-9-percent-seattle",
+   "effects": {}
+  },
+  {
+   "id": "e50",
+   "n": 50,
+   "date": "2026-12-18",
+   "who": "data",
+   "title": "The US is close to its legal borrowing limit",
+   "verdict": "Mixed",
+   "note": "Reuters reported on 18 December that the $41.1 trillion limit will be reached in early 2027, and debt was $40.83 trillion on 23 December. A long standoff could unsettle short-term lending. But analysts expected only modest strain in dollar lending at year end.",
+   "src": "Reuters, via Investing.com",
+   "url": "https://www.investing.com/news/economy-news/us-funding-markets-face-modest-yearend-stress-but-debt-ceiling-risks-loom-5094742",
+   "effects": {}
   }
  ],
  "readings": [
@@ -1002,13 +1026,13 @@
    "id": "cash"
   },
   {
-   "asof": "2026-11-29",
+   "asof": "2026-12-05",
    "dec": 0,
    "hi": -60,
    "lo": 40,
-   "means": "Nvidia's H100 rents for $3.08 an hour, up from $1.96. If this falls sharply, loans backed by chips are in trouble.",
+   "means": "Nvidia's H100 rented for $3.18 an hour on 5 December. If this falls sharply, loans backed by chips are in trouble. A rival index, from Ornn, fell in December.",
    "name": "Rent for a three-year-old AI chip, change on a year",
-   "now": 57,
+   "now": 61,
    "order": 5,
    "pre": "",
    "unit": "%",
@@ -3606,6 +3630,42 @@
      "to": 0.87
     }
    ]
+  },
+  {
+   "id": "2026-12-05-aidebt-chips",
+   "date": "2026-12-05",
+   "kind": "data",
+   "title": "Rent for a three-year-old AI chip, change on a year: 57 to 61%",
+   "note": "Updated from a published figure.",
+   "src": "Silicon Data",
+   "url": "https://www.silicondata.com/blog/anthropic-s1-openai-compute-commitments",
+   "moves": [
+    {
+     "p": "aidebt/chips",
+     "from": 57,
+     "to": 61
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-1",
+   "date": "2026-12-30",
+   "kind": "news",
+   "tag": "refi",
+   "title": "Fed minutes: every official backed the December rate rise",
+   "note": "A couple weighed a rise twice as large, and almost all saw more increases ahead. Most said progress on inflation had stalled.",
+   "src": "Trend & Ticker",
+   "url": "https://trendandticker.com/news/markets/capital-markets/2026-12-30/fed-minutes-december-every-participant-backed-hike-inflation-stalled"
+  },
+  {
+   "id": "2026-12-30-2",
+   "date": "2026-12-30",
+   "kind": "news",
+   "tag": "geo",
+   "title": "Tankers are hit in Hormuz and near a Saudi Red Sea refinery",
+   "note": "The UK's shipping monitor says unidentified projectiles hit both, and the crew near Jazan is safe. Iran's navy says a tanker in Hormuz struck a mine, which is unverified.",
+   "src": "Gulf News",
+   "url": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225"
   }
  ],
  "market": [
@@ -6067,9 +6127,10 @@
    "prev": 57.4,
    "unit": "",
    "dec": 1,
-   "src": "Finviz",
+   "src": "Finviz and FXStreet",
    "url": "https://finviz.com/calendar/economic?scroll=",
-   "id": "2026-12-30-us-chipmi"
+   "id": "2026-12-30-us-chipmi",
+   "act": 53.9
   },
   {
    "day": "2026-12-30",
@@ -6082,9 +6143,10 @@
    "unit": "m",
    "dec": 1,
    "basis": "Million barrels",
-   "src": "FXStreet",
-   "url": "https://www.fxstreet.com/economic-calendar/united-states",
-   "id": "2026-12-30-us-crude"
+   "src": "FXStreet and EIA, via BOE Report",
+   "url": "https://boereport.com/2026/12/30/us-crude-stocks-and-distillate-inventories-rise-gasoline-inventories-fall-eia-says/",
+   "id": "2026-12-30-us-crude",
+   "act": 428.3
   },
   {
    "day": "2026-12-30",
@@ -6881,6 +6943,28 @@
    "period": "January",
    "basis": "Change on a year earlier",
    "prev": 5.7
+  },
+  {
+   "id": "2027-01-04-in-pmi",
+   "day": "2027-01-04",
+   "country": "IN",
+   "name": "Factory survey (PMI)",
+   "hi": 0,
+   "at": "2027-01-04T05:00:00Z",
+   "period": "December",
+   "src": "India Macro Indicators",
+   "url": "https://indiamacroindicators.co.in/india-economic-calendar"
+  },
+  {
+   "id": "2027-01-06-in-pmiserv",
+   "day": "2027-01-06",
+   "country": "IN",
+   "name": "Services survey (PMI)",
+   "hi": 0,
+   "at": "2027-01-06T05:00:00Z",
+   "period": "December",
+   "src": "India Macro Indicators",
+   "url": "https://indiamacroindicators.co.in/india-economic-calendar"
   }
  ]
 }

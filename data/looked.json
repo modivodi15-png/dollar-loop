@@ -1,7 +1,11 @@
 {
- "geo/hormuz": "2026-12-30",
+ "geo/hormuz": "2026-12-31",
  "geo/tariff": "2026-12-30",
  "credit/weekly": "2026-12-30",
  "aidebt/price": "2026-12-30",
- "credit/coreweave": "2026-12-30"
+ "credit/coreweave": "2026-12-30",
+ "geo/curbs": "2026-12-31",
+ "leverage/etf": "2026-12-31",
+ "leverage/hedge": "2026-12-31",
+ "aidebt/chips": "2026-12-31"
 }
