@@ -110,6 +110,9 @@ const MEANS: Record<string, (v: number, day: string) => string> = {
   "auctions/outside": () => "This group includes foreign central banks and US funds. Averaged over the last seven note and bond sales.",
   "banking/failures": () => "Five banks failed in 2023, worth $549bn.",
   "leverage/yen": v => v ? "Contracts betting against the yen, minus those betting on it. In July 2026 it was 163k." : "Traders now hold more contracts betting on the yen than against it. In July 2026, 163k more were against it.",
+  "refi/tgap": () => "At today's rates, against what it pays now. Leaves out inflation-linked debt.",
+  "aidebt/cash": () => "Amazon, Alphabet, Meta, Microsoft and Oracle in the latest quarter, from their filings. Above 100%, they must borrow or use savings.",
+  "geo/tpu": () => "How often US and UK newspapers write about it: 100 means 1 article in 100. Data by Caldara, Iacoviello and others, matteoiacoviello.com/tpu.htm.",
   "refi/tsy": () => "Marketable debt only. Most is short-term bills that already pay close to today's rates.",
 };
 

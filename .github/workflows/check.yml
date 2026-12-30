@@ -17,4 +17,4 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts && npm run types && npm test
       - name: Trial run against the real sources. Nothing is published
-        run: node src/probe.ts
+        run: node src/daily.ts && node src/update.ts

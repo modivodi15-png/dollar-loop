@@ -10,7 +10,11 @@ import { goodLink, parseFeed } from "../src/headlines.ts";
 import { noteChanges, payload, vet } from "../src/live.ts";
 import { allowed, csv } from "../src/net.ts";
 import { addDays, ago, MODEL, monthEnd, read, ROOT, today, zoned } from "../src/util.ts";
+import { cashShare, parseTpu, quarters, renewalGap } from "../src/slow.ts";
+import { lasting, ongoing, text } from "../src/tell.ts";
 import { tidy } from "../src/world.ts";
+import { sheets } from "../src/xlsx.ts";
+import { deflateRawSync } from "node:zlib";
 import type { Live, Model, Row } from "../src/types.ts";
 
 const model = (): Model => read<Model>(MODEL, {});
@@ -161,4 +165,36 @@ test("the saved flag history is whole and matches known years", () => {
   const f = read<Flags | null>(FLAGS, null)!, row = (y: number, c: string) => Object.fromEntries((f[y]?.[c] ?? "").split(",").map((x, i) => [PARTS[i], x === "" ? NaN : +x]));
   compareFlags(f, f); assert.throws(() => compareFlags(f, Object.fromEntries(Object.entries(f).map(([y, r]) => [y, Object.fromEntries(Object.entries(r).slice(0, 26))]))));
   assert.ok(row(2008, "USA").hy! <= -5); assert.ok(row(2022, "GBR").rr! >= 3); assert.ok(row(2022, "JPN").fx! <= -10); assert.ok(row(1997, "KOR").fx! < -40); assert.ok(row(2011, "ITA").yc! >= .75); assert.ok(row(2009, "DEU").ir! < -10);
+});
+
+test("a spreadsheet is read without a package", () => {
+  const files = { "xl/sharedStrings.xml": "<sst><si><t>DATE</t></si><si><r><t>TPUD_index</t></r><r><t>_MA30</t></r></si></sst>",
+    "xl/worksheets/sheet1.xml": '<worksheet><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="F1" t="s"><v>1</v></c></row><row r="2"><c r="A2" s="1"><v>46363</v></c><c r="B2"/><c r="F2"><v>193.859</v></c></row><row r="3"><c r="A3"><v>46364</v></c></row></sheetData></worksheet>' };
+  const parts: Buffer[] = [], list: Buffer[] = []; let at = 0;
+  for (const [name, body] of Object.entries(files)) {
+    const n = Buffer.from(name), d = deflateRawSync(body), h = Buffer.alloc(30), c = Buffer.alloc(46);
+    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(n.length, 26); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(8, 10); c.writeUInt32LE(d.length, 20); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(at, 42);
+    parts.push(h, n, d); list.push(c, n); at += 30 + n.length + d.length;
+  }
+  const end = Buffer.alloc(22); end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(2, 10); end.writeUInt32LE(at, 16);
+  assert.deepEqual(parseTpu(sheets(Buffer.concat([...parts, ...list, end]))), ["2026-12-07", 194]);
+  assert.throws(() => sheets(Buffer.from("<html>not a spreadsheet, but a page</html>"))); assert.throws(() => parseTpu([[{ A: "OTHER" }]]));
+});
+test("big tech's share uses single quarters, also where filings give sums", () => {
+  const f = (start: string, end: string, val: number, filed = end) => ({ start, end, val, filed });
+  assert.deepEqual(quarters([f("2026-01-01", "2026-06-30", 80), f("2026-01-01", "2026-09-30", 131)]), { "2026-09-30": 51 });
+  assert.deepEqual(quarters([f("2026-07-01", "2026-09-30", 39), f("2026-07-01", "2026-09-30", 40, "2027-01-30")]), { "2026-09-30": 40 });
+  const a = { spent: { "2026-09-30": 60, "2026-12-31": 90 }, earned: { "2026-09-30": 50, "2026-12-31": 50 } }, late = { spent: { "2026-08-31": 20, "2026-11-30": 30 }, earned: { "2026-08-31": 30, "2026-11-30": 6 } }, not = { spent: { "2026-09-30": 40 }, earned: { "2026-09-30": 20 } };
+  assert.deepEqual(cashShare([a, late, not]), ["2026-09-30", 120]); assert.deepEqual(cashShare([a, late]), ["2026-12-31", 214]);
+});
+test("extra interest on renewed Treasury debt", () => {
+  const r = (kind: string, maturity_date: string, amt: number, rate: string, y: string) => ({ record_date: "2026-11-30", security_class1_desc: kind, maturity_date, outstanding_amt: String(amt), interest_rate_pct: rate, yield_pct: y });
+  const c = { "1mo": "4", "2mo": "4", "3mo": "4", "4mo": "4", "6mo": "4", "1yr": "5" };
+  const debt = [r("Notes", "2027-01-31", 4e6, "2", "2.1"), r("Bills Maturity Value", "2027-01-31", 4e6, "null", "3"), r("Floating Rate Notes", "2027-01-31", 2e6, "null", "0"), r("Inflation-Protected Securities", "2027-01-31", 9e6, "0.1", "0.1"), r("Notes", "2029-01-31", 9e6, "1", "1")];
+  assert.ok(Math.abs(renewalGap(debt, c) - 1.2) < 1e-9); assert.throws(() => renewalGap([r("Notes", "2027-01-31", 9e6, "null", "null")], c));
+});
+test("a source is reported only after failing two days in a row", () => {
+  const a = ongoing(undefined, ["geo/tpu: HTTP 404"], "2026-12-30"); assert.equal(lasting({ since: a }, "2026-12-30").length, 0);
+  const b = ongoing(a, ["geo/tpu: HTTP 500", "oil: HTTP 403"], "2026-12-31"); assert.deepEqual(lasting({ since: b }, "2026-12-31"), [["geo/tpu", ["2026-12-30", "HTTP 500"]]]);
+  assert.deepEqual(ongoing(b, [], "2027-01-01"), {}); assert.ok(!text([["x", ["2026-12-30", "@someone <b>|"]]]).includes("@someone"));
 });
