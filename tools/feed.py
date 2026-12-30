@@ -185,6 +185,13 @@ def past_btc():
 PAST = {"ff": past_target, "y10": past_yield, "btc": past_btc, "hy": lambda: dict(fred("BAMLH0A0HYM2", 75)), "spx": lambda: dict(fred("SP500", 75))}
 
 
+def weeks(col):
+    return {x["week"]: float(x[col]) for x in table("us-fuel-stocks", "weekly")[-9:] if x[col]}
+
+
+PAST.update(crude=lambda: weeks("crude_oil_commercial"), distillate=lambda: weeks("diesel_and_heating_oil"))
+
+
 def pick(name, col):
     """A weekly oil stock, million barrels, against four weeks earlier."""
     r = [(x["week"], float(x[col])) for x in table("us-fuel-stocks", name)[-12:] if x[col]]
@@ -242,7 +249,7 @@ FIGS = {
 def look_back(was, errs):
     """Past values and US releases. A source that doesn't answer keeps its last ones. Asked at most every 100 minutes, to go easy on FRED."""
     past, figs, at = was["past"], was["figs"], was["looked"]
-    if at and (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(at)).total_seconds() < 6000:
+    if at and "crude" in past and (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(at)).total_seconds() < 6000:
         return past, figs, at
     def ask(job):
         kind, k, fn = job
@@ -267,7 +274,7 @@ def good_figs(x):
 
 
 def good_past(x):
-    return {k: {d: v for d, v in r.items() if soon(d) and number(v) and v > 0} for k, r in x.items() if k in MARKET and isinstance(r, dict)} if isinstance(x, dict) else {}
+    return {k: {d: v for d, v in r.items() if soon(d) and number(v) and v > 0} for k, r in x.items() if k in (*MARKET, "crude", "distillate") and isinstance(r, dict)} if isinstance(x, dict) else {}
 
 
 MARKET = ("dxy", "ff", "y10", "hy", "oil", "gold", "btc", "spx", "nifty", "inr")
@@ -280,8 +287,9 @@ def blocks(m, last, live):
         rows = {**old.get(k, {}), **{r["date"]: r[k] for r in m["readings"] if number(r.get(k)) and r["date"] < cur["date"]}, **live["past"].get(k, {})}
         hit = before(rows, ago(cur["date"]))
         if hit and number(cur.get(k)) and not (k == "oil" and cur[k] != last[k]):   # Brent's past values are futures, so they aren't set against a spot price
-            out.append({"id": k, "was": hit[1], "from": hit[0]})
-    return out + [{"id": "us-" + k, "asof": v[0], "now": v[1], "was": v[2]} for k, v in live["figs"].items()]
+            line = [v for d, v in sorted(rows.items()) if hit[0] <= d < cur["date"]] + [cur[k]]
+            out.append({"id": k, "was": hit[1], "from": hit[0], "line": line})
+    return out + [{"id": "us-" + k, "asof": v[0], "now": v[1], "was": v[2], "line": [x for _, x in sorted(live["past"].get(k, {}).items())]} for k, v in live["figs"].items()]
 
 
 # ---------- checks. Nothing reaches the site unless it passes.
