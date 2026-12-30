@@ -1,7 +1,9 @@
 /** Fetching: https only, only from these hosts, also after a redirect. */
 const HOSTS = new Set(["api.stlouisfed.org", "fred.stlouisfed.org", "api.frankfurter.dev", "raw.githubusercontent.com", "markets.newyorkfed.org", "api.bls.gov", "www.bls.gov",
   "api.coinbase.com", "api.exchange.coinbase.com", "www.federalreserve.gov", "www.ecb.europa.eu", "feeds.bbci.co.uk", "www.aljazeera.com", "www.theguardian.com", "www.cnbc.com",
-  "economictimes.indiatimes.com", "archives.nseindia.com", "api.fiscaldata.treasury.gov", "apps.bea.gov", "www.clevelandfed.org", "data.sec.gov", "www.matteoiacoviello.com"]);
+  "economictimes.indiatimes.com", "archives.nseindia.com", "api.fiscaldata.treasury.gov", "apps.bea.gov", "www.clevelandfed.org", "data.sec.gov", "www.matteoiacoviello.com",
+  "data.bis.org", "unstats.un.org", "stat.unido.org", "sdmx.oecd.org", "service.moea.gov.tw"]);
+const LARGE = new Set(["data.bis.org", "service.moea.gov.tw"]);   // big files on slow servers get more time
 
 export function allowed(url: string): URL {
   const u = new URL(url);
@@ -11,11 +13,11 @@ export function allowed(url: string): URL {
 
 export class HttpError extends Error { status: number; short: string; constructor(status: number) { super("HTTP " + status); this.status = status; this.short = "HTTP " + status; } }
 
-export type Getter = (url: string, most?: number) => Promise<string>;
-async function bytes(url: string, most = 40_000_000): Promise<Buffer> {
+export type Getter = (url: string, most?: number, accept?: string) => Promise<string>;
+async function bytes(url: string, most = 40_000_000, accept = "*/*"): Promise<Buffer> {
   let at = allowed(url);
   for (let hop = 0; hop < 5; hop++) {
-    const r = await fetch(at, { redirect: "manual", signal: AbortSignal.timeout(25_000), headers: { "User-Agent": "Mozilla/5.0 (compatible; Dollarloop/2.0; +https://dollarloop.pages.dev)", Accept: "*/*" } });
+    const r = await fetch(at, { redirect: "manual", signal: AbortSignal.timeout(LARGE.has(at.hostname) ? 100_000 : 25_000), headers: { "User-Agent": "Mozilla/5.0 (compatible; Dollarloop/2.0; +https://dollarloop.pages.dev)", Accept: accept } });
     if (r.status >= 300 && r.status < 400) {
       const to = allowed(new URL(r.headers.get("location") ?? "", at).href);
       await r.body?.cancel();
@@ -29,13 +31,13 @@ async function bytes(url: string, most = 40_000_000): Promise<Buffer> {
   }
   throw new Error("too many redirects");
 }
-const direct: Getter = async (url, most) => (await bytes(url, most)).toString("utf8");
+const direct: Getter = async (url, most, accept) => (await bytes(url, most, accept)).toString("utf8");
 /** A file that isn't text, such as a spreadsheet. */
 export const getBytes = (url: string): Promise<Buffer> => bytes(url, 10_000_000);
 let getter: Getter = direct;
 /** Tests replace the network with files. */
 export const useGetter = (g: Getter | null): void => { getter = g ?? direct; };
-export const get: Getter = (url, most) => { allowed(url); return getter(url, most); };
+export const get: Getter = (url, most, accept) => { allowed(url); return getter(url, most, accept); };
 export const getJson = async (url: string): Promise<any> => JSON.parse(await get(url));
 
 /** Reads CSV, including quoted cells, into one object for each row. */

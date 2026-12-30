@@ -1,17 +1,18 @@
 /** The crisis map's yearly figures and grades, 1995 to next year: refreshed, gaps filled where a free source has a like figure, and every remaining gap counted.
     A gap is never guessed. Each figure carries a one-letter mark that says where it came from:
-    i IMF outlook, w World Bank, o OECD, g IMF Global Debt Database, k the same but central government only, c carried forward from the last IMF figure (two years at most),
+    i IMF outlook, w World Bank, s United Nations, o OECD, g IMF Global Debt Database, k the same but central government only, c carried forward from the last IMF figure (two years at most),
     d default database, q the same but set against a GDP figure three to eight years old, p its last year carried forward, n country not in that database, u in default for an unknown amount, x amount known but no GDP to compare it with, - nothing found. */
 import { readFileSync } from "node:fs";
+import { unGrowth } from "./growth.ts";
 import { table } from "./net.ts";
-import { need, read, ROOT, round, write } from "./util.ts";
+import { need, read, ROOT, round, why, write } from "./util.ts";
 
 export const MAP = ROOT + "data/map.json", FROM = 1995;
 export const FIELDS = ["growth", "prices", "debt", "balance", "default"] as const;
 const LIMITS: [number, number][] = [[-100, 300], [-60, 1e10], [0, 2000], [-400, 400], [0, 5000]];
 type Rows = Record<string, string>[];
 type Bag = Map<string, number>;   // country and year, then value
-export interface Sources { weo: Rows; defaults: Rows; gdp: Rows; prices: Rows; debt: Rows; oecd: Rows }
+export interface Sources { weo: Rows; defaults: Rows; gdp: Rows; prices: Rows; debt: Rows; oecd: Rows; un: Rows }
 export interface Atlas {
   from: number; to: number; now: number; month: string; def: number;   // now: the first year that is an IMF estimate. def: the last year of the default database
   lv: Record<string, string>; vals: Record<string, string>; by: Record<string, string>; share: number[][];
@@ -48,7 +49,7 @@ export function make(s: Sources, places: string[]): Atlas {
   const weo = s.weo.filter(r => r.weo_vintage === vintage[0]);
   const imf = ["gdp_growth", "inflation", "gov_debt", "gov_balance"].map(k => bag(weo, "iso3", "year", k));
   for (let y = 1980; y < 2000; y++) if (imf[2]!.get("COG" + y) === 0) imf[2]!.delete("COG" + y);   // the source says to read Congo's zeros as no figure
-  const others: [string, Bag, number][][] = [[], [["w", bag(s.prices, "Country Code", "Year", "Inflation"), 2]],
+  const others: [string, Bag, number][][] = [[["s", bag(s.un, "iso3", "year", "growth"), 2]], [["w", bag(s.prices, "Country Code", "Year", "Inflation"), 2]],
     [["g", bag(s.debt, "iso3", "year", "general_government_debt"), 2], ["k", bag(s.debt, "iso3", "year", "central_government_debt"), 10]], [["o", bag(s.oecd, "country_code", "year", "net_lending_pct_gdp"), 2]]];
   const gdp = bag(s.gdp, "Country Code", "Year", "Value"), owed = new Map(s.defaults.map(r => [r.country_code! + r.year, r])), listed = new Set(s.defaults.map(r => r.country_code));
   const def = Math.min(now, Math.max(...s.defaults.map(r => +r.year!).filter(Number.isFinite)));
@@ -119,9 +120,12 @@ export function gapReport(a: Atlas): string {
   return `### Gaps on the crisis map\n\nIMF edition: ${a.month} ${a.now}. Defaults to ${a.def}.\n\n| Figure | Blank, all years | Blank in ${a.now} | Worst year |\n|---|---|---|---|\n${row.join("\n")}\n\n` + (a.lost.length ? `No longer given by the sources: ${a.lost.slice(0, 40).join("; ")}${a.lost.length > 40 ? ` and ${a.lost.length - 40} more` : ""}.` : "Nothing went missing since the last run.") + "\n";
 }
 
-export async function updateAtlas(): Promise<Atlas> {
+/** The UN's figures already on the map, for a day when its site can't be reached. */
+export const savedGrowth = (a: Atlas | null): Rows => Object.entries(a?.by ?? {}).flatMap(([iso3, t]) => t.split(";").flatMap((m, i) => m[0] === "s" ? [{ iso3, year: String(a!.from + i), growth: a!.vals[iso3]!.split(";")[i]!.split(",")[0]! }] : []));
+export async function updateAtlas(errs: string[] = []): Promise<Atlas> {
+  const saved = read<Atlas | null>(MAP, null), un = unGrowth().catch((e: unknown) => { errs.push(`map, UN growth: ${why(e)}`); return savedGrowth(saved); });
   const [weo, defaults, gdp, prices, debt, oecd] = await Promise.all([table("imf-world-economic-outlook", "weo-by-country"), table("sovereign-debt-defaults", "defaults-by-country"), table("gdp", "gdp"), table("inflation", "inflation-consumer"), table("global-debt", "debt-by-country"), table("oecd-government-debt", "general-government")]);
-  const a = compare(read<Atlas | null>(MAP, null), make({ weo, defaults, gdp, prices, debt, oecd }, Object.keys(shapes().name).sort()));
+  const a = compare(saved, make({ weo, defaults, gdp, prices, debt, oecd, un: await un }, Object.keys(shapes().name).sort()));
   write(MAP, a);
   return a;
 }

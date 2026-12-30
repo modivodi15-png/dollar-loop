@@ -2,7 +2,9 @@
     The limits are the page's own, the same as for today. Politics and share prices have no free yearly source, so past years don't have them.
     A figure that can't be measured stays blank, which the page shows as not checked. */
 import { FROM, shapes } from "./atlas.ts";
+import { changeTo, currencies, type Cash } from "./currencies.ts";
 import { table } from "./net.ts";
+import { plants, slump, type Plants } from "./plants.ts";
 import { read, ROOT, round, write } from "./util.ts";
 import { LANDS } from "./world.ts";
 
@@ -11,7 +13,7 @@ export const FLAGS = ROOT + "data/flags.json";
 export const PARTS = ["rr", "rp", "yc", "yl", "fx", "hr", "hry", "hy", "hpeak", "hdate", "ir", "iy", "ipeak"] as const;
 type Rows = Record<string, string>[];
 type Bag = Map<string, number>;   // place and day, then value
-export interface FlagSources { rates: Rows; yields: Rows; money: Rows; index: Rows; real: Rows; nominal: Rows; factories: Rows }
+export interface FlagSources { rates: Rows; yields: Rows; money: Rows; index: Rows; real: Rows; nominal: Rows; factories: Rows; cash?: Cash; plants?: Plants }
 export type Flags = Record<string, Record<string, string>>;   // year, then country, then its figures
 
 /** First year with the euro. */
@@ -36,7 +38,7 @@ export function makeFlags(s: FlagSources, names: Record<string, string>, to: num
     for (let d = 31; code && d > 20; d--) { const v = rate.get(`${code}${y}-12-${d}`); if (v !== undefined) return v; }
     return undefined;
   };
-  const out: Flags = {};
+  const out: Flags = {}, index2 = new Set(s.factories.map(r => r.country_code));   // a country in Eurostat's file is never mixed with another source
   for (let y = FROM; y <= to; y++) {
     const all: Record<string, string> = out[y] = {};
     for (const [c, name] of Object.entries(names)) {
@@ -44,7 +46,7 @@ export function makeFlags(s: FlagSources, names: Record<string, string>, to: num
       const r = bank(c, y), rr = diff(r, bank(c, y - 1)); if (rr !== undefined) { v.rr = round(rr, 2); v.rp = round(r!, 2); }
       const b = bond.get(`${c}${y}-12-01`), yc = diff(b, bond.get(`${c}${y - 1}-12-01`)); if (yc !== undefined) { v.yc = round(yc, 2); v.yl = round(b!, 2); }
       const m = (who: string) => change(cash.get(`${who}${y - 1}-12-01`), cash.get(`${who}${y}-12-01`));   // units for one dollar, so the older rate goes on top
-      const fx = NEW_MONEY.has(c + y) ? undefined : m(name) ?? (y >= (EURO[c] ?? 9999) ? m("Euro") : undefined); if (fx !== undefined && fx < 150) v.fx = round(fx, 1);
+      const fx = NEW_MONEY.has(c + y) ? undefined : m(name) ?? (y >= (EURO[c] ?? 9999) ? m("Euro") : undefined) ?? (s.cash && c !== "USA" ? changeTo(s.cash, c, `${y}-12`)?.v : undefined); if (fx !== undefined && fx < 150) v.fx = round(fx, 1);
       const q = [`${y}-12-31`, `${y}-09-30`].find(d => index.has(two + d) && real.has(two + d) && nominal.has(two + d));
       if (q) {
         let top = 0, when = 0;   // the peak of the eight years before, as today's figures use the peak since 2018
@@ -57,6 +59,8 @@ export function makeFlags(s: FlagSources, names: Record<string, string>, to: num
         for (let k = (y - 9) * 12 + 11; k <= y * 12 + 11; k++) { const x = plant.get(`${two}${Math.floor(k / 12)}-${String(k % 12 + 1).padStart(2, "0")}-01`); if (x !== undefined && x > top) { top = x; when = Math.floor(k / 12); } }
         Object.assign(v, { ir: round(change(f, top)!, 1), iy: round(iy, 1), ipeak: when });
       }
+      const p = index2.has(two) ? undefined : s.plants?.[c], low = p && slump(p.avg, `${y}-12`, `${y - 9}-12`);
+      if (low) Object.assign(v, { ir: round(low.ir, 1), iy: round(low.iy, 1), ipeak: low.ipeak });
       if (Object.keys(v).length) all[c] = PARTS.map(k => v[k] ?? "").join(",");
     }
   }
@@ -76,8 +80,9 @@ export function compareFlags(was: Flags | null, f: Flags): Flags {
   return f;
 }
 export async function updateFlags(to: number): Promise<string> {
+  const more = await currencies(shapes().name), made = await plants();   // the daily run has already fetched both
   const [rates, yields, money, index, real, nominal, factories] = await Promise.all([table("central-bank-policy-rates", "daily"), table("long-term-interest-rates", "interest-rates-monthly"), table("exchange-rates", "monthly"), table("house-prices-global", "real_index"), table("house-prices-global", "real_year"), table("house-prices-global", "nominal_year"), table("eu-industrial-production", "monthly")]);
-  const f = compareFlags(read<Flags | null>(FLAGS, null), makeFlags({ rates, yields, money, index, real, nominal, factories }, shapes().name, to));
+  const f = compareFlags(read<Flags | null>(FLAGS, null), makeFlags({ rates, yields, money, index, real, nominal, factories, cash: more.cash, plants: made.plants }, shapes().name, to));
   write(FLAGS, f);
   const last = Object.values(f[to]!).map(t => t.split(","));
   return `Warning flags for past years: ${FROM} to ${to}. In ${to}, checked: ${[["central bank rates", 0], ["bond yields", 2], ["currencies", 4], ["home prices", 5], ["factories", 10]].map(([t, i]) => `${t} ${last.filter(v => v[i as number] !== "").length}`).join(", ")}.\n`;
