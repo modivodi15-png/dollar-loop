@@ -204,7 +204,9 @@ test("the Fed's projection is read a year ahead, without jumps, and reaches the 
   assert.deepEqual(projected(rows, "2025-12-31"), ["2025-12-31", 4.6]); assert.deepEqual(projected(rows, "2026-01-01"), ["2026-01-01", 4.6]); assert.equal(projected(rows, "2026-07-02")[1], 4.35);
   assert.throws(() => projected(rows, "2024-02-01"));
   const m = read<Model>(MODEL, {}), day = String(m.readings![0]!.date), n = m.readings!.length, live = { past: {}, figs: {}, looked: "", hist: [], values: { dots: [day, 3.9] }, held: {}, log: [], headlines: [] } as unknown as Live;
+  Object.assign(m.readings![0]!, { dots: 4.6, d_dots: day });   // the saved projection can be a day newer than its reading, so the test sets its own
   const out = payload(m, live); assert.equal(out.readings![0]!.dots, 3.9); assert.equal(out.readings!.length, n); assert.deepEqual(check({ ...m, readings: out.readings! }), []);
+  live.values.dots = [addDays(day, -1), 3.9]; assert.equal(payload(m, live).readings![0]!.dots, 4.6);   // an older one never replaces it
 });
 test("the saved flag history is whole and matches known years", () => {
   const f = read<Flags | null>(FLAGS, null)!, row = (y: number, c: string) => Object.fromEntries((f[y]?.[c] ?? "").split(",").map((x, i) => [PARTS[i], x === "" ? NaN : +x]));
