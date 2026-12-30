@@ -336,11 +336,11 @@ def vet(got, old, held, errs):
 TEXT, URL, ID = 1200, re.compile(r"https://[A-Za-z0-9.-]+\.[a-z]{2,}(/[^\s<>\"'`\\]*)?"), re.compile(r"[\w.-]{1,80}")
 SECRET = re.compile(r"api_key=|\bgh[pousr]_\w{20}|github_pat_|\bsk-[\w-]{16}|\bAKIA[0-9A-Z]{12}|BEGIN [A-Z ]*PRIVATE KEY|[A-Za-z]:\\Users\\|/home/\w+/|[\w.+-]+@[\w-]+\.\w{2,}")
 NEED = {"evidence": ("n", "title"), "readings": ("date", "dxy", "oil", "hy", "ff", "core", "u", "cpi", "y10", "spx", "btc"), "watch": ("name", "now", "trig"), "events": ("date", "title", "kind"),
-        "countries": ("name", "factory"), "ratings": ("date", "company"), "failures": ("country", "chg"), "signs": ("name", "order"), "politics": ("name",),
+        "countries": ("name", "factory"), "ratings": ("date", "company"), "failures": ("country", "chg"), "signs": ("name", "order"), "politics": ("name",), "calendar": ("name", "country", "day"),
         **{c: ("name", "now", "lo", "hi", "w", "order", "asof") for c in ("banking", "leverage", "refi", "aidebt", "demand", "geo", "market", "credit", "auctions", "chinaexp")}}
-TEXTS = {"id", "name", "title", "note", "means", "unit", "pre", "src", "url", "asof", "date", "quarter", "verdict", "who", "company", "agency", "country", "kind", "month", "period", "what", "why", "tag"}
+TEXTS = {"id", "name", "title", "note", "means", "unit", "pre", "src", "url", "asof", "date", "quarter", "verdict", "who", "company", "agency", "country", "kind", "month", "period", "what", "why", "tag", "day", "key", "basis"}
 NUMBERS = {"now", "lo", "hi", "w", "order", "n", "dec", "trig", "lim", "dxy", "oil", "hy", "ff", "core", "u", "cpi", "y10", "spx", "btc", "gold", "inr", "nifty", "factory", "chg", "count",
-           "gdp", "fx", "eq", "hr", "hy", "hry", "rr", "rp", "yc", "yl", "ir", "iy", "fell", "minority", "protest", "down", "pol", "def"}
+           "gdp", "fx", "eq", "hr", "hy", "hry", "rr", "rp", "yc", "yl", "ir", "iy", "fell", "minority", "protest", "down", "pol", "def", "exp", "act", "prev", "proj", "hi"}
 
 
 def check(m):
@@ -367,6 +367,10 @@ def check(m):
                         bad.append(f"{at}: {k} has text that shouldn't be published")
                     if k.endswith("url") and v and not URL.fullmatch(v):
                         bad.append(f"{at}: {k} is not a https link")
+                    if k == "day" and (not DATE.fullmatch(v) or v > (dt.date.today() + dt.timedelta(days=120)).isoformat()):
+                        bad.append(f"{at}: {k} is not a date")
+                    if k == "at" and not re.fullmatch(r"20\d\d-\d\d-\d\dT\d\d:\d\d:00Z", v):
+                        bad.append(f"{at}: {k} is not a time")
                     if k in ("date", "asof") and not soon(v):
                         bad.append(f"{at}: {k} is not a past date")
                     if k in NUMBERS and k not in TEXTS:
