@@ -1,5 +1,7 @@
-public/data.json
-public/live.json
+_site/
+/live.json
 *.txt
 *.db
+*.key
+.env*
 __pycache__/

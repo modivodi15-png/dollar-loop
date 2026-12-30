@@ -1,4 +1,4 @@
-/* Dollar loop model v2: a small quarterly macro system, Q1 2027 to Q4 2030.
+/* Dollarloop v2: a small quarterly macro system, Q1 2027 to Q4 2030.
    Judgement-calibrated, not estimated. Shared by the page and by Node. */
 (function(root){
 const T=16,N=2500,K=13;
