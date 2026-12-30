@@ -2,7 +2,9 @@
     The limits are the page's own, the same as for today. Politics and share prices have no free yearly source, so past years don't have them.
     A figure that can't be measured stays blank, which the page shows as not checked. */
 import { FROM, shapes } from "./atlas.ts";
+import { banks, extraRate, type Bag as Banks } from "./banks.ts";
 import { changeTo, currencies, type Cash } from "./currencies.ts";
+import { imfRates, type ImfRates } from "./imfrates.ts";
 import { table } from "./net.ts";
 import { plants, slump, type Plants } from "./plants.ts";
 import { read, ROOT, round, write } from "./util.ts";
@@ -13,7 +15,7 @@ export const FLAGS = ROOT + "data/flags.json";
 export const PARTS = ["rr", "rp", "yc", "yl", "fx", "hr", "hry", "hy", "hpeak", "hdate", "ir", "iy", "ipeak"] as const;
 type Rows = Record<string, string>[];
 type Bag = Map<string, number>;   // place and day, then value
-export interface FlagSources { rates: Rows; yields: Rows; money: Rows; index: Rows; real: Rows; nominal: Rows; factories: Rows; cash?: Cash; plants?: Plants }
+export interface FlagSources { rates: Rows; yields: Rows; money: Rows; index: Rows; real: Rows; nominal: Rows; factories: Rows; cash?: Cash; plants?: Plants; banks?: Banks; imf?: ImfRates }
 export type Flags = Record<string, Record<string, string>>;   // year, then country, then its figures
 
 /** First year with the euro. */
@@ -33,9 +35,13 @@ export function makeFlags(s: FlagSources, names: Record<string, string>, to: num
   const rate = bag(s.rates, "country_code", "date", "rate"), bond = bag(s.yields, "iso3", "date", "long_term_rate"), cash = bag(s.money, "Country", "Date", "Exchange rate");
   const index = bag(s.index, "country_code", "date", "price"), real = bag(s.real, "country_code", "date", "price"), nominal = bag(s.nominal, "country_code", "date", "price"), plant = bag(s.factories, "country_code", "month", "manufacturing_12_month_average");
   /** The central bank's rate at the end of a year, no more than ten days old. */
+  const own = s.banks ?? {}, bis: Banks = {};   // the BIS file again, by code, for the places in src/banks.ts
+  for (const r of s.rates) if (r.rate && Number.isFinite(Number(r.rate))) (bis[r.country_code!] ??= {})[r.date!] = Number(r.rate);
+  const imf = s.imf ?? {}, other = (c: string): boolean => !!EURO[c] || !!bis[TWO[c] ?? "-"] || [1995, 2002, 2026].some(y => extraRate(c, bis, own, y));
   const bank = (c: string, y: number): number | undefined => {
-    const code = y >= (EURO[c] ?? 9999) ? "XM" : TWO[c];
-    for (let d = 31; code && d > 20; d--) { const v = rate.get(`${code}${y}-12-${d}`); if (v !== undefined) return v; }
+    if (!other(c)) return imf[c]?.[y];   // the IMF only where no other source has any figure, so both ends of a change come from one source
+    const more = EURO[c] ? undefined : extraRate(c, bis, own, y), code = more ? undefined : y >= (EURO[c] ?? 9999) ? "XM" : TWO[c];
+    for (let d = 31; d > 20; d--) { const day = `${y}-12-${d}`, v = code ? rate.get(code + day) : more?.s[day]; if (v !== undefined) return v; }
     return undefined;
   };
   const out: Flags = {}, index2 = new Set(s.factories.map(r => r.country_code));   // a country in Eurostat's file is never mixed with another source
@@ -80,9 +86,9 @@ export function compareFlags(was: Flags | null, f: Flags): Flags {
   return f;
 }
 export async function updateFlags(to: number): Promise<string> {
-  const more = await currencies(shapes().name), made = await plants();   // the daily run has already fetched both
+  const more = await currencies(shapes().name), made = await plants(), own = (await banks()).own;   // the daily run has already fetched all three
   const [rates, yields, money, index, real, nominal, factories] = await Promise.all([table("central-bank-policy-rates", "daily"), table("long-term-interest-rates", "interest-rates-monthly"), table("exchange-rates", "monthly"), table("house-prices-global", "real_index"), table("house-prices-global", "real_year"), table("house-prices-global", "nominal_year"), table("eu-industrial-production", "monthly")]);
-  const f = compareFlags(read<Flags | null>(FLAGS, null), makeFlags({ rates, yields, money, index, real, nominal, factories, cash: more.cash, plants: made.plants }, shapes().name, to));
+  const f = compareFlags(read<Flags | null>(FLAGS, null), makeFlags({ rates, yields, money, index, real, nominal, factories, cash: more.cash, plants: made.plants, banks: own, imf: imfRates() }, shapes().name, to));
   write(FLAGS, f);
   const last = Object.values(f[to]!).map(t => t.split(","));
   return `Warning flags for past years: ${FROM} to ${to}. In ${to}, checked: ${[["central bank rates", 0], ["bond yields", 2], ["currencies", 4], ["home prices", 5], ["factories", 10]].map(([t, i]) => `${t} ${last.filter(v => v[i as number] !== "").length}`).join(", ")}.\n`;

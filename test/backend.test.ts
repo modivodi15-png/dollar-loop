@@ -6,6 +6,8 @@ import { check } from "../src/check.ts";
 import { compare, grade, make, MAP, shapes, type Atlas, type Sources } from "../src/atlas.ts";
 import { compareFlags, FLAGS, makeFlags, PARTS, type Flags } from "../src/flags.ts";
 import { PLACES } from "../src/codes.ts";
+import { extraRate, parseCbc, parseNbu } from "../src/banks.ts";
+import { parseImf } from "../src/imfrates.ts";
 import { changeTo, latest, parseBis, parseTreasury } from "../src/currencies.ts";
 import { due } from "../src/due.ts";
 import { parseGrowth } from "../src/growth.ts";
@@ -239,4 +241,28 @@ test("a source is reported only after failing two days in a row", () => {
   const a = ongoing(undefined, ["geo/tpu: HTTP 404"], "2026-12-30"); assert.equal(lasting({ since: a }, "2026-12-30").length, 0);
   const b = ongoing(a, ["geo/tpu: HTTP 500", "oil: HTTP 403"], "2026-12-31"); assert.deepEqual(lasting({ since: b }, "2026-12-31"), [["geo/tpu", ["2026-12-30", "HTTP 500"]]]);
   assert.deepEqual(ongoing(b, [], "2027-01-01"), {}); assert.ok(!text([["x", ["2026-12-30", "@someone <b>|"]]]).includes("@someone"));
+});
+
+test("central bank rates: national feeds, and places on another's money take its rate from the year they joined", () => {
+  const nbu = parseNbu([{ dt: "20251230", id_api: "KEY_PolicyRate", value: 15.5 }, { dt: "20261230", id_api: "KEY_PolicyRate", value: 16.5 }, { dt: "20261230", id_api: "KEY_RateOvernightCD", value: 14.5 }, { dt: "2026", id_api: "KEY_PolicyRate", value: 1 }]);
+  assert.deepEqual(nbu, { "2025-12-30": 15.5, "2026-12-30": 16.5 });
+  const cbc = parseCbc({ data: { dataSets: [["2024M02", "2.00", "2.375", "4.25"], ["2025M12", "2.00"], ["2026M11", "2.25"], ["2026M12", "9"], ["bad", "1"]] } }, "2026-12-31");
+  assert.deepEqual(cbc, { "2024-02-29": 2, "2025-12-31": 2, "2026-11-30": 2.25, "2026-12-31": 9 });
+  assert.deepEqual(parseCbc({ data: { dataSets: [["2026M12", "9"]] } }, "2026-12-30"), {});   // a month that hasn't ended
+  const bis = { XM: { "2026-12-21": 2.5 }, US: { "2026-12-21": 4.125 }, HK: { "2026-12-17": 4.5 } }, own = { UKR: nbu };
+  assert.equal(extraRate("SLV", bis, own, 2026)?.src, "f"); assert.equal(extraRate("SLV", bis, own, 2001), undefined);   // dollar from 2001, its first full year 2002
+  assert.equal(extraRate("MNE", bis, own, 2026)?.src, "e"); assert.equal(extraRate("HKG", bis, own, 2026)?.src, "b"); assert.equal(extraRate("UKR", bis, own, 2026)?.s, nbu);
+  assert.equal(extraRate("TWN", bis, own, 2026), undefined); assert.equal(extraRate("FRA", bis, own, 2026), undefined);
+  const rate = (country_code: string, date: string, v: string) => ({ country_code, date, rate: v });
+  const f = makeFlags({ rates: [rate("US", "2021-12-31", "0.125"), rate("US", "2022-12-30", "4.375"), rate("XM", "2022-12-30", "2.5")], yields: [], money: [], index: [], real: [], nominal: [], factories: [], banks: { UKR: { "2021-12-31": 9, "2022-12-31": 25 } } },
+    { PAN: "Panama", UKR: "Ukraine", AND: "Andorra" }, 2022);
+  const rr = (c: string) => (f[2022]?.[c] ?? "").split(",")[0];
+  assert.equal(rr("PAN"), "4.25"); assert.equal(rr("UKR"), "16"); assert.equal(rr("AND"), "");   // Andorra: no euro rate a year earlier
+});
+test("past IMF rates: December only, and used only where no other source has any figure", () => {
+  const imf = parseImf({ series: { docs: [{ dimensions: { REF_AREA: "GH" }, period: ["2021-11", "2021-12", "2022-12"], value: [9, 14.5, 27] }, { dimensions: { REF_AREA: "SG" }, period: ["2022-12"], value: [3] }, { dimensions: { REF_AREA: "US" }, period: ["2021-12", "2022-12"], value: [0, 9] }] } });
+  assert.deepEqual(imf.GHA, { 2021: 14.5, 2022: 27 }); assert.equal(imf.SGP, undefined);
+  const rate = (country_code: string, date: string, v: string) => ({ country_code, date, rate: v });
+  const f = makeFlags({ rates: [rate("US", "2021-12-31", "0.125"), rate("US", "2022-12-30", "4.375")], yields: [], money: [], index: [], real: [], nominal: [], factories: [], imf }, { GHA: "Ghana", USA: "United States" }, 2022);
+  assert.equal(f[2022]!.GHA!.split(",")[0], "12.5"); assert.equal(f[2022]!.USA!.split(",")[0], "4.25");   // the US keeps the BIS figure, not the IMF's
 });
