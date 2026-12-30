@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      again:
+        description: Run the daily part again now, even if it has been done today
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: pages
@@ -29,8 +34,9 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - name: Update the saved data, if it hasn't been done today
-        run: node src/daily.ts --if-due
+        run: if [ "$AGAIN" = "true" ]; then node src/daily.ts; else node src/daily.ts --if-due; fi
         env:
+          AGAIN: ${{ inputs.again }}
           FRED_KEY: ${{ secrets.FRED_KEY }}
       - name: Save it in the project
         id: save
