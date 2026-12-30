@@ -1,33 +1,34 @@
 """Runs on GitHub every hour: gets headlines and figures, checks everything, and builds the website in _site."""
-import datetime as dt, hashlib, json, os, re, shutil, sys, time, urllib.error, urllib.request
+import datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request
 from pathlib import Path
 import feed
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC, OUT = ROOT / "public", ROOT / "_site"
 feed.MODEL, feed.LIVE = ROOT / "data" / "model.json", ROOT / "live.json"
+ALERTS = ROOT / "alerts.json"
 KEY = os.environ.get("FRED_KEY", "").strip()
 feed.fred_key = lambda: KEY if re.fullmatch(r"[0-9a-z]{32}", KEY) else ""
-CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; img-src 'self' data:; "
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; manifest-src 'self'; img-src 'self' data:; "
        "base-uri 'none'; form-action 'none'")
 
 
-def carry_on():
-    """Fetch the last run's figures from the site. If it exists but can't be read, stop: the site then stays as it was."""
-    owner, name = os.environ["GITHUB_REPOSITORY"].split("/")
-    url = f"https://{owner}.github.io/{name}/live.json?{int(time.time())}"
+def carry_on(name, path):
+    """Fetch a file of the last run from the site. If it exists but can't be read, stop: the site then stays as it was."""
+    owner, repo = os.environ["GITHUB_REPOSITORY"].split("/")
+    url = f"https://{owner}.github.io/{repo}/{name}?{int(time.time())}"
     for n in range(4):
         try:
             with urllib.request.urlopen(url, timeout=25) as r:
-                feed.LIVE.write_bytes(r.read(3_000_000))
+                path.write_bytes(r.read(3_000_000))
                 return
         except urllib.error.HTTPError as e:
             if e.code == 404:
-                return print("First run: no earlier figures.")
+                return print("First run: no earlier", name)
         except OSError:
             pass
         time.sleep(5 * (n + 1))
-    sys.exit("The last run's figures couldn't be read. The site stays as it was.")
+    sys.exit(f"{name} of the last run couldn't be read. The site stays as it was.")
 
 
 def stop_if_bad(m, what):
@@ -41,6 +42,8 @@ def build(m):
     shutil.copytree(PUBLIC, OUT)
     feed.write(OUT / "data.json", m)
     shutil.copy(feed.LIVE, OUT / "live.json")
+    subprocess.run(["node", str(PUBLIC / "changes.js"), str(OUT / "data.json"), str(ALERTS)], check=True, timeout=300)   # lists what changed since the last run
+    shutil.copy(ALERTS, OUT / "alerts.json")
     page = (OUT / "index.html").read_text(encoding="utf-8")
     if re.search(r"<script(?![^>]*\ssrc=)", page) or re.search(r"\son\w+\s*=\s*[\"']", page):
         sys.exit("index.html has a script inside the page, which the security policy blocks.")
@@ -57,7 +60,8 @@ def build(m):
 if __name__ == "__main__":
     stop_if_bad(feed.read(feed.MODEL, {}), "data/model.json")
     if os.environ.get("GITHUB_REPOSITORY"):
-        carry_on()
+        carry_on("live.json", feed.LIVE)
+        carry_on("alerts.json", ALERTS)
     feed.pull()
     m = feed.payload()
     stop_if_bad(m, "The updated data")
