@@ -85,11 +85,30 @@ def yoy(series):
     return last, round((rows[last] / rows[f"{int(y) - 1}-{rest}"] - 1) * 100, 1)
 
 
+PAIRS = {"EUR": .576, "JPY": .136, "GBP": .119, "CAD": .091, "SEK": .042, "CHF": .036}   # the Dollar Index's published weights
+
+
+def dollar_index(r):
+    v = 50.14348112
+    for k, w in PAIRS.items():
+        v *= float(r[k]) ** w
+    return v
+
+
 def fx():
     x = json.loads(get("https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,JPY,GBP,CAD,SEK,CHF,INR"))
     r = x["rates"]
-    dxy = 50.14348112 * r["EUR"] ** .576 * r["JPY"] ** .136 * r["GBP"] ** .119 * r["CAD"] ** .091 * r["SEK"] ** .042 * r["CHF"] ** .036
-    return {"dxy": (x["date"], round(dxy, 2)), "usdjpy": (x["date"], round(r["JPY"], 1)), "usdinr": (x["date"], round(r["INR"], 2))}
+    return {"dxy": (x["date"], round(dollar_index(r), 2)), "usdjpy": (x["date"], round(r["JPY"], 1)), "usdinr": (x["date"], round(r["INR"], 2))}
+
+
+def dollar_history():
+    """The Dollar Index at each month end since December 2023, worked out from exchange rates."""
+    days = json.loads(get("https://api.frankfurter.dev/v1/2023-12-20..?base=USD&symbols=" + ",".join(PAIRS)))["rates"]
+    ends = {d[:7]: [d, round(dollar_index(r), 1)] for d, r in sorted(days.items()) if all(k in r for k in PAIRS)}
+    out = [x for x in ends.values() if soon(x[0]) and 60 <= x[1] <= 180]
+    if len(out) < 24:
+        raise ValueError("history too short")
+    return out
 
 
 # Copies on GitHub for when FRED refuses this computer. They run a few days behind, and only newer figures are used.
@@ -231,7 +250,8 @@ def saved_state():
     log = [e for e in x.get("log", []) if isinstance(e, dict) and soon(e.get("date")) and isinstance(e.get("title"), str) and ID.fullmatch(str(e.get("id", ""))) and
            isinstance(e.get("moves"), list) and e["moves"] and all(isinstance(q, dict) and q.get("p") in rows and number(q.get("from")) and number(q.get("to")) for q in e["moves"])]
     heads = [h for h in x.get("headlines", []) if isinstance(h, dict) and h.get("src") in FEEDS and isinstance(h.get("title"), str) and h.get("at") and good_link(h["src"], str(h.get("url")))]
-    return {"values": pairs(x.get("values")), "held": pairs(x.get("held")), "log": log, "headlines": heads}
+    hist = [h for h in x.get("hist", []) if isinstance(h, list) and len(h) == 2 and soon(h[0]) and number(h[1]) and 60 <= h[1] <= 180]
+    return {"hist": hist, "values": pairs(x.get("values")), "held": pairs(x.get("held")), "log": log, "headlines": heads}
 
 
 def pull():
@@ -292,7 +312,12 @@ def pull():
     vet(got, old, held, errs)
     note_changes(old, got, log)
     old.update({k: list(v) for k, v in got.items()})
-    write(LIVE, {"checked": dt.datetime.now().isoformat(timespec="minutes"), "values": old, "held": held, "errors": errs, "log": log[-400:], "headlines": headlines(errs, was["headlines"])})
+    try:
+        hist = dollar_history()
+    except Exception as e:
+        hist = was["hist"]
+        errs.append(f"dollar history: {type(e).__name__}")
+    write(LIVE, {"hist": hist, "checked": dt.datetime.now().isoformat(timespec="minutes"), "values": old, "held": held, "errors": errs, "log": log[-400:], "headlines": headlines(errs, was["headlines"])})
     print(time.strftime("%H:%M"), "Data checked.", (why or "FRED refused, so other public sources were used where they exist. ") if fred_down.is_set() else "", "Problems: " + "; ".join(errs) if errs else "All sources answered.")
 
 
@@ -507,5 +532,6 @@ def payload():
             r["asof"], r["now"] = live[k]
     known = {(e["date"], x["p"]) for e in m.get("events", []) for x in e.get("moves", [])}
     m["events"] = m.get("events", []) + [e for e in saved.get("log", []) if (e["date"], e["moves"][0]["p"]) not in known]
-    m["headlines"] = saved.get("headlines", [])
+    m["dxyhist"] = [{"id": d, "v": v} for d, v in saved["hist"]]
+    m["headlines"] = saved["headlines"]
     return m
