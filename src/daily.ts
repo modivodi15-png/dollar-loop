@@ -8,6 +8,7 @@ import { report } from "./overdue.ts";
 import { carryOn } from "./site.ts";
 import { LIVE, MODEL, read, ROOT, stamp, str, why, write } from "./util.ts";
 import { updateWorld, workforce } from "./world.ts";
+import { gapReport, updateAtlas } from "./atlas.ts";
 import type { Model } from "./types.ts";
 
 const STATE = ROOT + "data/daily.json", FROM_HOUR = 1;   // 01:00 UTC is 06:30 in India, after US markets have closed
@@ -33,10 +34,12 @@ async function part(name: string, make: () => Promise<Model[string]>): Promise<v
 await part("calendar", () => updateCalendar(m.calendar!, live.figs, live.looked, errs));
 await part("politics", () => updateWorld(m.politics!, errs));
 await part("signs", async () => { const s = structuredClone(m.signs!); await workforce(s); return s; });
+let gaps = "";
+try { gaps = gapReport(await updateAtlas()); } catch (e) { errs.push(`map figures kept as they were: ${e instanceof Error ? e.message.slice(0, 80).replace(/https?:\S+/g, "") : "error"}`); }
 
 stopIfBad(m, "The updated data");
 write(MODEL, m, 1);
 write(STATE, { at: stamp(now), problems: errs }, 1);
 const news = m.events!.length - was.events!.length, text = `Saved. Latest reading ${str(m.readings[0]!.date)}, ${news} new events, ${m.calendar!.length} calendar rows, ${m.politics!.length} countries.${errs.length ? "\nProblems: " + errs.join("; ") : ""}`;
-console.log(text);
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n\n${report(m)}`);
+console.log(text + "\n" + gaps);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n\n${report(m)}\n${gaps}`);

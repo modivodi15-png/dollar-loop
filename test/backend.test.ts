@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { claimsDays, fillResults, fixed, merge, parseBea, parseBls, parseNowcast, periodStart, prune, type Schedule } from "../src/calendar.ts";
 import { apply } from "../src/add.ts";
 import { check } from "../src/check.ts";
+import { compare, grade, make, MAP, shapes, type Atlas, type Sources } from "../src/atlas.ts";
 import { due } from "../src/due.ts";
 import { goodLink, parseFeed } from "../src/headlines.ts";
 import { noteChanges, payload, vet } from "../src/live.ts";
@@ -117,4 +118,29 @@ test("a figure is due only when a new one can be out and nobody has just looked"
   const m = model(), r = m.credit!.find(x => x.id === "private")!; r.asof = "2026-11-30";
   const has = (day: string, looked = {}) => due(m, looked, day).parts.some(x => x.id === "credit/private");
   assert.equal(has("2026-12-20"), false); assert.equal(has("2027-01-15"), true); assert.equal(has("2027-01-15", { "credit/private": "2027-01-13" }), false); assert.equal(has("2027-01-22", { "credit/private": "2027-01-13" }), true);
+});
+
+test("map grades follow the rule on the page", () => {
+  assert.equal(grade([null, null, null, null, null]), "."); assert.equal(grade([null, null, null, null, 6]), "3"); assert.equal(grade([2, 3, 50, -2, 0]), "0"); assert.equal(grade([0, 9.9, 99, -9, .24]), "0");
+  assert.equal(grade([-.1, 3, 50, -2, 0]), "1"); assert.equal(grade([-2, 20, null, null, null]), "3"); assert.equal(grade([-1, 10, 100, -5, 0]), "2"); assert.equal(grade([1, 1, 120, -5, null]), "1");
+});
+test("map gaps are filled only from a source that matches, are marked, and are never guessed", () => {
+  const w = (iso3: string, year: number, g: string, p: string, d: string, b: string) => ({ iso3, year: String(year), weo_vintage: "2026-10", gdp_growth: g, inflation: p, gov_debt: d, gov_balance: b });
+  const weo = [2001, 2002, 2003, 2004].flatMap(y => [w("AAA", y, "1", "2", "50", "-1"), w("BBB", y, "1", "2", "50", "-1")]).concat([w("AAA", 2005, "1", "", "", "-1"), w("BBB", 2005, "1", "", "", "-1"), w("COG", 1996, "1", "1", "0", "1")]);
+  const cpi = (c: string, v: string) => [2001, 2002, 2003, 2004, 2005].map(y => ({ "Country Code": c, Year: String(y), Inflation: v }));
+  const s: Sources = { weo, prices: [...cpi("AAA", "2.3"), ...cpi("BBB", "30")], debt: [], oecd: [], gdp: [{ "Country Code": "AAA", Year: "2005", Value: "1000000000" }],
+    defaults: [{ country_code: "AAA", year: "2005", debt_in_default_usd_million: "20", some_amounts_unknown: "false" }, { country_code: "AAA", year: "2006", debt_in_default_usd_million: "", some_amounts_unknown: "true" }] };
+  const a = make(s, ["AAA", "BBB", "COG"]), at = (c: string, y: number) => [a.vals[c]!.split(";")[y - 1995], a.by[c]!.split(";")[y - 1995]];
+  assert.deepEqual(at("AAA", 2005), ["1,2.3,50,-1,2", "iwcid"]);   // a match fills prices, debt is carried forward
+  assert.deepEqual(at("BBB", 2005), ["1,2,50,-1,", "iccin"]);      // a source that disagrees is not used
+  assert.equal(at("AAA", 2006)[1]![4], "u"); assert.equal(at("AAA", 2008)[0], ",,,,"); assert.equal(at("COG", 1996)[0], "1,1,,1,");
+});
+test("the saved map is whole, and a damaged update is refused", () => {
+  const a = read<Atlas | null>(MAP, null)!, names = Object.keys(shapes().name), copy = () => structuredClone(a);
+  assert.equal(Object.keys(a.lv).length, names.length); assert.equal(a.share.length, a.to - a.from + 1);
+  for (const c of names) { assert.equal(a.lv[c]!.length, a.to - a.from + 1); assert.equal(a.by[c]!.split(";").length, a.lv[c]!.length); a.vals[c]!.split(";").forEach((t, i) => { const v = t.split(",").map(x => x === "" ? null : +x); assert.equal(v.length, 5); assert.equal(grade(v), a.lv[c]![i]); }); }
+  assert.deepEqual(compare(a, copy()).lost, a.lost);
+  const one = copy(), t = one.vals.FRA!.split(";"); t[0] = "," + t[0]!.split(",").slice(1).join(","); one.vals.FRA = t.join(";"); assert.ok(compare(a, one).lost.includes("FRA 1995 growth"));
+  const gone = copy(); for (const c of names.slice(0, 20)) gone.vals[c] = gone.vals[c]!.replace(/[^,;]+/g, ""); assert.throws(() => compare(a, gone));
+  const old = copy(); old.now--; assert.throws(() => compare(a, old));
 });
