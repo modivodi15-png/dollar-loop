@@ -14,7 +14,7 @@ import { noteChanges, payload, vet } from "../src/live.ts";
 import { allowed, csv } from "../src/net.ts";
 import { addDays, ago, MODEL, monthEnd, read, ROOT, today, zoned } from "../src/util.ts";
 import { choose, parseTaiwan, parseUnido, slump, yearly } from "../src/plants.ts";
-import { cashShare, parseTpu, quarters, renewalGap } from "../src/slow.ts";
+import { cashShare, parseTpu, projected, quarters, renewalGap } from "../src/slow.ts";
 import { lasting, ongoing, text } from "../src/tell.ts";
 import { tidy } from "../src/world.ts";
 import { sheets } from "../src/xlsx.ts";
@@ -195,6 +195,13 @@ test("the UN growth table is read by country number", () => {
   const all = parseGrowth([[{ A: "Title" }, top, ...PLACES.map(p => row(String(+p.un))), row("4", "Exports")]]);
   assert.equal(all.length, 398); assert.deepEqual(all[1], { iso3: "ABW", year: "2024", growth: "-2" });
   assert.deepEqual(PLACES.map(p => p.id).sort(), Object.keys(shapes().name).sort());
+});
+test("the Fed's projection is read a year ahead, without jumps, and reaches the forecasts", () => {
+  const rows: [string, number][] = [["2025-01-01", 4.1], ["2026-01-01", 4.6], ["2027-01-01", 4.1]];
+  assert.deepEqual(projected(rows, "2025-12-31"), ["2025-12-31", 4.6]); assert.deepEqual(projected(rows, "2026-01-01"), ["2026-01-01", 4.6]); assert.equal(projected(rows, "2026-07-02")[1], 4.35);
+  assert.throws(() => projected(rows, "2024-02-01"));
+  const m = read<Model>(MODEL, {}), day = String(m.readings![0]!.date), n = m.readings!.length, live = { past: {}, figs: {}, looked: "", hist: [], values: { dots: [day, 3.9] }, held: {}, log: [], headlines: [] } as unknown as Live;
+  const out = payload(m, live); assert.equal(out.readings![0]!.dots, 3.9); assert.equal(out.readings!.length, n); assert.deepEqual(check({ ...m, readings: out.readings! }), []);
 });
 test("the saved flag history is whole and matches known years", () => {
   const f = read<Flags | null>(FLAGS, null)!, row = (y: number, c: string) => Object.fromEntries((f[y]?.[c] ?? "").split(",").map((x, i) => [PARTS[i], x === "" ? NaN : +x]));

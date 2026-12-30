@@ -1,7 +1,7 @@
 /** Index parts whose sources change daily at most. Only the daily run asks for them, to go easy on the sources. Each value keeps its own date. */
 import { getBytes, getJson, table } from "./net.ts";
-import { FIGURES, holdings } from "./sources.ts";
-import { addDays, need, round, soon } from "./util.ts";
+import { FIGURES, fred, holdings } from "./sources.ts";
+import { addDays, need, round, soon, today } from "./util.ts";
 import { excelDay, sheets } from "./xlsx.ts";
 import type { Dated } from "./types.ts";
 
@@ -84,10 +84,20 @@ async function bigTech(): Promise<Dated> {
   return within(cashShare(rows), 10, 500);
 }
 
+// ---------- the Fed's own projection of its rate: the median of its officials, published four times a year for the end of each year
+/** The rate they expect a year from a day. Between two year-ends it moves in a straight line, so it never jumps on a date without news. */
+export function projected(rows: Dated[], day: string): Dated {
+  const end = Object.fromEntries(rows.map(([d, v]) => [d.slice(0, 4), v])), y = +day.slice(0, 4), a = end[y], b = end[y + 1];
+  if (a === undefined || b === undefined) throw new Error("no projection for a year ahead");
+  const start = Date.UTC(y, 0, 1);
+  return within([day, round(a + (b - a) * (Date.parse(day) - start) / (Date.UTC(y, 11, 31) - start), 2)], 0, 20);
+}
+
 export const SLOW: Record<string, () => Promise<Dated>> = {
   "geo/tpu": async () => parseTpu(sheets(await getBytes("https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx"))),
   "refi/tgap": treasuryGap,
   "aidebt/cash": bigTech,
+  dots: async () => projected(await fred("FEDTARMD", 800), today()),
 };
 /** Whether an index part updates by itself. */
 export const byItself = (k: string): boolean => Object.hasOwn(FIGURES, k) || Object.hasOwn(SLOW, k);
