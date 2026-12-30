@@ -8,6 +8,7 @@ import { compareFlags, FLAGS, makeFlags, PARTS, type Flags } from "../src/flags.
 import { PLACES } from "../src/codes.ts";
 import { extraRate, parseCbc, parseNbu } from "../src/banks.ts";
 import { parseImf } from "../src/imfrates.ts";
+import { parseOecd, parseSpp } from "../src/homes.ts";
 import { changeTo, latest, parseBis, parseTreasury } from "../src/currencies.ts";
 import { due } from "../src/due.ts";
 import { parseGrowth } from "../src/growth.ts";
@@ -265,4 +266,14 @@ test("past IMF rates: December only, and used only where no other source has any
   const rate = (country_code: string, date: string, v: string) => ({ country_code, date, rate: v });
   const f = makeFlags({ rates: [rate("US", "2021-12-31", "0.125"), rate("US", "2022-12-30", "4.375")], yields: [], money: [], index: [], real: [], nominal: [], factories: [], imf }, { GHA: "Ghana", USA: "United States" }, 2022);
   assert.equal(f[2022]!.GHA!.split(",")[0], "12.5"); assert.equal(f[2022]!.USA!.split(",")[0], "4.25");   // the US keeps the BIS figure, not the IMF's
+});
+
+test("house price layers: BIS yearly change after and before inflation, and price to income against the long-run average", () => {
+  const spp = "FREQ,REF_AREA,VALUE,UNIT_MEASURE,2025-Q4,2026-Q1,2026-Q2,2026-Q3\nQ,CA,R,771,1,2,-3,-5.94\nQ,CA,N,771,1,2,-1,-3.04\nQ,CA,R,628,100,99,98,97\nQ,XM,R,771,1,1,1,1\nQ,JP,R,771,1,,,\nQ,DE,R,771,1,2,3,\n";
+  assert.deepEqual(parseSpp(spp, "2027-12-31"), { CAN: { q: "2026-Q3", ry: -5.9, ny: -3 }, DEU: { q: "2026-Q2", ry: 3 } });   // Japan's last figure is too old; the euro area isn't a country
+  const row = (id: string, m: string, q: string, v: number | string) => `X,${id},Q,${m},IX,${q},${v}`;
+  const long = Array.from({ length: 60 }, (_, i) => row("POL", "HPI_YDH", `${2011 + Math.floor(i / 4)}-Q${i % 4 + 1}`, i === 59 ? 160 : 100)).join("\n");
+  const oecd = ["DATAFLOW,REF_AREA,FREQ,MEASURE,UNIT_MEASURE,TIME_PERIOD,OBS_VALUE", row("CAN", "HPI_YDH_AVG", "2026-Q2", 137.71), row("CAN", "HPI_YDH", "2026-Q2", 120), row("ISL", "HPI_YDH_AVG", "2019-Q4", 115), row("EA", "HPI_YDH_AVG", "2026-Q2", 109),
+    long, row("HUN", "HPI_YDH", "2026-Q2", 120)].join("\n");
+  assert.deepEqual(parseOecd(oecd, "2026-12-31"), { CAN: { q: "2026-Q2", v: 137.7, src: "o", since: "2026" }, POL: { q: "2025-Q4", v: 158.4, src: "c", since: "2011" } });   // too old, not a country, and too short a history are left out
 });
