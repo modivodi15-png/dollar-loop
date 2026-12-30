@@ -33,6 +33,8 @@ const newestDay = (s: Series): string => need(Object.keys(s).sort().at(-1), "row
 
 /** Change on a year earlier, %. */
 async function yoy(s: string): Promise<Dated> { const r = await series(s, 800), d = newestDay(r); return [d, round((r[d]! / need(r[ago(d, 12)]) - 1) * 100, 1)]; }
+/** The same for every month that has a year before it. */
+export const yearly = (r: Series): Series => Object.fromEntries(Object.entries(r).filter(([d]) => r[ago(d, 12)]).map(([d, v]) => [d, round((v / r[ago(d, 12)]! - 1) * 100, 1)]));
 async function bls(s: string): Promise<Dated> {
   const rows = (await getJson(`https://api.bls.gov/publicAPI/v1/timeseries/data/${s}`)).Results.series[0].data as { year: string; period: string; value: string }[];
   const v: Series = {};
@@ -59,9 +61,9 @@ export async function dollarHistory(): Promise<Dated[]> {
   return out;
 }
 export async function pastCurrencies(): Promise<Record<string, Series>> {
-  const days = (await getJson(`${FX}${addDays(today(), -75)}..?base=USD&symbols=${SIX},INR`)).rates as Record<string, Series>, dxy: Series = {}, inr: Series = {};
-  for (const [d, r] of Object.entries(days)) { if (whole(r)) dxy[d] = round(dollarIndex(r), 2); if (r.INR) inr[d] = r.INR; }
-  return { dxy, inr };
+  const days = (await getJson(`${FX}${addDays(today(), -75)}..?base=USD&symbols=${SIX},INR`)).rates as Record<string, Series>, dxy: Series = {}, inr: Series = {}, usdjpy: Series = {};
+  for (const [d, r] of Object.entries(days)) { if (whole(r)) dxy[d] = round(dollarIndex(r), 2); if (r.INR) inr[d] = r.INR; if (r.JPY) usdjpy[d] = round(r.JPY, 1); }
+  return { dxy, inr, usdjpy };
 }
 
 // ---------- other market sources
@@ -198,6 +200,9 @@ export const PAST: Record<string, () => Promise<Series>> = {
   y10: async () => Object.fromEntries((await table("us-treasury-yield-curve", "us-treasury-yield-curve")).slice(-60).filter(r => r["10yr"]).map(r => [r.date!, asNumber(r["10yr"])])),
   btc: () => closes("BTC-USD"), gold: () => closes("PAXG-USD"),
   hy: () => series("BAMLH0A0HYM2", 75), spx: () => series("SP500", 75), oil: () => series("DCOILBRENTEU", 75),
+  // for the signals under Closest to alarm
+  claims: async () => Object.fromEntries((await fred("ICSA", 75)).map(([d, v]) => [d, round(v / 1000)])), u: () => series("UNRATE", 200),
+  core: async () => yearly(await series("CPILFENS", 600)), services: async () => yearly(await series("CUUR0000SASLE", 600)),
   crude: () => weeks("crude_oil_commercial"), distillate: () => weeks("diesel_and_heating_oil"),
 };
 

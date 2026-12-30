@@ -16,7 +16,7 @@ const goodFigs = (x: unknown): Record<string, Fig> => Object.fromEntries(dict(x)
   const f = Object.hasOwn(FIGS, k) ? FIGS[k] : undefined;
   return f && Array.isArray(v) && v.length === 3 && soon(v[0]) && number(v[1]) && number(v[2]) && v[1] >= f[1] && v[1] <= f[2];
 }));
-const goodPast = (x: unknown): Record<string, Series> => Object.fromEntries(dict(x).filter(([k]) => [...MARKET, "crude", "distillate"].includes(k)).map(([k, r]) => [k, Object.fromEntries(dict(r).filter(([d, v]) => soon(d) && number(v) && v > 0))]));
+const goodPast = (x: unknown): Record<string, Series> => Object.fromEntries(dict(x).filter(([k]) => [...MARKET, "crude", "distillate", "usdjpy", "claims", "u", "core", "services"].includes(k)).map(([k, r]) => [k, Object.fromEntries(dict(r).filter(([d, v]) => soon(d) && number(v) && v > 0))]));
 const goodMoves = (x: unknown, rows: Record<string, Row>): x is Move[] => Array.isArray(x) && x.length > 0 && x.every(q => q && (q.p === "ff" || Object.hasOwn(rows, q.p)) && number(q.from) && number(q.to));
 export function savedState(model = loadModel()): Live {
   const x = read<any>(LIVE, {}) ?? {}, rows = partRows(model), dated = (o: unknown) => Object.fromEntries(dict(o).filter(([k, v]) => /^[\w/]{1,40}$/.test(k) && goodDated(v)));
@@ -121,6 +121,17 @@ function before(rows: Series, day: string): Dated | null {
   const near = Object.keys(rows).filter(d => d >= addDays(day, -7) && d <= day).sort().at(-1);
   return near ? [near, rows[near]!] : null;
 }
+/** Gives each signal under Closest to alarm its value a month earlier. One without a match of its own kind gets none. */
+function monthAgo(m: Model, live: Live): void {
+  const block: Record<string, string> = { dxy: "dxy", brent: "oil", hy: "hy", usdinr: "inr" }, own: Record<string, string> = { usdjpy: "usdjpy", claims: "claims", unemp: "u", core: "core", services: "services" };
+  for (const w of m.watch ?? []) {
+    delete w.was; delete w.wasday;   // saved by an earlier run
+    const id = str(w.id), b = m.blocks?.find(b => b.id === block[id]), v = live.values[own[id] ?? ""];
+    const rows = live.past[own[id] ?? ""] ?? {}, hit = b ? [str(b.from), b.was as number] as Dated : !v || v[1] !== w.now ? null
+      : id === "claims" ? before(rows, addDays(v[0], -28)) : before(rows, ago(v[0])) ?? before(rows, ago(v[0], 2));   // claims: four weeks, as in the US figures. A month can be missing: then the one before
+    if (hit) [w.wasday, w.was] = hit;
+  }
+}
 /** The value a month before the one shown, and the latest US releases. */
 function blocks(m: Model, last: Row, live: Live): Row[] {
   const cur = m.readings![0]!, day = str(cur.date), old = goodPast(read(ROOT + "data/history.json", {})), out: Record<string, unknown>[] = [];
@@ -171,6 +182,7 @@ export function payload(model = loadModel(), live = savedState(model)): Model {
   m.events.push(...live.log.filter(e => !known.has(e.id) && !known.has(`${e.date} ${e.moves[0]!.p}`)) as unknown as Row[]);
   if (m.calendar) fillResults(m.calendar, live.figs, live.looked);
   m.blocks = base ? blocks(m, base, live) : [];
+  monthAgo(m, live);
   m.dxyhist = live.hist.map(([id, x]) => ({ id, v: x }));
   m.headlines = live.headlines as unknown as Row[];
   return m;
