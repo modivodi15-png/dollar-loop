@@ -7,6 +7,7 @@ import { carryOn } from "./site.ts";
 import { FRED_NOTICE, fredKey } from "./sources.ts";
 import { ALERTS, LIVE, MODEL, read, ROOT, stamp, write } from "./util.ts";
 import { MAP, shapes, type Atlas } from "./atlas.ts";
+import { FLAGS, PARTS, type Flags } from "./flags.ts";
 import type { Model } from "./types.ts";
 
 const PUBLIC = ROOT + "public/", OUT = ROOT + "_site/";
@@ -35,7 +36,7 @@ function build(m: Model): void {
   if (fredKey()) page = page.replace("</main>", () => `<p style="font-size:12px;opacity:.75;margin:16px 4px">${FRED_NOTICE}</p></main>`);
   writeFileSync(OUT + "index.html", page);
   // the map: fixed shapes, with the figures the daily run saved
-  const { gaps: _, lost: __, ...figures } = read<Atlas | null>(MAP, null) ?? stop("data/map.json is missing or damaged."), world = `window.WORLD=${JSON.stringify({ ...shapes(), ...figures })};\n`;
+  const { gaps: _, lost: __, ...figures } = read<Atlas | null>(MAP, null) ?? stop("data/map.json is missing or damaged."), world = `window.WORLD=${JSON.stringify({ ...shapes(), ...figures, parts: PARTS, hist: read<Flags | null>(FLAGS, null) ?? stop("data/flags.json is missing or damaged.") })};\n`;
   writeFileSync(OUT + "world.js", world);
   writeFileSync(OUT + "app.js", readFileSync(OUT + "app.js", "utf8").replaceAll('"world.js"', `"world.js?v=${createHash("sha256").update(world).digest("hex").slice(0, 10)}"`));
 }
