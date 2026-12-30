@@ -4,6 +4,7 @@ import { claimsDays, fillResults, fixed, merge, parseBea, parseBls, parseNowcast
 import { apply } from "../src/add.ts";
 import { check } from "../src/check.ts";
 import { compare, grade, make, MAP, shapes, type Atlas, type Sources } from "../src/atlas.ts";
+import { compareFlags, FLAGS, makeFlags, PARTS, type Flags } from "../src/flags.ts";
 import { due } from "../src/due.ts";
 import { goodLink, parseFeed } from "../src/headlines.ts";
 import { noteChanges, payload, vet } from "../src/live.ts";
@@ -143,4 +144,21 @@ test("the saved map is whole, and a damaged update is refused", () => {
   const one = copy(), t = one.vals.FRA!.split(";"); t[0] = "," + t[0]!.split(",").slice(1).join(","); one.vals.FRA = t.join(";"); assert.ok(compare(a, one).lost.includes("FRA 1995 growth"));
   const gone = copy(); for (const c of names.slice(0, 20)) gone.vals[c] = gone.vals[c]!.replace(/[^,;]+/g, ""); assert.throws(() => compare(a, gone));
   const old = copy(); old.now--; assert.throws(() => compare(a, old));
+});
+
+test("past warning flags: December to December, with the euro from each country's own start", () => {
+  const rate = (country_code: string, date: string, v: string) => ({ country_code, date, rate: v }), cash = (Country: string, y: number, v: string) => ({ Country, Date: y + "-12-01", "Exchange rate": v });
+  const home = (v: [string, string][]) => v.map(([date, price]) => ({ country_code: "GR", date, price }));
+  const f = makeFlags({ rates: [rate("GR", "2000-12-29", "4.75"), rate("XM", "2000-12-31", "4.75"), rate("XM", "2001-12-31", "3.25"), rate("GR", "1999-12-31", "9.75"), rate("GB", "2000-06-01", "6")], yields: [], factories: [],
+    money: [cash("Greece", 1999, "300"), cash("Greece", 2000, "375"), cash("Euro", 2000, "1.10"), cash("Euro", 2001, "1.12"), cash("Venezuela", 2017, "10"), cash("Venezuela", 2018, "350")],
+    index: home([["1991-12-31", "500"], ["1998-12-31", "200"], ["2000-12-31", "150"]]), real: home([["2000-12-31", "-4"]]), nominal: home([["2000-12-31", "-1"]]) }, { GRC: "Greece", GBR: "United Kingdom", VEN: "Venezuela" }, 2018);
+  const row = (y: number, c = "GRC") => Object.fromEntries((f[y]?.[c] ?? "").split(",").map((x, i) => [PARTS[i], x]));
+  assert.equal(row(2000).rr, "-5"); assert.equal(row(2001).rr, "-1.5"); assert.equal(row(2000).fx, "-20"); assert.equal(row(2001).fx, "-1.8");
+  assert.equal(row(2000).hr, "-25"); assert.equal(row(2000).hpeak, "1998");   // a peak nine years back doesn't count
+  assert.equal(f[2000]!.GBR, undefined); assert.equal(f[2018]!.VEN, undefined);
+});
+test("the saved flag history is whole and matches known years", () => {
+  const f = read<Flags | null>(FLAGS, null)!, row = (y: number, c: string) => Object.fromEntries((f[y]?.[c] ?? "").split(",").map((x, i) => [PARTS[i], x === "" ? NaN : +x]));
+  compareFlags(f, f); assert.throws(() => compareFlags(f, Object.fromEntries(Object.entries(f).map(([y, r]) => [y, Object.fromEntries(Object.entries(r).slice(0, 26))]))));
+  assert.ok(row(2008, "USA").hy! <= -5); assert.ok(row(2022, "GBR").rr! >= 3); assert.ok(row(2022, "JPN").fx! <= -10); assert.ok(row(1997, "KOR").fx! < -40); assert.ok(row(2011, "ITA").yc! >= .75); assert.ok(row(2009, "DEU").ir! < -10);
 });

@@ -8,7 +8,8 @@ import { report } from "./overdue.ts";
 import { carryOn } from "./site.ts";
 import { LIVE, MODEL, read, ROOT, stamp, str, why, write } from "./util.ts";
 import { updateWorld, workforce } from "./world.ts";
-import { gapReport, updateAtlas } from "./atlas.ts";
+import { gapReport, MAP, updateAtlas, type Atlas } from "./atlas.ts";
+import { updateFlags } from "./flags.ts";
 import type { Model } from "./types.ts";
 
 const STATE = ROOT + "data/daily.json", FROM_HOUR = 1;   // 01:00 UTC is 06:30 in India, after US markets have closed
@@ -36,6 +37,7 @@ await part("politics", () => updateWorld(m.politics!, errs));
 await part("signs", async () => { const s = structuredClone(m.signs!); await workforce(s); return s; });
 let gaps = "";
 try { gaps = gapReport(await updateAtlas()); } catch (e) { errs.push(`map figures kept as they were: ${e instanceof Error ? e.message.slice(0, 80).replace(/https?:\S+/g, "") : "error"}`); }
+try { gaps += "\n" + await updateFlags((read<Atlas | null>(MAP, null)?.now ?? 2026) - 1); } catch (e) { errs.push(`flag history kept as it was: ${e instanceof Error ? e.message.slice(0, 80).replace(/https?:\S+/g, "") : "error"}`); }
 
 stopIfBad(m, "The updated data");
 write(MODEL, m, 1);
