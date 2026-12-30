@@ -581,16 +581,16 @@
  ],
  "readings": [
   {
-   "btc": 47982.14,
+   "btc": 47982,
    "core": 2.9,
    "cpi": 3.7,
    "date": "2026-12-29",
    "dxy": 106.5,
    "ff": 4.125,
-   "gold": 3542,
+   "gold": 3523,
    "hy": 3.52,
    "inr": 93.58,
-   "nifty": 25275,
+   "nifty": 25274.85,
    "note": "The 10-year yield is the reported close. Dollar index, gold and bitcoin are late-session figures. High-yield spread is for 28 December. CPI, core CPI and unemployment are for November.",
    "oil": 89.37,
    "spx": 7393.4,
@@ -607,7 +607,7 @@
    "d_oil": "2026-12-29",
    "d_hy": "2026-12-29",
    "d_y10": "2026-12-29",
-   "d_gold": "2026-12-29",
+   "d_gold": "2026-12-30",
    "d_nifty": "2026-12-29",
    "id": "2026-12-29"
   }
