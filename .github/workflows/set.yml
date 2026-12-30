@@ -1,0 +1,40 @@
+name: Set a figure
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "Index part, such as credit/private"
+        required: true
+      value:
+        description: "New figure, such as 5.6"
+        required: true
+      day:
+        description: "Date it belongs to, such as 2026-12-31. Empty means today"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  set:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check and set it
+        run: node src/set.ts && node src/overdue.ts >> "$GITHUB_STEP_SUMMARY"
+        env:   # passed as settings, never as part of the command
+          PART: ${{ inputs.part }}
+          VALUE: ${{ inputs.value }}
+          DAY: ${{ inputs.day }}
+      - name: Save it in the project. The site shows it within half an hour
+        run: |
+          git -c user.name="Dollarloop" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "Set a figure by hand" -- data
+          git push -q origin HEAD:main

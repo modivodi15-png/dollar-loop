@@ -1,7 +1,7 @@
 name: Update site
 on:
   schedule:
-    - cron: "11,41 * * * *"   # twice an hour, because GitHub sometimes skips a run
+    - cron: "11,41 * * * *"   # twice an hour. Cloudflare's timer also starts it, because GitHub sometimes skips a run
   push:
     branches: [main]
   workflow_dispatch:
@@ -10,26 +10,61 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  # Once a day, on the first run after 01:00 UTC: saves the figures, the calendar and the crisis map in data/
+  daily:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      # Each action is fixed to one exact version, so a changed tag can't slip in new code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Update the saved data, if it hasn't been done today
+        run: node src/daily.ts --if-due
+        env:
+          FRED_KEY: ${{ secrets.FRED_KEY }}
+      - name: Save it in the project
+        run: |
+          if git diff --quiet -- data; then exit 0; fi
+          git -c user.name="Dollarloop" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "Daily data" -- data
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c http.https://github.com/.extraheader="$auth" pull -q --rebase origin main
+          git -c http.https://github.com/.extraheader="$auth" push -q origin HEAD:main
+        env:
+          TOKEN: ${{ github.token }}
   build:
+    needs: daily
+    if: ${{ !cancelled() }}   # a problem in the daily part never stops the site
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
     steps:
-      # Each action is fixed to one exact version, so a changed tag can't slip in new code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
       - name: Fetch, check and build
-        run: python3 tools/update.py
+        run: node src/update.ts
         env:
-          TZ: Asia/Kolkata
           FRED_KEY: ${{ secrets.FRED_KEY }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

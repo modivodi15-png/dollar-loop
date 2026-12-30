@@ -1,0 +1,128 @@
+/** The crisis map's measured signs: rates, bond yields, currencies, home prices and factories. Political signs aren't measured here; they only run out. */
+import { table } from "./net.ts";
+import { addDays, ago, iso, need, number, round, soon, str, why } from "./util.ts";
+import type { Row, Series } from "./types.ts";
+
+const SRC = "https://github.com/datasets/";
+/** Two-letter code: three-letter code and name. The countries already on the map, and the largest economies. */
+export const LANDS: Record<string, [string, string]> = Object.fromEntries(("AL ALB Albania|AT AUT Austria|AU AUS Australia|BA BIH Bosnia and Herzegovina|BE BEL Belgium|BG BGR Bulgaria|BR BRA Brazil|CA CAN Canada|CH CHE Switzerland|CL CHL Chile|CN CHN China|CO COL Colombia|" +
+  "CY CYP Cyprus|CZ CZE Czechia|DE DEU Germany|DK DNK Denmark|EE EST Estonia|ES ESP Spain|FI FIN Finland|FR FRA France|GB GBR United Kingdom|GR GRC Greece|HR HRV Croatia|HU HUN Hungary|ID IDN Indonesia|IE IRL Ireland|IL ISR Israel|IN IND India|IS ISL Iceland|IT ITA Italy|" +
+  "JP JPN Japan|KR KOR South Korea|LT LTU Lithuania|LU LUX Luxembourg|LV LVA Latvia|MA MAR Morocco|MK MKD Macedonia|MT MLT Malta|MX MEX Mexico|MY MYS Malaysia|NL NLD Netherlands|NO NOR Norway|NZ NZL New Zealand|PE PER Peru|PH PHL Philippines|PL POL Poland|PT PRT Portugal|" +
+  "RO ROU Romania|RS SRB Serbia|SA SAU Saudi Arabia|SE SWE Sweden|SG SGP Singapore|SI SVN Slovenia|SK SVK Slovakia|TH THA Thailand|TR TUR Türkiye|US USA United States|ZA ZAF South Africa").split("|").map(x => { const [a, b, ...n] = x.split(" "); return [a!, [b!, n.join(" ")]]; }));
+const EURO = "AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" ");
+const MONEY: Record<string, string> = { Australia: "AU", Brazil: "BR", Canada: "CA", China: "CN", Denmark: "DK", India: "IN", Japan: "JP", Malaysia: "MY", Mexico: "MX", "New Zealand": "NZ", Norway: "NO", Singapore: "SG", "South Africa": "ZA", "South Korea": "KR", Sweden: "SE", Switzerland: "CH", Thailand: "TH", "United Kingdom": "GB" };
+
+type Bag = Record<string, Series>;   // place, then day, then value
+const bag = (rows: Record<string, string>[], place: string, day: string, value: string): Bag => {
+  const out: Bag = {};
+  for (const r of rows) if (r[value] && Number.isFinite(Number(r[value]))) (out[r[place]!] ??= {})[r[day]!] = Number(r[value]);
+  return out;
+};
+const days = (s: Series): string[] => Object.keys(s).sort();
+const lastDay = (s: Series): string => need(days(s).at(-1));
+/** The last value on or before a day, not older than the slack. */
+const at = (s: Series, day: string, slack = 10): number => s[need(days(s).filter(d => d <= day && d >= addDays(day, -slack)).at(-1))]!;
+
+const clear = (r: Row, keys: string): void => { for (const k of keys.split(" ")) delete r[k]; };
+type Find = (code: string) => Row | undefined;
+
+/** Change in the policy rate over 12 months. */
+export async function rates(find: Find): Promise<void> {
+  const all = bag(await table("central-bank-policy-rates", "daily"), "country_code", "date", "rate");
+  for (const c of Object.keys(LANDS)) {
+    const s = EURO.includes(c) ? all.XM : all[c], r = find(c);
+    if (!s || !r) continue;
+    const d = lastDay(s);
+    if (d < addDays(iso(Date.now()), -100) || d < str(r.rdate)) continue;   // the file lags for some countries: keep the newer figure
+    try { r.rr = round(s[d]! - at(s, ago(d, 12)), 3); } catch { continue; }
+    r.rp = s[d]!; r.rdate = d; r.rurl = SRC + "central-bank-policy-rates";
+  }
+}
+/** Change in the 10-year government bond yield over 12 months. */
+export async function yields(find: Find): Promise<void> {
+  const all = bag(await table("long-term-interest-rates", "interest-rates-monthly"), "iso3", "date", "long_term_rate");
+  for (const [c, [id]] of Object.entries(LANDS)) {
+    const s = all[id], r = find(c);
+    if (!s || !r) continue;
+    const d = lastDay(s), y = s[ago(d, 12)];
+    if (d < ago(iso(Date.now()), 5) || y === undefined || d.slice(0, 7) < str(r.ydate)) continue;
+    r.yc = round(s[d]! - y, 2); r.yl = round(s[d]!, 2); r.ydate = d.slice(0, 7); r.yurl = SRC + "long-term-interest-rates";
+  }
+}
+/** Change in a currency's value against the dollar over 12 months. */
+export async function money(find: Find): Promise<void> {
+  const all = bag(await table("exchange-rates", "daily"), "Country", "Date", "Exchange rate");
+  const each: [string, Series | undefined][] = [...Object.entries(MONEY).map(([n, c]): [string, Series | undefined] => [c, all[n]]), ...EURO.map((c): [string, Series | undefined] => [c, all.Euro])];
+  for (const [c, s] of each) {
+    const r = find(c);
+    if (!s || !r) continue;
+    const d = lastDay(s);
+    if (d < addDays(iso(Date.now()), -45) || d < str(r.mdate) && number(r.fx)) continue;
+    let v: number; try { v = round((at(s, ago(d, 12)) / s[d]! - 1) * 100, 1); } catch { continue; }
+    if (v <= -8) { r.fx = v; r.mdate = d; r.murl = SRC + "exchange-rates"; }
+    else if (number(r.fx)) { delete r.fx; if (!number(r.eq)) clear(r, "mdate murl"); }
+  }
+}
+/** Home prices, after and before inflation. */
+export async function homes(find: Find): Promise<void> {
+  const [index, real, nominal] = await Promise.all(["real_index", "real_year", "nominal_year"].map(async n => bag(await table("house-prices-global", n), "country_code", "date", "price"))) as [Bag, Bag, Bag];
+  for (const c of Object.keys(LANDS)) {
+    const s = index[c], r = find(c);
+    if (!s || !r) continue;
+    const d = lastDay(s), hry = real[c]?.[d], hy = nominal[c]?.[d];
+    if (d <= str(r.hdate) || hry === undefined || hy === undefined) continue;
+    const top = days(s).filter(x => x >= "2018").reduce((a, b) => s[b]! > s[a]! ? b : a);
+    Object.assign(r, { hr: round((s[d]! / s[top]! - 1) * 100, 1), hry: round(hry, 1), hy: round(hy, 1), hpeak: top.slice(0, 4), hdate: d, hurl: SRC + "house-prices-global" });
+    clear(r, "hnom hcity");
+  }
+}
+/** Factory output in Europe: a 12-month average against its peak. */
+export async function factories(find: Find): Promise<void> {
+  const all = bag(await table("eu-industrial-production", "monthly"), "country_code", "month", "manufacturing_12_month_average");
+  for (const c of Object.keys(LANDS)) {
+    const s = all[c], r = find(c);
+    if (!s || !r) continue;
+    const d = lastDay(s), y = s[ago(d, 12)], end = addDays(ago(d, -1), -1);
+    if (y === undefined || end < str(r.idate) || d < ago(iso(Date.now()), 8)) continue;
+    const top = days(s).filter(x => x >= "2017-12").reduce((a, b) => s[b]! > s[a]! ? b : a);
+    Object.assign(r, { ir: round((s[d]! / s[top]! - 1) * 100, 1), iy: round((s[d]! / y - 1) * 100, 1), ipeak: top.slice(0, 4), idate: end, iurl: SRC + "eu-industrial-production" });
+  }
+}
+
+const ALWAYS_HOMES = ["AUS", "CAN", "GBR", "USA", "ARG"], v = (x: unknown, or: number): number => number(x) ? x : or;
+/** Keeps figures only where they say something, and lets signs that nobody has checked lately run out. */
+export function tidy(r: Row, now = iso(Date.now())): void {
+  const asof = str(r.asof), older = (n: number) => asof < ago(now, n);
+  if (older(3)) for (const k of ["protest", "violence"]) if (r[k] === 1) { if (k === "protest") r[k] = 0; else delete r[k]; }
+  if (older(18) && r.fell === 1) r.fell = 0;
+  if (older(6)) { if ("fell" in r) r.pol = 0; clear(r, "def dnote durl"); }   // pol 0: politics hasn't been checked lately
+  if (number(r.fx) && str(r.mdate) < ago(now, 6)) delete r.fx;
+  if (number(r.eq) && str(r.mdate) < ago(now, 6)) delete r.eq;
+  if (!number(r.fx) && !number(r.eq)) clear(r, "mdate murl");
+  if (v(r.rr, 0) < .75 && v(r.yc, 0) < .75 && r.def !== 1 && v(r.fx, 0) > -10) clear(r, "rr rp rdate rurl yc yl ydate yurl");
+  if (v(r.hr, 0) > -10 && v(r.hy, 0) > -5 && !ALWAYS_HOMES.includes(str(r.id))) clear(r, "hr hry hy hpeak hdate hurl hnom hcity");
+  if (v(r.ir, 0) > -7) clear(r, "ir iy ipeak idate iurl");
+}
+
+export async function updateWorld(rows: Row[], errs: string[]): Promise<Row[]> {
+  const list = rows.map(r => ({ ...r })), fresh = new Map<string, Row>();
+  const find: Find = c => {
+    const [id, name] = LANDS[c]!;
+    let r = list.find(x => x.id === id) ?? fresh.get(id);
+    if (!r) { r = { id, name, asof: iso(Date.now()), pol: 0 }; fresh.set(id, r); }
+    return r;
+  };
+  for (const [name, f] of Object.entries({ rates, yields, money, homes, factories })) try { await f(find); } catch (e) { errs.push(`map, ${name}: ${why(e)}`); }
+  for (const r of [...list, ...fresh.values()]) tidy(r);
+  return [...list, ...[...fresh.values()].filter(r => Object.keys(r).length > 4)].sort((a, b) => str(a.id).localeCompare(str(b.id)));
+}
+
+/** Change on a year in the share of US adults in the workforce, for the reverse test. */
+export async function workforce(signs: Row[]): Promise<void> {
+  const rows = (await table("us-labor-force-participation", "participation-rate")).filter(r => r.age_group === "16 and over" && r.sex === "All" && r.participation_rate), s = Object.fromEntries(rows.map(r => [r.month!, Number(r.participation_rate)]));
+  const d = lastDay(s), y = need(s[ago(d, 12)]), r = need(signs.find(x => x.id === "part")), end = addDays(ago(d, -1), -1);
+  if (!soon(end) || end <= str(r.asof)) return;
+  const now = round(s[d]! - y, 1);
+  r.now = now; r.asof = end;
+  r.note = `${now < 0 ? "Down" : now > 0 ? "Up" : "Unchanged"} from ${y.toFixed(1)}% to ${s[d]!.toFixed(1)}% in a year. Falls of 0.7 points or more have mostly come after recessions.`;
+}
