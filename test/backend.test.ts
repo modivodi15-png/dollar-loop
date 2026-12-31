@@ -11,6 +11,7 @@ import { parseImf } from "../src/imfrates.ts";
 import { parseOecd, parseSpp } from "../src/homes.ts";
 import { changeTo, latest, parseBis, parseTreasury } from "../src/currencies.ts";
 import { debtSigns } from "../src/debt.ts";
+import { billYield, monthly, recessionSigns } from "../src/recession.ts";
 import { due } from "../src/due.ts";
 import { parseGrowth } from "../src/growth.ts";
 import { goodLink, parseFeed } from "../src/headlines.ts";
@@ -336,4 +337,20 @@ test("debt signs: latest shared quarter against three years before, and never an
   assert.ok(kept.every(r => r.now === 7));
   assert.throws(() => debtSigns(blank(), [["2023-04-01", 150], ["2026-04-01", 14]], rate(3, 5), [["2023-04-01", 100], ["2026-04-01", 110]]));
   assert.throws(() => debtSigns(blank(), [["2026-04-01", 140]], rate(3, 5), [["2026-04-01", 110]]));
+});
+
+test("recession signs: whole months only, both halves of the pair, and never an older figure", () => {
+  const months = (n: number, f: (i: number) => number): [string, number][] => Array.from({ length: n }, (_, i) => [new Date(Date.UTC(2025, 5 + i, 1)).toISOString().slice(0, 10), f(i)]);
+  const blank = (asof = "2026-01-01"): Row[] => ["flip", "pair", "permits", "filings"].map(id => ({ id, asof, now: 9 })), at = (s: Row[]): unknown[] => s.map(r => r.now);
+  assert.equal(billYield(4.12).toFixed(4), "4.2212");
+  assert.deepEqual(monthly([["2026-10-31", 4], ["2026-11-07", 1], ["2026-11-28", 3], ["2026-12-05", 9]]), [["2026-10-01", 4], ["2026-11-01", 2]]);
+  assert.deepEqual(monthly([["2026-12-19", 4], ["2026-12-26", 6]]), [["2026-12-01", 5]]);
+  const ten = months(18, () => 4), low = months(18, () => 3), calm = months(18, () => -.1), scared = months(18, () => .1), flat = months(18, () => 200000), fall = months(18, i => i > 14 ? 80 : 100), rise = months(18, i => i > 14 ? 220000 : 200000);
+  const a = blank(); recessionSigns(a, ten, low, fall, rise, calm);
+  assert.deepEqual(at(a), [-0.94, 0, -20, 10]); assert.ok(a.every(r => r.asof === "2026-11-30"));
+  const once = (k: number): [string, number][] => months(18, i => i === k ? 5 : 3), b = blank(), c = blank();
+  recessionSigns(b, ten, once(6), fall, flat, scared); assert.deepEqual(at(b), [-0.94, 2, -20, 0]);
+  recessionSigns(c, ten, once(5), fall, flat, scared); assert.equal(c[1]!.now, 1);
+  const kept = blank("2026-12-31"); recessionSigns(kept, ten, low, fall, rise, calm); assert.deepEqual(at(kept), [9, 9, 9, 9]);
+  assert.throws(() => recessionSigns(blank(), ten, low, fall.filter(r => r[0] !== "2026-10-01"), rise, calm));
 });
