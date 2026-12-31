@@ -26,6 +26,8 @@ Economists' forecasts, and release dates outside the US other than central bank 
 
 Rating changes, written news events, evidence and the political signs on the map are judgements, so nothing updates them automatically. Political signs run out when nobody has checked them for some months. Countries without them show as "Politics not checked". The map's "Deadly conflict" flag is measured: `src/violence.ts` adds up the Uppsala Conflict Data Program's monthly files in `data/violence.json`. They are provisional.
 
+The "Bust came anyway" figures on the Reverse test page are worked out by hand and saved as `hit` in `data/model.json`. A bust is a Federal Reserve bond spread (`gz_spread`) of 3 points or more within the next 24 months. Months run from January 2000 to November 2024, leaving out those already in a bust. Core inflation, the Fed funds rate and Baa yields come from FRED, and China's export volumes and world factory output from the CPB World Trade Monitor. `basis` is the small text beside a figure, for a stand-in or a sign that isn't tested. The table of the same signs since the 1800s is fixed text in `public/index.html`: a year counts if a crisis on the page's wider US list starts in either of the next two years.
+
 ## Working on it
 
 `npm ci`, then `npm run types`, `npm test` and `npm run update`. A pull request runs the same checks, plus a trial run against the real sources.
