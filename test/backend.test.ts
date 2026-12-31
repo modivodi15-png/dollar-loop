@@ -4,7 +4,7 @@ import { claimsDays, fillResults, fixed, merge, parseBea, parseBls, parseNowcast
 import { apply } from "../src/add.ts";
 import { check } from "../src/check.ts";
 import { compare, grade, make, MAP, shapes, type Atlas, type Sources } from "../src/atlas.ts";
-import { compareFlags, FLAGS, makeFlags, PARTS, type Flags } from "../src/flags.ts";
+import { compareFlags, FLAGS, keepLast, makeFlags, PARTS, type Flags } from "../src/flags.ts";
 import { PLACES } from "../src/codes.ts";
 import { extraRate, parseCbc, parseNbu } from "../src/banks.ts";
 import { parseImf } from "../src/imfrates.ts";
@@ -214,6 +214,20 @@ test("the saved flag history is whole and matches known years", () => {
   const f = read<Flags | null>(FLAGS, null)!, row = (y: number, c: string) => Object.fromEntries((f[y]?.[c] ?? "").split(",").map((x, i) => [PARTS[i], x === "" ? NaN : +x]));
   compareFlags(f, f); assert.throws(() => compareFlags(f, Object.fromEntries(Object.entries(f).map(([y, r]) => [y, Object.fromEntries(Object.entries(r).slice(0, 26))]))));
   assert.ok(row(2008, "USA").hy! <= -5); assert.ok(row(2022, "GBR").rr! >= 3); assert.ok(row(2022, "JPN").fx! <= -10); assert.ok(row(1997, "KOR").fx! < -40); assert.ok(row(2011, "ITA").yc! >= .75); assert.ok(row(2009, "DEU").ir! < -10);
+});
+
+test("a source that fails keeps its last figures and leaves the rest free to change", () => {
+  const row = (x: Partial<Record<typeof PARTS[number], number>>) => PARTS.map(p => x[p] ?? "").join(",");
+  const was: Flags = { 2024: { IND: row({ rr: 1, ir: -8, iy: -2, ipeak: 2018 }), DEU: row({ ir: -9, iy: -3, ipeak: 2017 }), PER: row({ ir: -5, iy: 1, ipeak: 2019 }) }, 2025: { IND: row({ rr: 2, ir: -7, iy: 1, ipeak: 2018 }) } };
+  const now: Flags = { 2024: { IND: row({ rr: 1.5 }), DEU: row({ ir: -10, iy: -4, ipeak: 2017 }) }, 2025: { IND: row({ rr: 2.5, ir: -1, iy: 9, ipeak: 2020 }), DEU: row({ ir: -11, iy: -1, ipeak: 2017 }) } };
+  assert.deepEqual(keepLast(was, now, {}), now); assert.deepEqual(keepLast(null, now, { factories: "all" }), now);
+  const some = keepLast(was, now, { factories: "some" });
+  assert.equal(some[2024]!.IND, row({ rr: 1.5, ir: -8, iy: -2, ipeak: 2018 })); assert.equal(some[2025]!.IND, row({ rr: 2.5, ir: -7, iy: 1, ipeak: 2018 }));   // all its years from the saved source, never a mix
+  assert.equal(some[2024]!.PER, was[2024]!.PER); assert.equal(some[2025]!.DEU, now[2025]!.DEU);
+  const all = keepLast(was, now, { factories: "all" });
+  assert.equal(all[2024]!.DEU, was[2024]!.DEU); assert.equal(all[2025]!.DEU, undefined); assert.equal(all[2024]!.IND, some[2024]!.IND);
+  const f = read<Flags | null>(FLAGS, null)!, bare = Object.fromEntries(Object.entries(f).map(([y, r]) => [y, Object.fromEntries(Object.entries(r).map(([c, t]) => [c, t.split(",").map((x, i) => i > 9 ? "" : x).join(",")]))]));
+  assert.throws(() => compareFlags(f, bare), /too many figures lost/); assert.deepEqual(compareFlags(f, keepLast(f, bare, { factories: "some" })), f);
 });
 
 test("a spreadsheet is read without a package", () => {

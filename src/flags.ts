@@ -7,7 +7,7 @@ import { changeTo, currencies, type Cash } from "./currencies.ts";
 import { imfRates, type ImfRates } from "./imfrates.ts";
 import { table } from "./net.ts";
 import { plants, slump, type Plants } from "./plants.ts";
-import { read, ROOT, round, write } from "./util.ts";
+import { read, ROOT, round, why, write } from "./util.ts";
 import { LANDS } from "./world.ts";
 
 export const FLAGS = ROOT + "data/flags.json";
@@ -85,10 +85,38 @@ export function compareFlags(was: Flags | null, f: Flags): Flags {
   if (was && (years.length < Object.keys(was).length || filled(f) < filled(was) * .98)) throw new Error("too many figures lost");
   return f;
 }
-export async function updateFlags(to: number): Promise<string> {
-  const more = await currencies(shapes().name), made = await plants(), own = (await banks()).own;   // the daily run has already fetched all three
-  const [rates, yields, money, index, real, nominal, factories] = await Promise.all([table("central-bank-policy-rates", "daily"), table("long-term-interest-rates", "interest-rates-monthly"), table("exchange-rates", "monthly"), table("house-prices-global", "real_index"), table("house-prices-global", "real_year"), table("house-prices-global", "nominal_year"), table("eu-industrial-production", "monthly")]);
-  const f = compareFlags(read<Flags | null>(FLAGS, null), makeFlags({ rates, yields, money, index, real, nominal, factories, cash: more.cash, plants: made.plants, banks: own, imf: imfRates() }, shapes().name, to));
+/** The figures that come from the same sources, by their place in a row. */
+export const GROUPS = { rates: [0, 1], yields: [2, 3], currencies: [4], homes: [5, 6, 7, 8, 9], factories: [10, 11, 12] } as const;
+export type Group = keyof typeof GROUPS;
+/** Puts back the saved figures of a source that failed, so the rest can still be updated. "all": the group's main file failed, so every country keeps its saved figures.
+    "some": a smaller source failed, so only countries that now have fewer figures do. A country keeps all its years or none, so its years never mix two sources. */
+export function keepLast(was: Flags | null, f: Flags, down: Partial<Record<Group, "all" | "some">>): Flags {
+  if (!was) return f;
+  const out: Flags = structuredClone(f), cells = (x: Flags, y: string, c: string): string[] => x[y]?.[c]?.split(",") ?? PARTS.map(() => "");
+  const places = new Set([was, f].flatMap(x => Object.values(x).flatMap(y => Object.keys(y))));
+  for (const [g, how] of Object.entries(down) as [Group, "all" | "some"][]) for (const c of places) {
+    const n = (x: Flags): number => Object.keys(x).reduce((k, y) => k + GROUPS[g].filter(i => cells(x, y, c)[i]).length, 0);
+    if (how === "some" && n(f) >= n(was)) continue;
+    for (const y of Object.keys(out)) {
+      const row = cells(out, y, c), old = cells(was, y, c);
+      for (const i of GROUPS[g]) row[i] = old[i] ?? "";
+      if (row.some(Boolean)) out[y]![c] = row.join(","); else delete out[y]![c];
+    }
+  }
+  return out;
+}
+export async function updateFlags(to: number, errs: string[]): Promise<string> {
+  const more = await currencies(shapes().name), made = await plants(), bank = await banks();   // the daily run has already fetched all three, and listed their problems
+  const down: Partial<Record<Group, "all" | "some">> = {};
+  if (bank.problems.length) down.rates = "some";
+  if (more.problems.length) down.currencies = "some";
+  if (made.problems.length) down.factories = "some";
+  const file = async (g: Group, repo: string, name: string): Promise<Rows> => {
+    try { const rows = await table(repo, name); if (!rows.length) throw new Error("empty file"); return rows; }
+    catch (e) { if (down[g] !== "all") errs.push(`flag history, ${g}: ${why(e)}, kept the last figures`); down[g] = "all"; return []; }
+  };
+  const [rates, yields, money, index, real, nominal, factories] = await Promise.all([file("rates", "central-bank-policy-rates", "daily"), file("yields", "long-term-interest-rates", "interest-rates-monthly"), file("currencies", "exchange-rates", "monthly"), file("homes", "house-prices-global", "real_index"), file("homes", "house-prices-global", "real_year"), file("homes", "house-prices-global", "nominal_year"), file("factories", "eu-industrial-production", "monthly")]);
+  const was = read<Flags | null>(FLAGS, null), f = compareFlags(was, keepLast(was, makeFlags({ rates, yields, money, index, real, nominal, factories, cash: more.cash, plants: made.plants, banks: bank.own, imf: imfRates() }, shapes().name, to), down));
   write(FLAGS, f);
   const last = Object.values(f[to]!).map(t => t.split(","));
   return `Warning flags for past years: ${FROM} to ${to}. In ${to}, checked: ${[["central bank rates", 0], ["bond yields", 2], ["currencies", 4], ["home prices", 5], ["factories", 10]].map(([t, i]) => `${t} ${last.filter(v => v[i as number] !== "").length}`).join(", ")}.\n`;
