@@ -13,6 +13,7 @@ import { CHECKED, updateWorld, workforce, type Checked } from "./world.ts";
 import { gapReport, MAP, shapes, updateAtlas, type Atlas } from "./atlas.ts";
 import { updateDebt } from "./debt.ts";
 import { updateRecession } from "./recession.ts";
+import { updateCurve } from "./curve.ts";
 import { updateFlags } from "./flags.ts";
 import { homesNote, updateHomes } from "./homes.ts";
 import { updateViolence, violenceNote } from "./violence.ts";
@@ -54,6 +55,7 @@ try { gaps += "\n" + await updateFlags((read<Atlas | null>(MAP, null)?.now ?? 20
 
 try { gaps += "\n" + homesNote(await updateHomes(errs)); } catch (e) { errs.push(`house price layers kept as they were: ${why(e)}`); }
 try { gaps += "\n" + violenceNote(await updateViolence(errs)); } catch (e) { errs.push(`conflict deaths kept as they were: ${why(e)}`); }
+try { await updateCurve(); } catch (e) { errs.push(`yield curve kept as it was: ${why(e)}`); }
 
 stopIfBad(m, "The updated data");
 write(MODEL, m, 1);
