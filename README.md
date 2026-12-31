@@ -28,6 +28,8 @@ Rating changes, written news events, evidence and the political signs on the map
 
 The "Bust came anyway" figures on the Reverse test page are worked out by hand and saved as `hit` in `data/model.json`. A bust is a Federal Reserve bond spread (`gz_spread`) of 3 points or more within the next 24 months. Months run from January 2000 to November 2024, leaving out those already in a bust. Core inflation, the Fed funds rate and Baa yields come from FRED, and China's export volumes and world factory output from the CPB World Trade Monitor. `basis` is the small text beside a figure, for a stand-in or a sign that isn't tested. The table of the same signs since the 1800s is fixed text in `public/index.html`: a year counts if a crisis on the page's wider US list starts in either of the next two years.
 
+Each sign has a `group`: `debt` (is debt building up), `credit` (today's credit risk) or `now` (how things look now). For `debt`, `hit` and `miss` are how often a crisis started within two years when the sign was true and when it wasn't, in the Macrohistory Database's 18 countries from 1870 to 2018. `src/debt.ts` updates the US figures from FRED each day. The 5% limit for private credit defaults is a judgement.
+
 ## Working on it
 
 `npm ci`, then `npm run types`, `npm test` and `npm run update`. A pull request runs the same checks, plus a trial run against the real sources.

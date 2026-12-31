@@ -4311,6 +4311,7 @@
   {
    "basis": "Can't be tested: only one AI boom",
    "dec": 0,
+   "group": "credit",
    "lim": 100,
    "name": "Big tech pays for AI from its own cash",
    "note": "",
@@ -4324,6 +4325,7 @@
   },
   {
    "dec": 0,
+   "group": "now",
    "hit": 35,
    "lim": 220,
    "name": "Jobless claims under 220,000 a week",
@@ -4338,6 +4340,7 @@
   },
   {
    "dec": 1,
+   "group": "now",
    "hit": 51,
    "lim": 2.5,
    "name": "Core inflation at 2.5% or less",
@@ -4353,6 +4356,7 @@
   {
    "asof": "2026-10-31",
    "dec": 0,
+   "group": "now",
    "hit": 42,
    "lim": 0,
    "name": "China's export volumes growing",
@@ -4368,6 +4372,7 @@
   {
    "basis": "Stand-in: world factory output up on a year",
    "dec": 1,
+   "group": "now",
    "hit": 41,
    "lim": 50,
    "name": "World factory survey above 50",
@@ -4382,6 +4387,7 @@
   },
   {
    "dec": 2,
+   "group": "now",
    "hit": 41,
    "lim": 4,
    "name": "Fed funds rate below 4%",
@@ -4396,6 +4402,7 @@
   },
   {
    "dec": 2,
+   "group": "now",
    "hit": 39,
    "lim": 0,
    "name": "Financial Stress Index below zero",
@@ -4411,6 +4418,7 @@
   {
    "basis": "Stand-in: medium-grade bond yields against their last five years",
    "dec": 1,
+   "group": "credit",
    "hit": 50,
    "lim": 1,
    "name": "Renewing risky bonds costs under 1 point more",
@@ -4426,6 +4434,7 @@
   {
    "basis": "Not tested: older figures aren't free",
    "dec": 2,
+   "group": "credit",
    "lim": 4,
    "name": "High-yield spread below 4 points",
    "note": "4 points is 400 basis points.",
@@ -4439,6 +4448,7 @@
   },
   {
    "dec": 2,
+   "group": "credit",
    "hit": 31,
    "lim": 2,
    "name": "US bank loan lateness under 2%",
@@ -4454,6 +4464,7 @@
   {
    "asof": "2026-11-30",
    "dec": 1,
+   "group": "now",
    "hit": 42,
    "lim": -0.3,
    "name": "Share of adults in the workforce holding up",
@@ -4468,6 +4479,7 @@
   },
   {
    "dec": 0,
+   "group": "credit",
    "hit": 44,
    "lim": 0,
    "name": "Banks not tightening business loans",
@@ -4479,6 +4491,88 @@
    "unit": "% net",
    "url": "https://github.com/datasets/us-bank-lending-standards",
    "id": "slo"
+  },
+  {
+   "asof": "2026-06-30",
+   "dec": 1,
+   "group": "debt",
+   "hit": 4,
+   "lim": 0,
+   "miss": 9,
+   "name": "Private debt not outgrowing the economy",
+   "note": "Down from 151.6% to 142.5% of the economy in three years. It misses some lending by private credit funds.",
+   "now": -9.1,
+   "op": "<=",
+   "order": 13,
+   "src": "Bank for International Settlements, from FRED",
+   "unit": " pts",
+   "url": "https://fred.stlouisfed.org/series/QUSPAM770A",
+   "id": "credit"
+  },
+  {
+   "dec": 1,
+   "group": "debt",
+   "hit": 6,
+   "lim": 0,
+   "miss": 13,
+   "name": "Fed rate below the 10-year yield",
+   "note": "The Fed rate minus the 10-year yield.",
+   "op": "<",
+   "order": 14,
+   "ref": "curve",
+   "src": "Federal Reserve",
+   "unit": " pts",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "id": "curve"
+  },
+  {
+   "asof": "2026-06-30",
+   "dec": 1,
+   "group": "debt",
+   "hit": 4,
+   "lim": 0,
+   "miss": 10,
+   "name": "Interest bill no higher than three years ago",
+   "note": "Up from about 5.4% to 6.3% of the economy in three years. A rough bill: all private debt at the 10-year rate.",
+   "now": 0.9,
+   "op": "<=",
+   "order": 15,
+   "src": "Bank for International Settlements, from FRED",
+   "unit": " pts",
+   "url": "https://fred.stlouisfed.org/series/QUSPAM770A",
+   "id": "burden"
+  },
+  {
+   "asof": "2026-06-30",
+   "dec": 0,
+   "group": "debt",
+   "hit": 4,
+   "lim": 2,
+   "miss": 9,
+   "name": "Debt and home prices not both rising",
+   "note": "In three years, debt against the economy fell 9.1 points and home prices after inflation fell 1.3%.",
+   "now": 0,
+   "op": "<",
+   "order": 16,
+   "src": "Bank for International Settlements, from FRED",
+   "unit": " of 2",
+   "url": "https://fred.stlouisfed.org/series/QUSR628BIS",
+   "id": "boom"
+  },
+  {
+   "basis": "Not tested: no long record",
+   "dec": 1,
+   "group": "credit",
+   "lim": 5,
+   "name": "Private credit defaults under 5%",
+   "note": "The record was 6.3% in August and September.",
+   "op": "<",
+   "order": 17,
+   "ref": "credit/private",
+   "src": "Fitch",
+   "unit": "%",
+   "url": "",
+   "id": "private"
   }
  ],
  "chinaexp": [
