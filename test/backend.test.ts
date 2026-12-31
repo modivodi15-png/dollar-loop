@@ -371,3 +371,9 @@ test("yield curve: unbroken months, whole days, and never a shorter or older his
   assert.equal(saved.snaps.length, 4); assert.ok(saved.snaps.every(s => s.v.length === saved.terms.length));
   assert.equal(keepBetter(saved, saved), saved); assert.throws(() => keepBetter(saved, { ...saved, gap: saved.gap.slice(1) })); assert.throws(() => keepBetter(saved, { ...saved, snaps: older }));
 });
+test("reverse test: which signs helped, by the page's own rule", () => {
+  const signs = read<any>(ROOT + "data/model.json", null).signs as any[], by = (want: boolean | null) => signs.filter(s => { const [a, b] = s.oldhit != null ? [s.oldhit, s.oldmiss] : [s.hit, s.miss]; return (a == null ? null : a >= 1.5 * b) === want; }).map(s => s.id).sort();
+  assert.deepEqual(by(true), ["boom", "burden", "credit", "curve", "ff", "filings", "flip", "late", "nerves", "pair", "permits"]);
+  assert.deepEqual(by(false), ["claims", "core", "exports", "factory", "fsi", "gap", "hy", "part", "slo"]);
+  assert.deepEqual(by(null), ["cash", "private"]);
+});
