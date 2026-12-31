@@ -3683,6 +3683,16 @@
      "to": 5.2
     }
    ]
+  },
+  {
+   "id": "2026-12-31-1",
+   "date": "2026-12-31",
+   "kind": "news",
+   "tag": "geo",
+   "title": "Trump is due to weigh resuming major strikes on Iran",
+   "note": "Al Jazeera says he will meet his security team. Iran's navy says a sixth tanker has caught fire in Hormuz in 24 hours, after ships hit mines.",
+   "src": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines"
   }
  ],
  "market": [
@@ -4115,6 +4125,30 @@
    "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3657976",
    "why": "Kept, with a stable outlook",
    "id": "r016"
+  },
+  {
+   "id": "2026-12-16-1",
+   "date": "2026-12-16",
+   "company": "Titan",
+   "country": "Belgium",
+   "agency": "Fitch",
+   "from": "BB+",
+   "to": "BBB-",
+   "dir": "up",
+   "why": "Raised out of junk, with a stable outlook",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/titan-secures-investment-grade-rating-104400755.html"
+  },
+  {
+   "id": "2026-12-17-1",
+   "date": "2026-12-17",
+   "company": "News Corp",
+   "country": "United States",
+   "agency": "Fitch",
+   "from": "BBB",
+   "to": "BBB+",
+   "dir": "up",
+   "why": "One notch higher, with a stable outlook",
+   "url": "https://cbonds.com/news/4237957/"
   }
  ],
  "failures": [
@@ -6469,9 +6503,10 @@
    "unit": "",
    "dec": 1,
    "note": "Below 50 means shrinking",
-   "src": "Investing Muse",
-   "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26",
-   "id": "2026-12-31-cn-pmi"
+   "src": "FXStreet, citing China's statistics bureau",
+   "url": "https://www.fxstreet.com/news/chinas-nbs-manufacturing-pmi-rises-to-495-in-december-non-manufacturing-pmi-improves-to-50-202612310132",
+   "id": "2026-12-31-cn-pmi",
+   "act": 49.5
   },
   {
    "day": "2026-12-31",
@@ -6520,9 +6555,14 @@
    "name": "Private factory survey (PMI)",
    "hi": 0,
    "period": "December",
-   "src": "Finance Calendar",
-   "url": "https://www.financecalendar.com/china/",
-   "id": "2027-01-04-cn-pmi2"
+   "src": "investingLive",
+   "url": "https://www.swingfish.trade/blog/market-news/event-calendar-in-asia-thursday-dec-31-2026-china-pmis-after-impactful-fomc-minutes-445352/",
+   "id": "2027-01-04-cn-pmi2",
+   "exp": 51.1,
+   "prev": 51.6,
+   "unit": "",
+   "dec": 1,
+   "note": "Below 50 means shrinking"
   },
   {
    "day": "2027-01-05",
@@ -6823,9 +6863,13 @@
    "hi": 1,
    "at": "2027-01-12T10:30:00Z",
    "period": "December",
-   "src": "India Inflation",
-   "url": "https://indiainflation.com/release-calendar",
-   "id": "2027-01-12-in-cpi"
+   "src": "Investing.com",
+   "url": "https://www.investing.com/economic-calendar/india-consumer-price-index-(cpi)-yoy-973",
+   "id": "2027-01-12-in-cpi",
+   "prev": 6.17,
+   "unit": "%",
+   "dec": 2,
+   "basis": "Change on a year earlier"
   },
   {
    "day": "2027-01-13",
