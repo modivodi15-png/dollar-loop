@@ -1,23 +1,13 @@
 {
- "at": "2026-12-31T01:12:39Z",
+ "at": "2026-12-31T08:29:30Z",
  "problems": [
-  "map, UNIDO factories: not available",
-  "map, OECD factories: not available",
-  "flag history kept as it was: too many figures lost",
+  "map, OECD factories: not available (HTTP 500)",
   "map, OECD price to income: not available, kept the last figures"
  ],
  "since": {
-  "map, UNIDO factories": [
-   "2026-12-31",
-   "not available"
-  ],
   "map, OECD factories": [
    "2026-12-31",
-   "not available"
-  ],
-  "flag history kept as it was": [
-   "2026-12-31",
-   "too many figures lost"
+   "not available (HTTP 500)"
   ],
   "map, OECD price to income": [
    "2026-12-31",
