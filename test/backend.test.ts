@@ -11,6 +11,7 @@ import { parseImf } from "../src/imfrates.ts";
 import { parseOecd, parseSpp } from "../src/homes.ts";
 import { changeTo, latest, parseBis, parseTreasury } from "../src/currencies.ts";
 import { debtSigns } from "../src/debt.ts";
+import { CURVE, days, gaps, keepBetter, recessions, type Curve } from "../src/curve.ts";
 import { billYield, monthly, recessionSigns } from "../src/recession.ts";
 import { due } from "../src/due.ts";
 import { parseGrowth } from "../src/growth.ts";
@@ -353,4 +354,17 @@ test("recession signs: whole months only, both halves of the pair, and never an 
   recessionSigns(c, ten, once(5), fall, flat, scared); assert.equal(c[1]!.now, 1);
   const kept = blank("2026-12-31"); recessionSigns(kept, ten, low, fall, rise, calm); assert.deepEqual(at(kept), [9, 9, 9, 9]);
   assert.throws(() => recessionSigns(blank(), ten, low, fall.filter(r => r[0] !== "2026-10-01"), rise, calm));
+});
+
+test("yield curve: unbroken months, whole days, and never a shorter or older history", () => {
+  assert.deepEqual(gaps([["2026-01-01", 4], ["2026-02-01", 4], ["2026-03-01", 4]], [["2026-01-01", 4.12], ["2026-02-01", 3]]), { from: "2026-01", gap: [22, -94] });
+  assert.throws(() => gaps([["2026-01-01", 4], ["2026-03-01", 4]], [["2026-01-01", 4], ["2026-03-01", 4]]));
+  assert.throws(() => gaps([["2026-01-01", 4]], [["2026-01-01", 40]]));
+  assert.deepEqual(recessions([["2020-02-01", 0], ["2020-03-01", 1], ["2020-04-01", 1], ["2020-05-01", 0], ["2026-11-01", 1]]), [["2020-03", "2020-04"], ["2026-11", "2026-11"]]);
+  const a: [string, number][] = [["2025-12-26", 3], ["2025-12-29", 3.5], ["2026-12-28", 4], ["2026-12-29", 4.5]], b: [string, number][] = [["2025-12-26", 5], ["2026-12-28", 5.5]];
+  assert.deepEqual(days([a, b]), { now: { d: "2026-12-28", v: [4, 5.5] }, then: { d: "2025-12-26", v: [3, 5] } });
+  assert.throws(() => days([[["2025-10-01", 3], ["2026-12-28", 4]]]));
+  const saved = read<Curve | null>(CURVE, null)!;
+  assert.equal(saved.from, "1953-04"); assert.ok(saved.gap.length >= 884 && saved.rec.length >= 11); assert.equal(saved.now.v.length, saved.terms.length);
+  assert.equal(keepBetter(saved, saved), saved); assert.throws(() => keepBetter(saved, { ...saved, gap: saved.gap.slice(1) })); assert.throws(() => keepBetter(saved, { ...saved, now: { ...saved.now, d: "2026-01-05" } }));
 });

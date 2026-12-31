@@ -12,6 +12,7 @@ import { IMF_LINK, imfRates } from "./imfrates.ts";
 import { CHECKED, LINKS } from "./world.ts";
 import { HOME_LINKS, HOMES } from "./homes.ts";
 import { VIOLENCE } from "./violence.ts";
+import { CURVE } from "./curve.ts";
 import type { Model } from "./types.ts";
 
 const PUBLIC = ROOT + "public/", OUT = ROOT + "_site/";
@@ -23,6 +24,7 @@ function build(m: Model): void {
   cpSync(PUBLIC, OUT, { recursive: true });
   write(OUT + "data.json", m);
   copyFileSync(LIVE, OUT + "live.json");
+  copyFileSync(CURVE, OUT + "curve.json");
   // lists what changed since the last run. It is the page's own file, a classic script, so it runs as a copy marked as one
   const run = ROOT + "_run/"; rmSync(run, { recursive: true, force: true });
   for (const f of ["changes", "sim"]) cpSync(`${PUBLIC}${f}.js`, `${run}${f}.js`);
