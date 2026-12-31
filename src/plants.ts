@@ -1,7 +1,7 @@
 /** Factory output outside Eurostat's area: the United Nations' industry agency (UNIDO), the OECD, and Taiwan's economy ministry.
     Every series becomes a 12-month average, so months and quarters, adjusted for the season or not, can be read the same way. A country's figures always come from one source. */
 import { csv, get } from "./net.ts";
-import { addDays, iso, number, pool } from "./util.ts";
+import { addDays, iso, number, pool, why } from "./util.ts";
 import type { Series } from "./types.ts";
 
 const UNIDO = "https://stat.unido.org/portal/", OECD = "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_INDSERV,4.3/.M.PRVM.IX.C.Y...?startPeriod=1995-01&format=csvfile", TAIWAN = "https://service.moea.gov.tw/EE520/opendata/d.csv";
@@ -55,22 +55,24 @@ export function choose(sets: Plants[]): Plants {
   return out;
 }
 
-async function unido(): Promise<Plants> {
+/** missed: groups of countries that could not be read. */
+async function unido(): Promise<{ got: Plants; missed: number }> {
   const list = JSON.parse(await get(UNIDO + "dataset/getDataset/IIP")).countries as { iso3: string; c: string }[], ids = Object.fromEntries(list.filter(x => /^\d{3}$/.test(x.c)).map(x => [x.c, x.iso3])), codes = Object.keys(ids);
   const groups = Array.from({ length: Math.ceil(codes.length / 3) }, (_, i) => codes.slice(i * 3, i * 3 + 3)), end = new Date().getUTCFullYear();   // three countries at most in one call, and the end has to be a quarter or it leaves quarters out
-  let failed = 0;
+  let failed = 0, reason = "";
   const got = await pool(groups, 4, async g => {
     if (failed > 3) return {};   // the site is refusing: stop asking
-    try { return parseUnido(await get(`${UNIDO}sdmx/data/UNIDO/IIP/latest/${g.join("+")}.*.C?startPeriod=1995-M01&endPeriod=${end}-Q4`, undefined, "application/vnd.sdmx.data+json;version=2.0.0"), ids); } catch { failed++; return {}; }
+    try { return parseUnido(await get(`${UNIDO}sdmx/data/UNIDO/IIP/latest/${g.join("+")}.*.C?startPeriod=1995-M01&endPeriod=${end}-Q4`, undefined, "application/vnd.sdmx.data+json;version=2.0.0"), ids); } catch (e) { failed++; reason = why(e); return {}; }
   });
-  if (failed > 3) throw new Error("UNIDO refused");
-  return Object.assign({}, ...got) as Plants;
+  if (failed > 3) throw new Error(reason);
+  return { got: Object.assign({}, ...got) as Plants, missed: failed };
 }
 let kept: Promise<{ plants: Plants; problems: string[] }> | undefined;
 export const plants = (): Promise<{ plants: Plants; problems: string[] }> => kept ??= (async () => {
-  const r = await Promise.allSettled([unido(), get(OECD).then(parseOecd), get(TAIWAN).then(parseTaiwan)]), names = ["UNIDO", "OECD", "Taiwan"], least = [60, 20, 1];
+  let missed = 0;
+  const r = await Promise.allSettled([unido().then(u => { missed = u.missed; return u.got; }), get(OECD).then(parseOecd), get(TAIWAN).then(parseTaiwan)]), names = ["UNIDO", "OECD", "Taiwan"], least = [60, 20, 1];
   const good = r.map((x, i) => x.status === "fulfilled" && Object.keys(x.value).length >= least[i]! ? x.value : null);
-  return { plants: choose(good.filter(x => x !== null)), problems: names.filter((_, i) => !good[i]).map(n => `map, ${n} factories: not available`) };
+  return { plants: choose(good.filter(x => x !== null)), problems: [...names.flatMap((n, i) => good[i] ? [] : [`map, ${n} factories: not available (${r[i]!.status === "rejected" ? why((r[i] as PromiseRejectedResult).reason) : "too few countries"})`]), ...(good[0] && missed ? [`map, UNIDO factories: ${missed} groups of countries not available`] : [])] };
 })();
 /** Below its best 12 months of the years before, and against a year earlier. */
 export function slump(avg: Series, month: string, from: string): { ir: number; iy: number; ipeak: string } | undefined {

@@ -156,9 +156,15 @@ export async function updateWorld(rows: Row[], errs: string[], names: Record<str
   };
   const find: Find = c => place(...LANDS[c]!);
   const jobs: Record<string, () => Promise<void>> = { rates: () => rates(find, place, names, checked.rr!, errs), yields: () => yields(find), money: () => money(find, checked.fx), "more money": () => moreMoney(place, names, checked.fx, errs), homes: () => homes(find), factories: () => factories(find, checked.ir), "more factories": () => moreFactories(place, names, checked.ir, errs) };
-  for (const [name, f] of Object.entries(jobs)) try { await f(); } catch (e) { errs.push(`map, ${name}: ${why(e)}`); }
+  const part: Record<string, keyof Checked> = { rates: "rr", money: "fx", "more money": "fx", factories: "ir", "more factories": "ir" }, down = new Set<keyof Checked>();
+  for (const [name, f] of Object.entries(jobs)) {
+    const n = errs.length;
+    try { await f(); } catch (e) { errs.push(`map, ${name}: ${why(e)}`); }
+    if (errs.length > n && part[name]) down.add(part[name]);
+  }
   for (const r of [...list, ...fresh.values()]) tidy(r);
-  for (const k of ["fx", "ir", "rr"] as const) if (Object.keys(checked[k] ?? {}).length < Object.keys(was[k] ?? {}).length * .6) checked[k] = was[k] ?? {};   // a source was down: the rows stay too
+  for (const k of down) checked[k] = { ...was[k], ...checked[k] };   // a source was down: its countries keep their saved figures, so they still count as checked
+  for (const k of ["fx", "ir", "rr"] as const) if (Object.keys(checked[k] ?? {}).length < Object.keys(was[k] ?? {}).length * .6) checked[k] = was[k] ?? {};   // a file came back nearly empty
   return { rows: [...list, ...[...fresh.values()].filter(r => Object.keys(r).length > 4)].sort((a, b) => str(a.id).localeCompare(str(b.id))), checked };
 }
 
