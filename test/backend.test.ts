@@ -10,6 +10,7 @@ import { extraRate, parseCbc, parseNbu } from "../src/banks.ts";
 import { parseImf } from "../src/imfrates.ts";
 import { parseOecd, parseSpp } from "../src/homes.ts";
 import { changeTo, latest, parseBis, parseTreasury } from "../src/currencies.ts";
+import { debtSigns } from "../src/debt.ts";
 import { due } from "../src/due.ts";
 import { parseGrowth } from "../src/growth.ts";
 import { goodLink, parseFeed } from "../src/headlines.ts";
@@ -320,4 +321,19 @@ test("deadly conflict: which files to read, each event once, and Gaza apart from
   assert.deepEqual([deadly([25, 5]), deadly([24, 90]), deadly([600, 4.9]), deadly(undefined)], [true, false, false, false]);
   assert.deepEqual(uncounted(), ["ABW", "HKG", "MAC", "PRI"]);
   assert.throws(() => parsePeople([{}, []]), /too few/);
+});
+
+test("debt signs: latest shared quarter against three years before, and never an older or odd figure", () => {
+  const blank = (): Row[] => ["credit", "burden", "boom"].map(id => ({ id, asof: "2026-01-01" })), rate = (a: number, b: number): [string, number][] => ["04", "05", "06"].flatMap(m => [["2023-" + m + "-01", a], ["2026-" + m + "-01", b]] as [string, number][]);
+  const s = blank();
+  debtSigns(s, [["2023-04-01", 150], ["2026-04-01", 140]], rate(3, 5), [["2023-04-01", 100], ["2026-04-01", 110], ["2026-07-01", 120]]);
+  assert.deepEqual(s.map(r => [r.now, r.asof]), [[-10, "2026-06-30"], [2.5, "2026-06-30"], [1, "2026-06-30"]]);
+  const up = blank();
+  debtSigns(up, [["2023-04-01", 140], ["2026-04-01", 150]], rate(5, 3), [["2023-04-01", 100], ["2026-04-01", 110]]);
+  assert.deepEqual(up.map(r => r.now), [10, -2.5, 2]);
+  const kept = blank().map(r => ({ ...r, asof: "2026-09-30", now: 7 }));
+  debtSigns(kept, [["2023-04-01", 150], ["2026-04-01", 140]], rate(3, 5), [["2023-04-01", 100], ["2026-04-01", 110]]);
+  assert.ok(kept.every(r => r.now === 7));
+  assert.throws(() => debtSigns(blank(), [["2023-04-01", 150], ["2026-04-01", 14]], rate(3, 5), [["2023-04-01", 100], ["2026-04-01", 110]]));
+  assert.throws(() => debtSigns(blank(), [["2026-04-01", 140]], rate(3, 5), [["2026-04-01", 110]]));
 });

@@ -11,6 +11,7 @@ import { carryOn } from "./site.ts";
 import { LIVE, MODEL, pool, read, ROOT, stamp, str, why, write } from "./util.ts";
 import { CHECKED, updateWorld, workforce, type Checked } from "./world.ts";
 import { gapReport, MAP, shapes, updateAtlas, type Atlas } from "./atlas.ts";
+import { updateDebt } from "./debt.ts";
 import { updateFlags } from "./flags.ts";
 import { homesNote, updateHomes } from "./homes.ts";
 import { updateViolence, violenceNote } from "./violence.ts";
@@ -45,7 +46,7 @@ await part("calendar", () => updateCalendar(m.calendar!, live.figs, live.looked,
 const known = read<Checked>(CHECKED, { fx: {}, ir: {} });
 let checked = known;
 await part("politics", async () => { const w = await updateWorld(m.politics!, errs, shapes().name, known); checked = w.checked; return w.rows; });
-await part("signs", async () => { const s = structuredClone(m.signs!); await workforce(s); return s; });
+await part("signs", async () => { const s = structuredClone(m.signs!); for (const [name, f] of Object.entries({ workforce, debt: updateDebt })) try { await f(s); } catch (e) { errs.push(`sign, ${name}: ${why(e)}`); } return s; });
 let gaps = "";
 try { gaps = gapReport(await updateAtlas(errs)); } catch (e) { errs.push(`map figures kept as they were: ${e instanceof Error ? e.message.slice(0, 80).replace(/https?:\S+/g, "") : "error"}`); }
 try { gaps += "\n" + await updateFlags((read<Atlas | null>(MAP, null)?.now ?? 2026) - 1, errs); } catch (e) { errs.push(`flag history kept as it was: ${e instanceof Error ? e.message.slice(0, 80).replace(/https?:\S+/g, "") : "error"}`); }
