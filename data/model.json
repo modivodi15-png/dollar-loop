@@ -4309,6 +4309,7 @@
  ],
  "signs": [
   {
+   "basis": "Can't be tested: only one AI boom",
    "dec": 0,
    "lim": 100,
    "name": "Big tech pays for AI from its own cash",
@@ -4337,6 +4338,7 @@
   },
   {
    "dec": 1,
+   "hit": 51,
    "lim": 2.5,
    "name": "Core inflation at 2.5% or less",
    "note": "",
@@ -4351,6 +4353,7 @@
   {
    "asof": "2026-10-31",
    "dec": 0,
+   "hit": 42,
    "lim": 0,
    "name": "China's export volumes growing",
    "note": "Counts goods, not dollars. Export prices rose about 23%, so most of October's 35% growth was price.",
@@ -4363,7 +4366,9 @@
    "id": "exports"
   },
   {
+   "basis": "Stand-in: world factory output up on a year",
    "dec": 1,
+   "hit": 41,
    "lim": 50,
    "name": "World factory survey above 50",
    "note": "Partly lifted by AI and defence orders.",
@@ -4377,6 +4382,7 @@
   },
   {
    "dec": 2,
+   "hit": 41,
    "lim": 4,
    "name": "Fed funds rate below 4%",
    "note": "",
@@ -4403,7 +4409,9 @@
    "id": "fsi"
   },
   {
+   "basis": "Stand-in: medium-grade bond yields against their last five years",
    "dec": 1,
+   "hit": 50,
    "lim": 1,
    "name": "Renewing risky bonds costs under 1 point more",
    "note": "",
@@ -4416,6 +4424,7 @@
    "id": "gap"
   },
   {
+   "basis": "Not tested: older figures aren't free",
    "dec": 2,
    "lim": 4,
    "name": "High-yield spread below 4 points",
