@@ -175,5 +175,5 @@ export async function workforce(signs: Row[]): Promise<void> {
   if (!soon(end) || end <= str(r.asof)) return;
   const now = round(s[d]! - y, 1);
   r.now = now; r.asof = end;
-  r.note = `${now < 0 ? "Down" : now > 0 ? "Up" : "Unchanged"} from ${y.toFixed(1)}% to ${s[d]!.toFixed(1)}% in a year. Falls of 0.7 points or more have mostly come after recessions.`;
+  r.note = `${now < 0 ? "Down" : now > 0 ? "Up" : "Unchanged"} from ${y.toFixed(1)}% to ${s[d]!.toFixed(1)}% in a year. A fall of 0.3 points or more counts. Falls of 0.7 points or more have mostly come after recessions.`;
 }
