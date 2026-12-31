@@ -1,7 +1,18 @@
 {
- "at": "2026-12-31T13:24:01Z",
- "problems": [],
+ "at": "2026-12-31T13:30:32Z",
+ "problems": [
+  "map, OECD factories: not available (HTTP 500)",
+  "map, OECD price to income: not available, kept the last figures"
+ ],
  "since": {
+  "map, OECD factories": [
+   "2026-12-31",
+   "not available (HTTP 500)"
+  ],
+  "map, OECD price to income": [
+   "2026-12-31",
+   "not available, kept the last figures"
+  ],
   "The Guardian headlines": [
    "2026-12-30",
    "HTTP 403"
