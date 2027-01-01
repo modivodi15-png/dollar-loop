@@ -609,32 +609,32 @@
    "core": 2.9,
    "cpi": 3.7,
    "date": "2026-12-31",
-   "dxy": 107.01,
+   "dxy": 107.08,
    "ff": 4.125,
-   "gold": 3539,
-   "hy": 3.51,
-   "inr": 93.68,
+   "gold": 3554,
+   "hy": 3.56,
+   "inr": 93.53,
    "nifty": 25309.9,
    "note": "Latest published figures, updated automatically. Each has its own date.",
    "oil": 88.09,
    "spx": 7331.44,
    "u": 4,
-   "y10": 5.07,
-   "d_dxy": "2026-12-30",
+   "y10": 5.06,
+   "d_dxy": "2026-12-31",
    "d_ff": "2026-12-31",
    "d_spx": "2026-12-30",
    "d_btc": "2026-12-30",
-   "d_inr": "2026-12-30",
+   "d_inr": "2026-12-31",
    "d_u": "2026-11-01",
    "d_cpi": "2026-11-01",
    "d_core": "2026-11-01",
    "d_oil": "2026-12-29",
-   "d_hy": "2026-12-29",
-   "d_y10": "2026-12-29",
-   "d_gold": "2026-12-31",
+   "d_hy": "2026-12-30",
+   "d_y10": "2026-12-30",
+   "d_gold": "2027-01-01",
    "d_nifty": "2026-12-31",
    "dots": 4.6,
-   "d_dots": "2026-12-31",
+   "d_dots": "2027-01-01",
    "id": "2026-12-31"
   },
   {
@@ -747,9 +747,9 @@
   {
    "dec": 1,
    "from": 98,
-   "means": "The stage where a squeeze abroad gets serious. 30 December reading.",
+   "means": "The stage where a squeeze abroad gets serious. 31 December reading.",
    "name": "Dollar index",
-   "now": 107.01,
+   "now": 107.08,
    "order": 10,
    "trig": 112,
    "id": "dxy"
@@ -757,9 +757,9 @@
   {
    "dec": 2,
    "from": 2.5,
-   "means": "A sign that lenders are pulling back. 29 December reading.",
+   "means": "A sign that lenders are pulling back. 30 December reading.",
    "name": "High-yield credit spread",
-   "now": 3.51,
+   "now": 3.56,
    "order": 1,
    "trig": 5,
    "unit": " pts",
@@ -790,9 +790,9 @@
   {
    "dec": 2,
    "from": 90,
-   "means": "May's record low for the rupee. 30 December reading.",
+   "means": "May's record low for the rupee. 31 December reading.",
    "name": "Rupees per dollar",
-   "now": 93.68,
+   "now": 93.53,
    "order": 9,
    "trig": 96.96,
    "id": "usdinr"
@@ -800,9 +800,9 @@
   {
    "dec": 1,
    "from": 145,
-   "means": "Joint US and Japanese intervention becomes more likely. 30 December reading.",
+   "means": "Joint US and Japanese intervention becomes more likely. 31 December reading.",
    "name": "Yen per dollar",
-   "now": 162.5,
+   "now": 162.6,
    "order": 8,
    "trig": 165,
    "id": "usdjpy"
@@ -823,7 +823,7 @@
    "id": "china"
   },
   {
-   "asof": "2026-12-31",
+   "asof": "2027-01-01",
    "dec": 1,
    "hi": 550,
    "lo": 1,
@@ -851,13 +851,13 @@
    "id": "losses"
   },
   {
-   "asof": "2026-12-30",
+   "asof": "2026-12-31",
    "dec": 1,
    "hi": 100,
    "lo": 0,
    "means": "Banks and dealers borrowing cash overnight from the Fed. It also jumps at month-end and year-end.",
    "name": "Fed repo facility, 30-day peak",
-   "now": 34,
+   "now": 20.5,
    "order": 1,
    "pre": "$",
    "unit": "bn",
@@ -878,13 +878,13 @@
    "id": "sofr"
   },
   {
-   "asof": "2026-12-23",
+   "asof": "2026-12-30",
    "dec": 1,
    "hi": 150,
    "lo": 2,
    "means": "Emergency loans to banks. About $153bn in March 2023.",
    "name": "Fed discount window loans",
-   "now": 10.3,
+   "now": 13.1,
    "order": 3,
    "pre": "$",
    "unit": "bn",
@@ -3726,17 +3726,59 @@
    "note": "Al Jazeera says he will meet his security team. Iran's navy says a sixth tanker has caught fire in Hormuz in 24 hours, after ships hit mines.",
    "src": "Al Jazeera",
    "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines"
+  },
+  {
+   "id": "2026-12-26-market-claims",
+   "date": "2026-12-26",
+   "kind": "data",
+   "title": "US jobless claims, change on a year: -17.1 to -15.1%",
+   "note": "Updated automatically from published data.",
+   "moves": [
+    {
+     "p": "market/claims",
+     "from": -17.1,
+     "to": -15.1
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-banking-repo",
+   "date": "2026-12-31",
+   "kind": "data",
+   "title": "Fed repo facility, 30-day peak: $2.6 to $20.5bn",
+   "note": "Updated automatically from published data.",
+   "moves": [
+    {
+     "p": "banking/repo",
+     "from": 2.6,
+     "to": 20.5
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-market-vix",
+   "date": "2026-12-30",
+   "kind": "data",
+   "title": "Expected share price swings (VIX): 15.6 to 16.8",
+   "note": "Updated automatically from published data.",
+   "moves": [
+    {
+     "p": "market/vix",
+     "from": 15.6,
+     "to": 16.8
+    }
+   ]
   }
  ],
  "market": [
   {
-   "asof": "2026-12-19",
+   "asof": "2026-12-26",
    "dec": 1,
    "hi": 40,
    "lo": -10,
    "means": "Four-week average. A fall means fewer layoffs than a year ago.",
    "name": "US jobless claims, change on a year",
-   "now": -17.1,
+   "now": -15.1,
    "order": 5,
    "pre": "",
    "unit": "%",
@@ -3772,13 +3814,13 @@
    "id": "ebp"
   },
   {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "dec": 2,
    "hi": 6,
    "lo": -4,
    "means": "Built by the US Treasury from 33 market measures. Zero is average, and it peaked near 29 in 2008.",
    "name": "Financial Stress Index",
-   "now": -2.32,
+   "now": -2.38,
    "order": 1,
    "pre": "",
    "unit": "",
@@ -3800,13 +3842,13 @@
    "id": "slo"
   },
   {
-   "asof": "2026-12-29",
+   "asof": "2026-12-30",
    "dec": 1,
    "hi": 40,
    "lo": 12,
    "means": "It closed at a record 83 in March 2020.",
    "name": "Expected share price swings (VIX)",
-   "now": 15.6,
+   "now": 16.8,
    "order": 4,
    "pre": "",
    "unit": "",
@@ -3830,13 +3872,13 @@
    "id": "bankrupt"
   },
   {
-   "asof": "2026-12-29",
+   "asof": "2026-12-30",
    "dec": 1,
    "hi": 20,
    "lo": 6,
    "means": "Above Treasuries. It was 8.85 points a year ago.",
    "name": "Extra interest the weakest companies pay (CCC)",
-   "now": 13.35,
+   "now": 13.44,
    "order": 1,
    "pre": "",
    "unit": " pts",
@@ -6419,7 +6461,7 @@
    "id": "UKR",
    "rr": 1,
    "rp": 16.5,
-   "rdate": "2026-12-31",
+   "rdate": "2027-01-01",
    "rurl": "https://bank.gov.ua/en/monetary"
   },
   {
@@ -6768,9 +6810,10 @@
    "prev": 181,
    "unit": "k",
    "dec": 0,
-   "src": "Finviz",
+   "src": "Forecast from Finviz, result from FRED",
    "url": "https://finviz.com/calendar/economic?scroll=",
-   "id": "2026-12-31-us-claims"
+   "id": "2026-12-31-us-claims",
+   "act": 188
   },
   {
    "id": "2027-01-04-in-pmi",
@@ -6947,7 +6990,7 @@
    "unit": "k",
    "dec": 0,
    "period": "Week to 2 January",
-   "prev": 181
+   "prev": 188
   },
   {
    "day": "2027-01-07",
@@ -7177,7 +7220,7 @@
    "unit": "k",
    "dec": 0,
    "period": "Week to 9 January",
-   "prev": 181
+   "prev": 188
   },
   {
    "day": "2027-01-14",
@@ -7293,7 +7336,7 @@
    "unit": "k",
    "dec": 0,
    "period": "Week to 16 January",
-   "prev": 181
+   "prev": 188
   },
   {
    "day": "2027-01-21",
@@ -7349,7 +7392,7 @@
    "unit": "k",
    "dec": 0,
    "period": "Week to 23 January",
-   "prev": 181
+   "prev": 188
   },
   {
    "day": "2027-01-28",
@@ -7451,6 +7494,21 @@
    "src": "Trade Sider",
    "url": "https://www.tradesiderterminal.com/en/central-banks/",
    "id": "2027-02-04-ea-rate"
+  },
+  {
+   "id": "2027-02-04-us-claims",
+   "day": "2027-02-04",
+   "country": "US",
+   "name": "Weekly jobless claims",
+   "hi": 0,
+   "at": "2027-02-04T13:30:00Z",
+   "src": "US Labor Department",
+   "url": "https://www.dol.gov/ui/data.pdf",
+   "key": "claims",
+   "unit": "k",
+   "dec": 0,
+   "period": "Week to 30 January",
+   "prev": 188
   },
   {
    "id": "2027-02-05-us-jobs",
