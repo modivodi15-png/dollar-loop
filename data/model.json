@@ -601,6 +601,42 @@
    "src": "Reuters, via Investing.com",
    "url": "https://www.investing.com/news/economy-news/us-funding-markets-face-modest-yearend-stress-but-debt-ceiling-risks-loom-5094742",
    "effects": {}
+  },
+  {
+   "id": "e51",
+   "n": 51,
+   "date": "2026-12-31",
+   "who": "data",
+   "title": "China's factories are cutting their prices faster",
+   "verdict": "Supports you",
+   "note": "The selling price index in China's official factory survey fell to 45.2 in December, from 46.3 in November and 51.7 in October (statistics bureau, 31 December). Below 50 means more firms are cutting than raising. Export orders also fell, to 48.5. This updates the earlier point \"China's exports grow because loss-making firms are dumping goods\".",
+   "src": "CNBC, citing China's statistics bureau",
+   "url": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
+   "effects": {}
+  },
+  {
+   "id": "e52",
+   "n": 52,
+   "date": "2026-12-25",
+   "who": "data",
+   "title": "Inflation in Tokyo is at its highest since June 2025",
+   "verdict": "Counts against you",
+   "note": "Prices in Tokyo rose 3.1% in the year to December, up from 2.8% in November (Japan's government, 25 December). Energy, up 12.9%, was a big part of it. Without fresh food and energy, prices rose 2.6%.",
+   "src": "Investing.com and CEO.com.pl",
+   "url": "https://za.investing.com/news/economic-indicators/tokyo-cpi-inflation-hits-18mth-high-in-dec-after-boj-hikes-rates-4643806",
+   "effects": {}
+  },
+  {
+   "id": "e53",
+   "n": 53,
+   "date": "2026-12-23",
+   "who": "data",
+   "title": "France passed a budget, but lenders still charge it a high premium",
+   "verdict": "Mixed",
+   "note": "The 2027 budget was adopted on 18 December, which ends one threat to the euro. But France paid 1.42 points more than Germany to borrow on 23 December, up from about 1.34 on the day it passed (Crossvol Research). The peak was 1.78 in October. This updates the earlier point \"France is straining the euro\".",
+   "src": "Crossvol Research",
+   "url": "https://crossvolresearch.com/notes/france-bond-crisis-oat-bund-spread-october-2026/",
+   "effects": {}
   }
  ],
  "readings": [
@@ -3768,6 +3804,26 @@
      "to": 16.8
     }
    ]
+  },
+  {
+   "id": "2026-12-30-3",
+   "date": "2026-12-30",
+   "kind": "news",
+   "tag": "geo",
+   "title": "The US puts a 15% tariff on refined copper, rising to 30% in 2028",
+   "note": "It starts on 1 January 2027. The White House cites national security. US copper prices jumped as much as 19% on 31 December.",
+   "src": "Reuters, via Yahoo Finance",
+   "url": "https://finance.yahoo.com/economy/policy/articles/trump-signs-proclamation-imposing-15-025544416.html"
+  },
+  {
+   "id": "2026-12-31-2",
+   "date": "2026-12-31",
+   "kind": "news",
+   "tag": "geo",
+   "title": "Trump says he hasn't decided on new strikes on Iran",
+   "note": "He spoke to Axios a day after meeting his security team. A senior Iranian security source told CNN that an attack would bring a wider, painful war.",
+   "src": "Axios",
+   "url": "https://axios.com/2026/12/31/trump-iran-war-major-combat-decision"
   }
  ],
  "market": [
@@ -6823,8 +6879,11 @@
    "hi": 0,
    "at": "2027-01-04T05:00:00Z",
    "period": "December",
-   "src": "India Macro Indicators",
-   "url": "https://indiamacroindicators.co.in/india-economic-calendar"
+   "src": "Matasec",
+   "url": "https://matasec.substack.com/p/upcoming-events-january-2027",
+   "prev": 55.7,
+   "unit": "",
+   "dec": 1
   },
   {
    "day": "2027-01-04",
@@ -6926,8 +6985,11 @@
    "hi": 0,
    "at": "2027-01-06T05:00:00Z",
    "period": "December",
-   "src": "India Macro Indicators",
-   "url": "https://indiamacroindicators.co.in/india-economic-calendar"
+   "src": "Matasec",
+   "url": "https://matasec.substack.com/p/upcoming-events-january-2027",
+   "prev": 56,
+   "unit": "",
+   "dec": 1
   },
   {
    "day": "2027-01-06",
