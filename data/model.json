@@ -637,6 +637,42 @@
    "src": "Crossvol Research",
    "url": "https://crossvolresearch.com/notes/france-bond-crisis-oat-bund-spread-october-2026/",
    "effects": {}
+  },
+  {
+   "id": "e54",
+   "n": 54,
+   "date": "2027-01-01",
+   "who": "data",
+   "title": "South Korea's exports doubled in a year to a record",
+   "verdict": "Counts against you",
+   "note": "They reached $141.3bn in December, up 103% (trade ministry, 1 January). World demand isn't collapsing. But chips, up 258%, made up more than half, so this leans heavily on AI spending.",
+   "src": "The Korea Times",
+   "url": "https://www.koreatimes.co.kr/economy/20270101/koreas-monthly-exports-hit-1413-bil-in-dec-on-record-chip-sales",
+   "effects": {}
+  },
+  {
+   "id": "e55",
+   "n": 55,
+   "date": "2026-12-23",
+   "who": "data",
+   "title": "The Fed's preferred core inflation is at its highest since 2023",
+   "verdict": "Counts against you",
+   "note": "Core PCE inflation, which leaves out food and energy, rose to 3.4% in November from 3.3% (US Bureau of Economic Analysis, 23 December). The full rate eased to 3.8% from 3.9%.",
+   "src": "StockAnalysis, citing the US Bureau of Economic Analysis",
+   "url": "https://stockanalysis.com/news/us-pce-inflation-november-2026/",
+   "effects": {}
+  },
+  {
+   "id": "e56",
+   "n": 56,
+   "date": "2026-12-28",
+   "who": "data",
+   "title": "US growth looks much slower at the end of 2026",
+   "verdict": "Mixed",
+   "note": "Goldman Sachs cut its fourth-quarter estimate to 1.9% on 28 December, after growth of 4.3% in the third. The Dallas Fed's factory index fell to -1.9 from 6.8. But the cut followed a record $162.7bn goods deficit in November, which sends more dollars abroad and so eases a squeeze.",
+   "src": "ZeroHedge, citing Goldman Sachs and the Dallas Fed",
+   "url": "https://www.zerohedge.com/markets/key-events-holiday-shortened-week-fed-minutes-china-pmis-and-183-billion-treasury-supply",
+   "effects": {}
   }
  ],
  "readings": [
@@ -3885,6 +3921,16 @@
      "to": -2.15
     }
    ]
+  },
+  {
+   "id": "2027-01-02-1",
+   "date": "2027-01-02",
+   "kind": "news",
+   "tag": "geo",
+   "title": "The US and Israel resume major strikes on Iran",
+   "note": "Israel says the aim is Iran's nuclear and weapons programmes, and Trump says he had a duty to act. Iran fired missiles at Israel and says the attackers will be to blame for a global economic crisis. Brent had closed at $90.33 on 31 December.",
+   "src": "Axios",
+   "url": "https://www.axios.com/2027/01/01/us-strikes-iran-major-combat"
   }
  ],
  "market": [
@@ -4967,7 +5013,7 @@
  ],
  "politics": [
   {
-   "asof": "2026-12-30",
+   "asof": "2027-01-02",
    "down": 0,
    "fell": 0,
    "idate": "2026-09-30",
@@ -4977,14 +5023,14 @@
    "iy": 1.4,
    "minority": 0,
    "name": "Albania",
-   "note": "Protests since May calling for the prime minister to go.",
+   "note": "Protests since May calling for the prime minister to go. The opposition called another for 31 December.",
    "protest": 1,
    "quarter": "Q3 2026",
-   "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
+   "url": "https://en.ata.gov.al/2026/12/28/berisha-calls-for-dec-31-protest-says-opposition-will-seek-to-oust-government-at-any-cost/",
    "id": "ALB"
   },
   {
-   "asof": "2026-12-30",
+   "asof": "2027-01-02",
    "down": 2,
    "fell": 0,
    "fx": -10.5,
@@ -5011,7 +5057,7 @@
    "iurl": "https://stat.unido.org/"
   },
   {
-   "asof": "2026-12-30",
+   "asof": "2027-01-02",
    "down": 0,
    "fell": 0,
    "gdp": 0.3,
@@ -5023,7 +5069,7 @@
    "hy": -5.8,
    "minority": 0,
    "name": "Australia",
-   "note": "No sign found. Output per person was flat in the third quarter.",
+   "note": "No unrest over the government found. Rallies on 29 December were against the US strike on Cuba. Output per person was flat in the third quarter.",
    "protest": 0,
    "quarter": "Q3 2026",
    "rdate": "2026-12-17",
@@ -5038,7 +5084,7 @@
    "id": "AUS"
   },
   {
-   "asof": "2026-12-30",
+   "asof": "2027-01-02",
    "down": 0,
    "fell": 0,
    "hdate": "2026-06-30",
@@ -5049,14 +5095,14 @@
    "hy": 3.6,
    "minority": 0,
    "name": "Austria",
-   "note": "A 20,000-strong protest over university cuts on 22 October.",
+   "note": "Large protests over university cuts in October, and thousands marched against cuts in Vienna and Graz in December.",
    "protest": 1,
    "quarter": "Q3 2026",
    "rdate": "2026-12-23",
    "rp": 2.75,
    "rr": 0.75,
    "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "url": "https://en.wikipedia.org/wiki/2026_European_unrest",
+   "url": "https://www.socialistworld.net/2026/12/21/austria-thousands-demonstrate-in-vienna-and-graz-against-cuts/",
    "yc": 0.75,
    "ydate": "2026-10",
    "yl": 3.69,
@@ -5069,8 +5115,7 @@
   {
    "id": "BDI",
    "name": "Burundi",
-   "asof": "2026-12-30",
-   "pol": 0,
+   "asof": "2027-01-02",
    "fx": -12.9,
    "mdate": "2026-09-30",
    "murl": "https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange",
@@ -5078,10 +5123,15 @@
    "iy": 8,
    "ipeak": "2023",
    "idate": "2026-03-31",
-   "iurl": "https://stat.unido.org/"
+   "iurl": "https://stat.unido.org/",
+   "fell": 0,
+   "minority": 0,
+   "protest": 0,
+   "violence": 0,
+   "note": ""
   },
   {
-   "asof": "2026-12-30",
+   "asof": "2027-01-02",
    "down": 0,
    "fell": 1,
    "idate": "2026-10-31",
@@ -5098,7 +5148,7 @@
    "rp": 2.75,
    "rr": 0.75,
    "rurl": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high",
-   "url": "https://www.riotimesonline.com/europe-political-crisis-explained-2026/",
+   "url": "https://www.brusselstimes.com/belgium/2447454/whats-next-now-that-de-wevers-government-has-resigned/",
    "yc": 1.14,
    "ydate": "2026-11",
    "yl": 4.34,
@@ -5111,29 +5161,34 @@
   {
    "id": "BFA",
    "name": "Burkina Faso",
-   "asof": "2026-12-30",
-   "pol": 0,
+   "asof": "2027-01-02",
    "ir": -9.6,
    "iy": -9.6,
    "ipeak": "2025",
    "idate": "2026-03-31",
-   "iurl": "https://stat.unido.org/"
+   "iurl": "https://stat.unido.org/",
+   "fell": 0,
+   "minority": 0,
+   "protest": 0,
+   "violence": 0,
+   "note": "Under military rule since 2022. A large local protest in the north in December demanded safety from armed groups.",
+   "url": "https://www.infobae.com/america/agencias/2026/12/17/protesta-masiva-en-el-norte-de-burkina-faso-para-reclamar-seguridad-tras-ataque-terrorista/"
   },
   {
-   "asof": "2026-12-30",
+   "asof": "2027-01-02",
    "down": 0,
    "fell": 0,
    "minority": 0,
    "name": "Bangladesh",
-   "note": "The banned Awami League has led shutdowns since November over Sheikh Hasina's planned return. At least 17 people had been killed by 29 December, and thousands arrested.",
+   "note": "The banned Awami League has led shutdowns since November over Sheikh Hasina's planned return. At least 17 people had been killed by 29 December. Reports of deaths in a clash on 1 January range from one to six.",
    "protest": 1,
    "quarter": "Q3 2026",
-   "url": "https://khanlist.com/story/tension-simmers-in-bangladesh-as-awami-league-begins-48-de8b7b7f",
+   "url": "https://www.internationalnewsandviews.com/banned-awami-league-calls-48-hour-shutdown-in-bangladesh-to-bring-down/",
    "violence": 1,
    "id": "BGD"
   },
   {
-   "asof": "2026-12-30",
+   "asof": "2027-01-02",
    "down": 0,
    "fell": 1,
    "idate": "2026-10-31",
@@ -5153,7 +5208,7 @@
    "murl": "https://github.com/datasets/exchange-rates"
   },
   {
-   "asof": "2026-12-30",
+   "asof": "2027-01-02",
    "down": 0,
    "fell": 0,
    "idate": "2026-10-31",
@@ -5163,11 +5218,10 @@
    "iy": -0.5,
    "minority": 0,
    "name": "Bosnia and Herzegovina",
-   "note": "",
-   "pol": 0,
+   "note": "Parties have not yet agreed on a new government since the general election.",
    "protest": 0,
    "quarter": "Q3 2026",
-   "url": "",
+   "url": "https://europeanwesternbalkans.com/2026/12/28/why-bosnia-and-herzegovinas-government-formation-remains-at-a-standstill/",
    "id": "BIH"
   },
   {
@@ -7113,7 +7167,8 @@
    "unit": "k",
    "dec": 0,
    "period": "Week to 2 January",
-   "prev": 188
+   "prev": 188,
+   "exp": 185
   },
   {
    "day": "2027-01-07",
