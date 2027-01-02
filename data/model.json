@@ -641,6 +641,39 @@
  ],
  "readings": [
   {
+   "btc": 49181,
+   "core": 2.9,
+   "cpi": 3.7,
+   "date": "2027-01-01",
+   "dxy": 107.08,
+   "ff": 4.125,
+   "gold": 3542,
+   "hy": 3.56,
+   "inr": 93.53,
+   "nifty": 25275.5,
+   "note": "Latest published figures, updated automatically. Each has its own date.",
+   "oil": 88.09,
+   "spx": 7331.44,
+   "u": 4,
+   "y10": 5.06,
+   "d_dxy": "2026-12-31",
+   "d_ff": "2027-01-01",
+   "d_spx": "2026-12-30",
+   "d_btc": "2026-12-31",
+   "d_inr": "2026-12-31",
+   "d_u": "2026-11-01",
+   "d_cpi": "2026-11-01",
+   "d_core": "2026-11-01",
+   "d_oil": "2026-12-29",
+   "d_hy": "2026-12-30",
+   "d_y10": "2026-12-30",
+   "d_gold": "2027-01-02",
+   "d_nifty": "2027-01-01",
+   "dots": 4.6,
+   "d_dots": "2027-01-02",
+   "id": "2027-01-01"
+  },
+  {
    "btc": 51487,
    "core": 2.9,
    "cpi": 3.7,
@@ -859,7 +892,7 @@
    "id": "china"
   },
   {
-   "asof": "2027-01-01",
+   "asof": "2027-01-02",
    "dec": 1,
    "hi": 550,
    "lo": 1,
@@ -3824,6 +3857,34 @@
    "note": "He spoke to Axios a day after meeting his security team. A senior Iranian security source told CNN that an attack would bring a wider, painful war.",
    "src": "Axios",
    "url": "https://axios.com/2026/12/31/trump-iran-war-major-combat-decision"
+  },
+  {
+   "id": "2026-12-31-market-vix",
+   "date": "2026-12-31",
+   "kind": "data",
+   "title": "Expected share price swings (VIX): 16.8 to 17.7",
+   "note": "Updated automatically from published data.",
+   "moves": [
+    {
+     "p": "market/vix",
+     "from": 16.8,
+     "to": 17.7
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-market-fsi",
+   "date": "2026-12-30",
+   "kind": "data",
+   "title": "Financial Stress Index: -2.38 to -2.15",
+   "note": "Updated automatically from published data.",
+   "moves": [
+    {
+     "p": "market/fsi",
+     "from": -2.38,
+     "to": -2.15
+    }
+   ]
   }
  ],
  "market": [
@@ -3870,13 +3931,13 @@
    "id": "ebp"
   },
   {
-   "asof": "2026-12-29",
+   "asof": "2026-12-30",
    "dec": 2,
    "hi": 6,
    "lo": -4,
    "means": "Built by the US Treasury from 33 market measures. Zero is average, and it peaked near 29 in 2008.",
    "name": "Financial Stress Index",
-   "now": -2.38,
+   "now": -2.15,
    "order": 1,
    "pre": "",
    "unit": "",
@@ -3898,13 +3959,13 @@
    "id": "slo"
   },
   {
-   "asof": "2026-12-30",
+   "asof": "2026-12-31",
    "dec": 1,
    "hi": 40,
    "lo": 12,
    "means": "It closed at a record 83 in March 2020.",
    "name": "Expected share price swings (VIX)",
-   "now": 16.8,
+   "now": 17.7,
    "order": 4,
    "pre": "",
    "unit": "",
@@ -6517,7 +6578,7 @@
    "id": "UKR",
    "rr": 1,
    "rp": 16.5,
-   "rdate": "2027-01-01",
+   "rdate": "2027-01-02",
    "rurl": "https://bank.gov.ua/en/monetary"
   },
   {
