@@ -279,8 +279,8 @@ let job=0;function steps(){const my=++job,ev=db.evidence,st=start();let i=0,prev
 const put=id=>{const x=$("s-"+id),d=delta[id];if(x&&d!=null){x.textContent=Math.abs(d)<.5?"No real change":sg(d,0)+" points";x.className=cl(Math.abs(d)<.5?0:d)}};
 function evidence(){$("ev").innerHTML=[...db.evidence].reverse().map(e=>{const f=Object.entries(e.effects||{}).filter(([k,v])=>D[k]&&Number.isFinite(+v));return`<article><div class="hd"><h3>${esc(e.title)}</h3><b id="s-${esc(e.id)}"></b></div><small>${e.who==="you"?"Part of the thesis":"From the data"}. ${esc(String(e.verdict).replace(/ you$/," the thesis"))}.</small><p>${esc(e.note)}</p><small>${f.length?"Changes: "+f.map(([k,v])=>`${D[k].name} ${v>0?"+":"−"}${Math.abs(+v)}`).join(", ")+".":X[e.index]?`Measured by the <a href="#indexes/${esc(e.index)}">${X[e.index][0]} index</a>.`:"No change to the model."}</small></article>`}).join("")||"<p>Loading the evidence.</p>";for(const e of db.evidence)put(e.id)}
 // ---------- yield curve
-let CV=null,cvJob=0,cvR="20",cvM="3",cvW=3;
-function curve(){if(view!=="curve")return;if(!CV){if(!cvJob){cvJob=1;fetch("curve.json?"+new Date().toISOString().slice(0,13)).then(r=>r.ok?r.json():Promise.reject()).then(c=>{CV=c;curve()}).catch(()=>{cvJob=0;$("cvS").textContent="The yield curve couldn't be loaded."})}return}
+let CV=null,cvJob=0,fresh=0,cvR="20",cvM="3",cvW=3;
+function curve(){if(view!=="curve")return;if(!CV){if(!cvJob){cvJob=1;fetch("curve.json?"+(fresh||new Date().toISOString().slice(0,13))).then(r=>r.ok?r.json():Promise.reject()).then(c=>{CV=c;curve()}).catch(()=>{cvJob=0;$("cvS").textContent="The yield curve couldn't be loaded."})}return}
  const f2=v=>v.toFixed(2).replace("-","−"),sn=v=>(Math.round(v*100)>0?"+":"")+f2(Math.abs(v)<.005?0:v),MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],mi=s=>+s.slice(0,4)*12+ +s.slice(5,7)-1,mn=t=>MO[t%12]+" "+Math.floor(t/12),dy=d=>day(d)+" "+d.slice(0,4);
  const N=CV.snaps[0],at=(s,t)=>s.v[CV.terms.indexOf(t)],T3="3 months",T2="2 years",T10="10 years",g=(s,a,b)=>at(s,b)-at(s,a),way=v=>v<0?"flipped":"the normal way",gp=v=>`${f2(Math.abs(v))} pts<br><small>${v<0?"Flipped":"Normal way"}</small>`,Yr=CV.snaps[3];
  // The New York Fed's published formula, on its own monthly gap: the chance that the US is in recession 12 months later
@@ -409,7 +409,7 @@ function keepS0(v){try{if(v)localStorage.setItem("dl-intro",v);return localStora
 $("weX").onclick=()=>{keepS0("1");intro(false);scrollTo(0,0);$("weO").focus({preventScroll:true})};$("weO").onclick=()=>{intro(true);scrollTo(0,0)};
 // ---------- the bell: every change to the odds, indexes, signals and map
 const keepS=(k,v)=>{try{v===undefined?0:localStorage.setItem("dl-"+k,JSON.stringify(v));return JSON.parse(localStorage.getItem("dl-"+k))}catch(e){return null}};
-let site=false,told=null,wt=0;
+let site=false,told=null,wt=0,pull=null,rfT=0;
 const chs=()=>site?db.changes:keepS("list")||[],seen=()=>keepS("seen")||"";
 const HUB=/\.(github\.io|pages\.dev)$/.test(location.hostname)?document.querySelector('meta[name="alerts"]')?.content||"":"",installed=()=>matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
 let ask=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;if($("chg2").open)chAsk()});addEventListener("appinstalled",()=>{ask=null;chAsk("Dollarloop is installed. Open it from your Home Screen.")});
@@ -443,8 +443,23 @@ $("chO").onclick=async()=>{const b=$("chO");b.disabled=true;try{
  if(!ok)await r.showNotification("Dollarloop alerts are on",{body:"You'll hear when an index, the odds or the crisis map changes.",icon:"icon-192.png",tag:"dl-hello"});chAsk(ok?"Alerts are on, even when Dollarloop is closed. A first message should arrive within a minute.":"")}catch(e){chAsk("Alerts couldn't be turned on in this browser.")}finally{b.disabled=false}};
 if(canPush()){navigator.serviceWorker.addEventListener("message",e=>opened(e.data));if(on())navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(async r=>{const s=await r.pushManager?.getSubscription();if(HUB&&(!s||!keepS("push")||Date.now()-(keepS("joined")||0)>30*864e5))await join(r)}).catch(()=>{})}
 function opened(x){if(!x)return;if(x.k)readOne(x.k);x.to==="changes"?openCh():goTo(x.to)}
+// ---------- the Refresh button: asks the alert service to start an update on GitHub, then waits until the new figures are on the site
+const stat=k=>Date.parse(db.status.find(s=>s.id===k)?.at)||0,nap=ms=>new Promise(r=>setTimeout(r,ms));
+function note(t,keep){clearTimeout(rfT);$("rfS").textContent=t;$("rfS").classList.toggle("in",!!t);if(!keep)rfT=setTimeout(()=>note("",1),9000)}
+// the map and the yield curve are files of their own, so they are fetched again
+function reload(){fresh=Date.now();CV=null;cvJob=0;curve();return new Promise(done=>{const s=document.createElement("script");s.src=`world.js?r=${fresh}`;s.onload=()=>{wj=1;dead0={};for(const k in hc)delete hc[k];all();done(true)};s.onerror=()=>done(false);document.body.append(s)})}
+async function refresh(){const b=$("rf");if(b.disabled||!pull)return;b.disabled=true;b.classList.add("go");try{
+ note("Starting an update…",1);let a=null;try{const r=await fetch(HUB+"/refresh",{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",headers:{"Content-Type":"application/json"},body:"{}"});if(r.ok)a=await r.json()}catch(e){}
+ const t=Date.parse(a?.at);if(!t){const ok=await pull(1);return note(ok?"A new update couldn't be started. These are the latest published figures.":"Dollarloop can't be reached right now. Try again in a minute.")}
+ const done=()=>stat("headlines")>t&&(!a.full||stat("daily")>t),end=Date.now()+12*6e4;
+ await pull(1);if(!done())note(a.full?"Updating all figures. This takes a few minutes, and you can keep reading.":"Updating headlines and market figures. This takes about a minute.",1);
+ while(!done()&&Date.now()<end){await nap(10000);await pull(1)}
+ if(!done())return note("The update is taking longer than usual. New figures will appear here when they are ready.");
+ const map=await reload();note(!map?"Updated, but the map couldn't be loaded again. Reload the page to see it.":a.full?"Every source has been checked again. Figures set by hand keep their own date.":"Headlines and market figures have been checked again. The daily figures were refreshed within the last hour.")
+}finally{b.disabled=false;b.classList.remove("go")}}
+$("rf").hidden=!HUB;$("rf").onclick=refresh;
 async function connect(){const none=()=>{if(!db.evidence.length){conn="none";all()}};
- if(!window.claude){let last="",src=/\.(github\.io|pages\.dev)$/.test(location.hostname)?"data.json":"api/data";const pull=async()=>{try{const r=await fetch(src,{cache:"no-cache",credentials:"same-origin"});if(!r.ok)throw 0;const x=await r.text();if(x!==last){last=x;const d=JSON.parse(x);for(const c in db)db[c]=d[c]||[];site=!!d.watching;conn="ok";sort();all();watchChanges()}}catch(e){none()}};await pull();setInterval(()=>document.hidden&&!on()||pull(),src==="data.json"?300000:30000);document.addEventListener("visibilitychange",()=>document.hidden||pull());return}
+ if(!window.claude){let last="",src=/\.(github\.io|pages\.dev)$/.test(location.hostname)?"data.json":"api/data";pull=async now=>{try{const r=await fetch(now?src+"?"+Date.now():src,{cache:"no-cache",credentials:"same-origin"});if(!r.ok)throw 0;const x=await r.text();if(x!==last){last=x;const d=JSON.parse(x);for(const c in db)db[c]=d[c]||[];site=!!d.watching;conn="ok";sort();all();watchChanges()}return true}catch(e){none();return false}};await pull();setInterval(()=>document.hidden&&!on()||pull(),src==="data.json"?300000:30000);document.addEventListener("visibilitychange",()=>document.hidden||pull());return}
  let h=null;const to=setTimeout(none,12000);try{h=await window.claude.use("db")}catch(e){}if(!h){clearTimeout(to);return none()}
  for(const c in db)if(!["headlines","changes","dxyhist","blocks"].includes(c))h.collection(c).onSnapshot(s=>{clearTimeout(to);conn="ok";db[c]=s.docs.map(x=>({id:x.id,...x.data()}));sort();all();watchChanges()},none)}
 show(true);all();const from=new URLSearchParams(location.search);if(from.has("to"))history.replaceState(null,"",location.pathname);connect().then(()=>{if(from.has("to"))setTimeout(()=>opened({to:from.get("to"),k:from.get("k")}),300)})})();

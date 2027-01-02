@@ -70,27 +70,50 @@ async function tick(db: Database): Promise<void> {
 /* At :12 and :42 each hour, ask GitHub to run "Update site", because GitHub's own timer isn't reliable.
    GH_KEY is a secret in Cloudflare: a GitHub key that can only run actions in this one project. */
 const RUN = "https://api.github.com/repos/modivodi15-png/dollar-loop/actions/workflows/update.yml/dispatches";
+async function start(key: string, again: boolean): Promise<number> {
+  try {
+    const r = await fetch(RUN, { method: "POST", redirect: "manual", body: JSON.stringify(again ? { ref: "main", inputs: { again: "true" } } : { ref: "main" }), headers: { Authorization: "Bearer " + key.trim(), Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "dollarloop-timer", "X-GitHub-Api-Version": "2022-11-28" } });
+    return r.status;
+  } catch { return 0; }
+}
+const good = (code: number): boolean => code >= 200 && code < 300;
 async function refresh(env: Env, when: number): Promise<void> {
   if (!env.GH_KEY || ![12, 42].includes(new Date(when).getUTCMinutes())) return;
-  let code = 0;
-  try {
-    const r = await fetch(RUN, { method: "POST", redirect: "manual", body: '{"ref":"main"}', headers: { Authorization: "Bearer " + env.GH_KEY.trim(), Accept: "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "dollarloop-timer", "X-GitHub-Api-Version": "2022-11-28" } });
-    code = r.status;
-  } catch { /* the next slot tries again */ }
   await setup(env.DB);
-  await save(env.DB, "refresh", { at: new Date(when).toISOString(), ok: code >= 200 && code < 300, code });
+  const asked = await read(env.DB, "asked");
+  if (asked && when - Date.parse(asked) < QUICK) return;   // the button has just started one. GitHub keeps only one run waiting, so a second could push it out
+  const code = await start(env.GH_KEY, false);   // after a failure the next slot tries again
+  await save(env.DB, "refresh", { at: new Date(when).toISOString(), ok: good(code), code });
+}
+
+/* The Refresh button. Anyone can press it, so all visitors share one limit: a run every five minutes, and the
+   once-a-day figures at most once an hour. A press in between joins the run that was started last. */
+const QUICK = 5 * 60_000, FULL = 60 * 60_000;
+const claim = async (db: Database, k: string, now: number, gap: number): Promise<boolean> =>   // one step in the database, so two presses at once can't both win
+  !!await db.prepare("INSERT INTO state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v WHERE state.v<=? RETURNING k").bind(k, JSON.stringify(new Date(now).toISOString()), JSON.stringify(new Date(now - gap).toISOString())).first();
+async function press(env: Env): Promise<Response> {
+  if (!env.GH_KEY) return say(503, { error: "not set up" });
+  await setup(env.DB);
+  const now = Date.now(), last = await read(env.DB, "asked");
+  if (!await claim(env.DB, "asked", now, QUICK)) { const at = await read(env.DB, "asked"); return say(200, { at, full: at === await read(env.DB, "askedfull"), joined: true }); }
+  const before = await read(env.DB, "askedfull"), full = await claim(env.DB, "askedfull", now, FULL), code = await start(env.GH_KEY, full);
+  if (good(code)) return say(200, { at: new Date(now).toISOString(), full, joined: false });
+  if (full) await save(env.DB, "askedfull", before ?? "2000");   // it didn't start, so the next press may ask again
+  await save(env.DB, "asked", last ?? "2000");
+  return say(502, { error: "not started", code });
 }
 
 const cors = { "Access-Control-Allow-Origin": HOME, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", Vary: "Origin", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const say = (code: number, x: unknown): Response => new Response(JSON.stringify(x), { status: code, headers: { ...cors, "Content-Type": "application/json" } });
 
-async function web(req: Request, db: Database): Promise<Response> {
-  const path = new URL(req.url).pathname;
+async function web(req: Request, env: Env): Promise<Response> {
+  const db = env.DB, path = new URL(req.url).pathname;
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method === "GET" && path === "/key") { await setup(db); return say(200, { key: (await keys(db)).pub }); }
   if (req.method === "GET" && path === "/timer") { await setup(db); return say(200, (await read(db, "refresh")) || { ok: false, code: null }); }   // did the last update request work?
-  if (req.method !== "POST" || !["/on", "/off"].includes(path)) return say(404, { error: "not found" });
+  if (req.method !== "POST" || !["/on", "/off", "/refresh"].includes(path)) return say(404, { error: "not found" });
   if (req.headers.get("Origin") !== HOME) return say(403, { error: "not allowed" });
+  if (path === "/refresh") return press(env);
   const raw = await req.text();
   let url: URL;
   try { if (raw.length > 2000) throw 0; url = new URL(JSON.parse(raw).url); } catch { return say(400, { error: "bad request" }); }
@@ -106,6 +129,6 @@ async function web(req: Request, db: Database): Promise<Response> {
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> { try { return await web(req, env.DB); } catch { return say(500, { error: "try again" }); } },
+  async fetch(req: Request, env: Env): Promise<Response> { try { return await web(req, env); } catch { return say(500, { error: "try again" }); } },
   async scheduled(event: { scheduledTime: number }, env: Env): Promise<void> { await Promise.allSettled([tick(env.DB), refresh(env, event.scheduledTime)]); },
 };
