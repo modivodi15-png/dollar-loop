@@ -2,10 +2,10 @@
    It holds no copy. Each visit is answered with the current file from GitHub Pages, so both addresses always match. */
 const SITE = "https://modivodi15-png.github.io/dollar-loop", ALERTS = "https://dollarloop-alerts.modivodi15.workers.dev";
 
-async function alerts(req: Request, url: URL): Promise<Response> {   // passes sign-ups for phone alerts to the alert service
+async function alerts(req: Request, url: URL): Promise<Response> {   // passes sign-ups for phone alerts, and presses of the Refresh button, to the alert service
   const path = url.pathname.slice(4), json = { "Content-Type": "application/json", "Cache-Control": "no-store" };
   if (req.method === "GET" && path === "/key") { const r = await fetch(ALERTS + path); return new Response(r.body, { status: r.status, headers: json }); }
-  if (req.method !== "POST" || !["/on", "/off"].includes(path)) return new Response("{}", { status: 404, headers: json });
+  if (req.method !== "POST" || !["/on", "/off", "/refresh"].includes(path)) return new Response("{}", { status: 404, headers: json });
   if (req.headers.get("Origin") !== url.origin) return new Response("{}", { status: 403, headers: json });
   const body = await req.text();
   if (body.length > 2000) return new Response("{}", { status: 400, headers: json });

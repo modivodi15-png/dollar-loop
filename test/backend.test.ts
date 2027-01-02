@@ -26,7 +26,9 @@ import { lasting, ongoing, text } from "../src/tell.ts";
 import { tidy } from "../src/world.ts";
 import { count, deadly, parsePeople, plan, rates, uncounted } from "../src/violence.ts";
 import { sheets } from "../src/xlsx.ts";
+import { DatabaseSync } from "node:sqlite";
 import { deflateRawSync } from "node:zlib";
+import alerts from "../alerts/worker.ts";
 import type { Live, Model, Row } from "../src/types.ts";
 
 const model = (): Model => read<Model>(MODEL, {});
@@ -376,4 +378,29 @@ test("reverse test: which signs helped, by the page's own rule", () => {
   assert.deepEqual(by(true), ["boom", "burden", "credit", "curve", "ff", "filings", "flip", "late", "nerves", "pair", "permits"]);
   assert.deepEqual(by(false), ["claims", "core", "exports", "factory", "fsi", "gap", "hy", "part", "slo"]);
   assert.deepEqual(by(null), ["cash", "private"]);
+});
+test("the Refresh button: one run for everyone, the daily part once an hour, and a failed start can be tried again", async () => {
+  const sql = new DatabaseSync(":memory:"), runs: any[] = [], real = globalThis.fetch, clock = Date.now;
+  const prepare = (q: string): any => { let a: any[] = []; const s = { bind: (...x: any[]) => { a = x; return s; }, first: async () => sql.prepare(q).get(...a) ?? null, all: async () => ({ results: sql.prepare(q).all(...a) }), run: async () => sql.prepare(q).run(...a) }; return s; };
+  const env: any = { GH_KEY: "test", DB: { prepare, batch: async (x: any[]) => { for (const s of x) await s.run(); } } };
+  let now = Date.parse("2027-01-03T10:00:00Z"), code = 204;
+  const press = async (origin = "https://modivodi15-png.github.io") => { const r = await alerts.fetch(new Request("https://x.test/refresh", { method: "POST", headers: { Origin: origin }, body: "{}" }), env); return { ...await r.json() as any, code: r.status }; };
+  try {
+    Date.now = () => now;
+    globalThis.fetch = async (_: any, o: any) => { runs.push(JSON.parse(o.body)); return new Response(null, { status: code }); };
+    assert.equal((await press("https://elsewhere.test")).code, 403); assert.equal(runs.length, 0);
+    code = 500; assert.equal((await press()).code, 502);
+    code = 204; runs.length = 0;
+    const two = await Promise.all([press(), press()]);
+    assert.deepEqual(runs, [{ ref: "main", inputs: { again: "true" } }]); assert.deepEqual(two.map(x => x.joined).sort(), [false, true]); assert.ok(two.every(x => x.at === "2027-01-03T10:00:00.000Z"));
+    now += 2 * 60_000; await alerts.scheduled({ scheduledTime: Date.parse("2027-01-03T10:02:00Z") }, env);
+    assert.deepEqual(await press(), { code: 200, at: "2027-01-03T10:00:00.000Z", full: true, joined: true }); assert.equal(runs.length, 1);
+    now += 4 * 60_000; assert.equal((await press()).full, false); assert.deepEqual(runs[1], { ref: "main" });
+    now += 60 * 60_000; assert.equal((await press()).full, true); assert.equal(runs.length, 3);
+    sql.prepare("UPDATE state SET v=? WHERE k='asked'").run(JSON.stringify("2027-01-03T12:10:00.000Z"));
+    const timer = async (t: string) => { runs.length = 0; await alerts.scheduled({ scheduledTime: Date.parse(t) }, env); return runs.filter(x => x.ref).length; };
+    globalThis.fetch = async (u: any, o: any) => { if (!String(u).includes("api.github.com")) return new Response("", { status: 404 }); runs.push(JSON.parse(o.body)); return new Response(null, { status: 204 }); };
+    assert.equal(await timer("2027-01-03T12:12:00Z"), 0); assert.equal(await timer("2027-01-03T12:42:00Z"), 1);
+    delete env.GH_KEY; assert.equal((await press()).code, 503);
+  } finally { globalThis.fetch = real; Date.now = clock; }
 });

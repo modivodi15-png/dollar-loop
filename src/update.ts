@@ -52,6 +52,6 @@ if (process.env.GITHUB_REPOSITORY) { await carryOn("live.json", LIVE); await car
 if (!process.argv.includes("--offline")) await pull();
 const m = payload();
 stopIfBad(m, "The updated data");
-m.status = [{ id: "headlines", at: stamp() }];
+m.status = [{ id: "headlines", at: stamp() }, { id: "daily", at: read<{ at?: string }>(ROOT + "data/daily.json", {}).at ?? "" }];   // the Refresh button waits for these
 build(m);
 console.log(m.headlines!.length, "headlines from", [...new Set(m.headlines!.map(h => h.src))].sort().join(", "));
